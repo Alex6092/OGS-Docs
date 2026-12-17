@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search strategies - Interaction Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="search-strategies" data-online="https://alex6092.github.io/OGS-Docs/interaction-master/2.0" data-version="2.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Interaction Master</a><span id="version" class="version">v2.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="user-interface.html">User interface</a></li><li><a href="first-interactable.html">Create interactable objects</a></li><li class="nav-section">Core concepts</li><li><a href="interactor-component.html">Interactor Component</a></li><li class="active"><a href="search-strategies.html">Search strategies</a><ul class="nav-sub"><li><a href="#trace-screen-center-strategy">Trace Screen Center strategy</a></li><li><a href="#search-around-player-strategy">Search Around Player strategy</a></li><li><a href="#usage">Usage</a></li><li><a href="#creating-your-own-strategy">Creating your own strategy</a></li></ul></li><li><a href="interactable-component.html">Interactable Component</a></li><li><a href="prerequisites.html">Interaction prerequisites</a></li><li class="nav-section">Physical interactions (2.0)</li><li><a href="interaction-slots.html">Interaction slots</a></li><li><a href="npc-interactor.html">NPC Interactor Component</a></li><li><a href="hand-ik.html">Interaction Hand IK</a></li><li><a href="interaction-animations.html">Interaction animations</a></li><li class="nav-section">Examples &amp; integrations</li><li><a href="examples.html">Interactable examples</a></li><li><a href="dqm-integration.html">Integration with Dialogue &amp; Quest Master</a></li></ul></nav>
+<main>
+<article>
+<h1 id="search-strategies">Search strategies</h1>
+<p>A search strategy is how the <a href="interactor-component.html">Interactor Component</a> finds the interactable the player can use. <code>USearchInteractableStrategy</code> is the base class you can derive from to define your own strategy.</p>
+<p>There are two built-in strategies. They can be used alone or combined.</p>
+<h2 id="trace-screen-center-strategy">Trace Screen Center strategy<a class="anchor" href="#trace-screen-center-strategy" aria-label="Link to this section">#</a></h2>
+<p><code>SearchInteractableStrategy_TraceScreenCenter</code> is the default strategy. It performs a line trace from the center of the screen (the player's view point), up to the Interactor Component's Max Interaction Distance, on its Trace Channel. The hit actor's interactable is kept if it is active, within the interactable's own Max Interaction Distance, and if its Can Be Focused function returns true.</p>
+<h2 id="search-around-player-strategy">Search Around Player strategy<a class="anchor" href="#search-around-player-strategy" aria-label="Link to this section">#</a></h2>
+<p><code>SearchInteractableStrategy_SearchAroundPlayer</code> uses a sphere trace around the player's pawn to find interactables, on the Interactor Component's Trace Channel. Its <strong>Interaction Radius</strong> property sets the sphere radius (default: 200 cm). The first active interactable whose Can Be Focused function returns true is kept.</p>
+<h2 id="usage">Usage<a class="anchor" href="#usage" aria-label="Link to this section">#</a></h2>
+<p>Choose the strategies in the <strong>Search Interactable Strategies</strong> array of the Interactor Component. The strategies are tried in the order of the array, and the first one that finds an interactable wins. When the array is empty, the Trace Screen Center strategy is used.</p>
+<h2 id="creating-your-own-strategy">Creating your own strategy<a class="anchor" href="#creating-your-own-strategy" aria-label="Link to this section">#</a></h2>
+<p>If the built-in strategies don't fit your needs, create a child class of <code>USearchInteractableStrategy</code> (Blueprint or C++) and override its <strong>Get Interactable Component</strong> function. It receives the <strong>Interactor</strong> (the Interactor Component, which gives access to the owner pawn, the player controller, the trace channel and the max distance) and <strong>Debug Trace</strong>, and returns the interactable to focus, or nothing.</p>
+<figure><img src="images/search-strategies-01.webp" alt="A Blueprint search strategy: Get Interactable Component with a sphere trace around the owner pawn" loading="lazy"><figcaption>A Blueprint search strategy: Get Interactable Component with a sphere trace around the owner pawn</figcaption></figure>
+</article>
+<footer class="pager"><a class="prev" href="interactor-component.html"><span>Previous</span>Interactor Component</a><a class="next" href="interactable-component.html"><span>Next</span>Interactable Component</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#trace-screen-center-strategy">Trace Screen Center strategy</a></li><li class="l2"><a href="#search-around-player-strategy">Search Around Player strategy</a></li><li class="l2"><a href="#usage">Usage</a></li><li class="l2"><a href="#creating-your-own-strategy">Creating your own strategy</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interaction Master - Interaction Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="index" data-online="https://alex6092.github.io/OGS-Docs/interaction-master/2.0" data-version="2.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Interaction Master</a><span id="version" class="version">v2.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li class="active"><a href="index.html">Home</a><ul class="nav-sub"><li><a href="#getting-started">Getting started</a></li><li><a href="#core-concepts">Core concepts</a></li><li><a href="#physical-interactions-20">Physical interactions (2.0)</a></li><li><a href="#examples-and-integrations">Examples and integrations</a></li><li><a href="#getting-help">Getting help</a></li></ul></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="user-interface.html">User interface</a></li><li><a href="first-interactable.html">Create interactable objects</a></li><li class="nav-section">Core concepts</li><li><a href="interactor-component.html">Interactor Component</a></li><li><a href="search-strategies.html">Search strategies</a></li><li><a href="interactable-component.html">Interactable Component</a></li><li><a href="prerequisites.html">Interaction prerequisites</a></li><li class="nav-section">Physical interactions (2.0)</li><li><a href="interaction-slots.html">Interaction slots</a></li><li><a href="npc-interactor.html">NPC Interactor Component</a></li><li><a href="hand-ik.html">Interaction Hand IK</a></li><li><a href="interaction-animations.html">Interaction animations</a></li><li class="nav-section">Examples &amp; integrations</li><li><a href="examples.html">Interactable examples</a></li><li><a href="dqm-integration.html">Integration with Dialogue &amp; Quest Master</a></li></ul></nav>
+<main>
+<article>
+<h1 id="interaction-master">Interaction Master</h1>
+<p>Welcome to the <strong>Interaction Master</strong> documentation: the complete, modular and multiplayer-ready interaction system for Unreal Engine 5. If you struggle with something, do not hesitate to reach us on our <a href="https://discord.gg/8EVbzQSFpb" target="_blank" rel="noopener" class="ext">Discord server</a>.</p>
+<p>Interaction Master lets the player (and your NPCs) interact with any Actor of the world: open a door, pull a lever, pick up an item, talk to a character. You add an <strong>Interactor Component</strong> to the Player Controller and an <strong>Interactable Component</strong> to the Actors you want to make interactive; the plugin finds the interactable the player is looking at, shows the interaction prompt, handles hold-to-interact, interaction conditions and multiplayer locking, and fires events where you write your gameplay logic.</p>
+<p>The system is written in C++ and fully usable from Blueprint through exposed properties, functions and events. Version 2.0 adds physical interactions: the character walks to a precise spot before interacting (interaction slots), places its hands on the object (hand IK), and NPCs can use the same interactables as players.</p>
+<h2 id="getting-started">Getting started<a class="anchor" href="#getting-started" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="whats-new.html">What's new</a>: the main features of version 2.0.</li><li><a href="installation.html">Installation</a>: required plugins, input mapping, Player Controller and collision setup.</li><li><a href="user-interface.html">User interface</a>: display the interaction prompt on screen or next to the interactable.</li><li><a href="first-interactable.html">Create interactable objects</a>: build a replicated door, step by step.</li></ul>
+<h2 id="core-concepts">Core concepts<a class="anchor" href="#core-concepts" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="interactor-component.html">Interactor Component</a>: the player side, which searches and focuses interactables.</li><li><a href="search-strategies.html">Search strategies</a>: how the interactor finds interactables (screen center trace, sphere around the player, your own).</li><li><a href="interactable-component.html">Interactable Component</a>: properties, functions and events of interactive Actors.</li><li><a href="prerequisites.html">Interaction prerequisites</a>: reusable conditions that gate an interaction.</li></ul>
+<h2 id="physical-interactions-20">Physical interactions (2.0)<a class="anchor" href="#physical-interactions-20" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="interaction-slots.html">Interaction slots</a>: move the character to a precise position before interacting, one-shot and persistent interactions.</li><li><a href="npc-interactor.html">NPC Interactor Component</a>: let NPCs use the same interactables as players.</li><li><a href="hand-ik.html">Interaction Hand IK</a>: place the hands exactly on handles, levers and buttons.</li><li><a href="interaction-animations.html">Interaction animations</a>: lock movement during the gesture, sync the object with the hand, tips for dedicated animations.</li></ul>
+<h2 id="examples-and-integrations">Examples and integrations<a class="anchor" href="#examples-and-integrations" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="examples.html">Interactable examples</a>: the example interactables and the Interaction Slots demo map.</li><li><a href="dqm-integration.html">Integration with Dialogue &amp; Quest Master</a>: start dialogues and complete quest tasks by interacting.</li></ul>
+<h2 id="getting-help">Getting help<a class="anchor" href="#getting-help" aria-label="Link to this section">#</a></h2>
+<ul><li>Discord: <a href="https://discord.gg/8EVbzQSFpb" target="_blank" rel="noopener" class="ext">https://discord.gg/8EVbzQSFpb</a></li><li>OGS Core documentation (required by the user interface): <a href="https://alex6092.github.io/OGS-Docs/ogs-core/latest/" target="_blank" rel="noopener" class="ext">OGS Core documentation</a></li></ul>
+</article>
+<footer class="pager"><a class="next" href="whats-new.html"><span>Next</span>What&#x27;s new</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#getting-started">Getting started</a></li><li class="l2"><a href="#core-concepts">Core concepts</a></li><li class="l2"><a href="#physical-interactions-20">Physical interactions (2.0)</a></li><li class="l2"><a href="#examples-and-integrations">Examples and integrations</a></li><li class="l2"><a href="#getting-help">Getting help</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

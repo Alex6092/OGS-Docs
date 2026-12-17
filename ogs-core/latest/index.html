@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OGS Core - OGS Core</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="index" data-online="https://alex6092.github.io/OGS-Docs/ogs-core/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">OGS Core</a><span id="version" class="version">v1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li class="active"><a href="index.html">Home</a><ul class="nav-sub"><li><a href="#what-is-ogs-core">What is OGS Core?</a></li><li><a href="#why-a-core-plugin">Why a core plugin?</a></li><li><a href="#which-plugins-need-it">Which plugins need it?</a></li><li><a href="#where-to-start">Where to start</a></li><li><a href="#reference">Reference</a></li><li><a href="#open-docs">Opening this documentation</a></li><li><a href="#getting-help">Getting help</a></li></ul></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Project Setup wizard</a></li><li class="nav-section">Reference</li><li><a href="controller-input-data.html">Controller input data</a></li><li><a href="ui-resources.html">Fonts and text styles</a></li><li><a href="actor-identification.html">Persistent actor IDs</a></li></ul></nav>
+<main>
+<article>
+<h1 id="ogs-core">OGS Core</h1>
+<p>Welcome to the <strong>OGS Core</strong> documentation. OGS Core is the shared foundation of the <strong>OGS Suite</strong>, the Unreal Engine plugins made by Overwhelmed Guy's Studio. If you have a question, reach us on our <a href="https://discord.gg/8EVbzQSFpb" target="_blank" rel="noopener" class="ext">Discord server</a>.</p>
+<h2 id="what-is-ogs-core">What is OGS Core?<a class="anchor" href="#what-is-ogs-core" aria-label="Link to this section">#</a></h2>
+<p>OGS Core is a lightweight plugin that gathers what the OGS Suite plugins have in common:</p>
+<ul><li><strong>Shared assets</strong>: fonts, Common UI text styles, and controller input data with keyboard, mouse, Xbox and PlayStation button icons.</li><li><strong>Persistent actor identification</strong>: every actor you place in a level gets a stable ID, so save systems can find it again in the next session.</li><li><strong>Project Setup wizard</strong>: an editor window that checks the project settings the OGS Suite needs and fixes them for you.</li></ul>
+<h2 id="why-a-core-plugin">Why a core plugin?<a class="anchor" href="#why-a-core-plugin" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Centralized shared assets</strong>: fonts, controller data and other common assets live in one place instead of being copied into every plugin.</li><li><strong>Stable actor identification</strong>: one ID system shared by all OGS plugins, used for saving and loading.</li><li><strong>Smaller packages</strong>: no duplicated assets across plugins, so your final build stays lean.</li><li><strong>One setup for the whole suite</strong>: the input and user interface settings are configured once, by the OGS Core setup wizard.</li></ul>
+<h2 id="which-plugins-need-it">Which plugins need it?<a class="anchor" href="#which-plugins-need-it" aria-label="Link to this section">#</a></h2>
+<p>OGS Core is required by:</p>
+<ul><li>Dialogue &amp; Quest Master,</li><li>Interaction Master,</li><li>the upcoming OGS Suite plugins.</li></ul>
+<p>Install and set up OGS Core first, then install the other OGS plugins.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>OGS Core runs on <strong>Windows (Win64)</strong>. It automatically enables the engine plugins it needs: <strong>Common UI</strong> and <strong>Enhanced Input</strong>.</p></div>
+<h2 id="where-to-start">Where to start<a class="anchor" href="#where-to-start" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="installation.html">Installation</a>: enable the plugin and configure your project.</li><li><a href="setup-wizard.html">Project Setup wizard</a>: let the editor check and fix your project for you.</li></ul>
+<h2 id="reference">Reference<a class="anchor" href="#reference" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="controller-input-data.html">Controller input data</a>: the Common Input controller data and the button icons used for input prompts.</li><li><a href="ui-resources.html">Fonts and text styles</a>: the fonts and Common UI text styles shared by the OGS plugins.</li><li><a href="actor-identification.html">Persistent actor IDs</a>: how actors are identified across sessions, and the Blueprint functions to use them.</li></ul>
+<h2 id="open-docs">Opening this documentation<a class="anchor" href="#open-docs" aria-label="Link to this section">#</a></h2>
+<p>This documentation is built into the plugin. In the editor, open it from:</p>
+<ul><li><strong>Help &gt; OGS Suite &gt; OGS Core Documentation</strong>,</li><li><strong>Tools &gt; OGS Suite &gt; OGS Core Documentation</strong>,</li><li>the <strong>Documentation</strong> button of the <a href="setup-wizard.html">Project Setup wizard</a>,</li><li>the console command <code>OGSCore.Docs</code>, optionally followed by a page name (for example <code>OGSCore.Docs setup-wizard</code>).</li></ul>
+<p>The <strong>Open in web browser</strong> button of the documentation tab opens the same page in your web browser.</p>
+<h2 id="getting-help">Getting help<a class="anchor" href="#getting-help" aria-label="Link to this section">#</a></h2>
+<ul><li>Discord: <a href="https://discord.gg/8EVbzQSFpb" target="_blank" rel="noopener" class="ext">https://discord.gg/8EVbzQSFpb</a></li><li>Fab page: <a href="https://www.fab.com/listings/74db1233-bfe8-4ed7-b1fb-bfc55aeee2c5" target="_blank" rel="noopener" class="ext">OGS Core on Fab</a></li><li>Installation guide (video): <a href="https://www.youtube.com/watch?v=WPUEy4G04e8" target="_blank" rel="noopener" class="ext">OGS Core - Installation guide</a></li></ul>
+</article>
+<footer class="pager"><a class="next" href="installation.html"><span>Next</span>Installation</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#what-is-ogs-core">What is OGS Core?</a></li><li class="l2"><a href="#why-a-core-plugin">Why a core plugin?</a></li><li class="l2"><a href="#which-plugins-need-it">Which plugins need it?</a></li><li class="l2"><a href="#where-to-start">Where to start</a></li><li class="l2"><a href="#reference">Reference</a></li><li class="l2"><a href="#open-docs">Opening this documentation</a></li><li class="l2"><a href="#getting-help">Getting help</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integration with Dialogue &amp; Quest Master - Interaction Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="dqm-integration" data-online="https://alex6092.github.io/OGS-Docs/interaction-master/2.0" data-version="2.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Interaction Master</a><span id="version" class="version">v2.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="user-interface.html">User interface</a></li><li><a href="first-interactable.html">Create interactable objects</a></li><li class="nav-section">Core concepts</li><li><a href="interactor-component.html">Interactor Component</a></li><li><a href="search-strategies.html">Search strategies</a></li><li><a href="interactable-component.html">Interactable Component</a></li><li><a href="prerequisites.html">Interaction prerequisites</a></li><li class="nav-section">Physical interactions (2.0)</li><li><a href="interaction-slots.html">Interaction slots</a></li><li><a href="npc-interactor.html">NPC Interactor Component</a></li><li><a href="hand-ik.html">Interaction Hand IK</a></li><li><a href="interaction-animations.html">Interaction animations</a></li><li class="nav-section">Examples &amp; integrations</li><li><a href="examples.html">Interactable examples</a></li><li class="active"><a href="dqm-integration.html">Integration with Dialogue &amp; Quest Master</a></li></ul></nav>
+<main>
+<article>
+<h1 id="integration-with-dialogue--quest-master">Integration with Dialogue &amp; Quest Master</h1>
+<p><strong>Interaction Master</strong> includes everything you need to integrate with <strong>Dialogue &amp; Quest Master</strong>:</p>
+<ul><li>The <code>BPC_Interactable_PlayDialogue</code> component makes any NPC interactable and starts a dialogue directly. Add it to the NPC and select the dialogue to play: interacting with the NPC starts the conversation.</li><li>Two quest tasks: <strong>Interact with</strong> (<code>DMT_InteractWith</code>) completes a quest objective when the player interacts with an interactable, and <strong>Fail interaction with</strong> (<code>DMT_FailInteractionWith</code>) when an interaction with it fails. Both watch an <strong>Interactable Class</strong> (child classes count too); to target one particular interactable, give its actor a tag and set <strong>Optional Actor Tag</strong>. See the <a href="https://alex6092.github.io/OGS-Docs/dqm/latest/built-in-tasks.html" target="_blank" rel="noopener" class="ext">built-in tasks of Dialogue &amp; Quest Master</a>.</li></ul>
+<p>You can find these integration assets in the plugin's content, in the <em>Blueprints / DQM_Integration</em> folder.</p>
+<figure><img src="images/dqm-integration-01.webp" alt="The DQM_Integration folder in the Content Browser" loading="lazy"><figcaption>The DQM_Integration folder in the Content Browser</figcaption></figure>
+</article>
+<footer class="pager"><a class="prev" href="examples.html"><span>Previous</span>Interactable examples</a></footer>
+</main>
+
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

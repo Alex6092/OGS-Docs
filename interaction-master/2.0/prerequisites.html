@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interaction prerequisites - Interaction Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="prerequisites" data-online="https://alex6092.github.io/OGS-Docs/interaction-master/2.0" data-version="2.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Interaction Master</a><span id="version" class="version">v2.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="user-interface.html">User interface</a></li><li><a href="first-interactable.html">Create interactable objects</a></li><li class="nav-section">Core concepts</li><li><a href="interactor-component.html">Interactor Component</a></li><li><a href="search-strategies.html">Search strategies</a></li><li><a href="interactable-component.html">Interactable Component</a></li><li class="active"><a href="prerequisites.html">Interaction prerequisites</a><ul class="nav-sub"><li><a href="#purpose">Purpose</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#example-bp_hasiteminteractioncondition">Example: BP_HasItemInteractionCondition</a></li><li><a href="#adding-conditions">Adding conditions</a></li><li><a href="#tips">Tips</a></li></ul></li><li class="nav-section">Physical interactions (2.0)</li><li><a href="interaction-slots.html">Interaction slots</a></li><li><a href="npc-interactor.html">NPC Interactor Component</a></li><li><a href="hand-ik.html">Interaction Hand IK</a></li><li><a href="interaction-animations.html">Interaction animations</a></li><li class="nav-section">Examples &amp; integrations</li><li><a href="examples.html">Interactable examples</a></li><li><a href="dqm-integration.html">Integration with Dialogue &amp; Quest Master</a></li></ul></nav>
+<main>
+<article>
+<h1 id="interaction-prerequisites">Interaction prerequisites</h1>
+<p><code>UInteractionPrerequisite</code> is the base class used to define custom <strong>interaction conditions</strong> for Interactable Components. These conditions control whether a player is allowed to interact with an object, based on gameplay logic such as inventory, quest state or any other custom rule.</p>
+<h2 id="purpose">Purpose<a class="anchor" href="#purpose" aria-label="Link to this section">#</a></h2>
+<p>This system is designed to be:</p>
+<ul><li><strong>Modular</strong>: add or remove conditions on any interactable.</li><li><strong>Reusable</strong>: build a condition once, use it on many objects.</li><li><strong>Data-driven</strong>: conditions are stored as <strong>instanced objects</strong>, so you can set their parameters per interactable.</li><li><strong>Extendable</strong>: create your own conditions as Blueprint classes.</li></ul>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works" aria-label="Link to this section">#</a></h2>
+<p>Every Interactable Component has an <strong>Interaction Conditions</strong> array of <code>UInteractionPrerequisite</code> objects. These conditions are evaluated automatically during the interaction process (by the default <code>Can Interact With</code>, through <code>Check Interaction Conditions</code>), by calling their <strong>Check Interaction Condition</strong> function.</p>
+<h3 id="check-interaction-condition">Check Interaction Condition<a class="anchor" href="#check-interaction-condition" aria-label="Link to this section">#</a></h3>
+<p>This is the only function you need to implement to create a custom condition: create a Blueprint class whose parent is <strong>Interaction Prerequisite</strong>, and implement this event.</p>
+<p><strong>Parameters:</strong></p>
+<ul><li><code>Interactable</code> (<code>UInteractableComponent</code>): the interactable being evaluated.</li><li><code>Interactor Pawn</code> (<code>APawn</code>): the player or NPC attempting the interaction.</li></ul>
+<p><strong>Returns:</strong></p>
+<ul><li><code>Interact Info</code> (<code>FText</code>, output): if the condition fails, an optional message shown in the UI instead of the action name.</li><li><code>Return Value</code> (<code>bool</code>): <code>true</code> if the condition is met, <code>false</code> otherwise (with <code>Interact Info</code> optionally explaining why).</li></ul>
+<h2 id="example-bp_hasiteminteractioncondition">Example: BP_HasItemInteractionCondition<a class="anchor" href="#example-bp_hasiteminteractioncondition" aria-label="Link to this section">#</a></h2>
+<p>The plugin content includes a working example (<em>Blueprints / ExtrasComponents</em>): <code>BP_HasItemInteractionCondition</code>, which checks whether the interactor has a specific item in its inventory.</p>
+<p>To support this example, the plugin includes a lightweight replicated inventory, <code>BPC_PoorInventoryComponent</code>: a simple inventory component meant for demos and prototyping.</p>
+<figure><img src="images/prerequisites-01.webp" alt="BP_HasItemInteractionCondition implementation" loading="lazy"><figcaption>BP_HasItemInteractionCondition implementation</figcaption></figure>
+<h2 id="adding-conditions">Adding conditions<a class="anchor" href="#adding-conditions" aria-label="Link to this section">#</a></h2>
+<p>To use a condition on an interactable:</p>
+<ol><li>Open the Actor that has the Interactable Component.</li><li>In the <strong>Interaction Conditions</strong> array, add a new entry and select your condition class.</li><li>Set its variables (e.g. required item ID, required quest state) directly in the Details panel.</li></ol>
+<p>You can stack several conditions: all of them must return <code>true</code> for the interaction to proceed. The message of the first failed condition is displayed.</p>
+<h2 id="tips">Tips<a class="anchor" href="#tips" aria-label="Link to this section">#</a></h2>
+<ul><li>Combine this system with your game logic to build powerful interaction gating.</li><li>Ideal for conditions like:
+<ul><li>the player has a specific item;</li><li>a quest is active or completed;</li><li>the character has a certain stat or ability;</li><li>an environmental state (e.g. the door is unlocked, the generator is powered).</li></ul></li><li>If you override <code>Can Interact With</code> in your interactable, you can still <strong>reuse</strong> the default condition checking by calling <code>Check Interaction Conditions</code>.</li></ul>
+</article>
+<footer class="pager"><a class="prev" href="interactable-component.html"><span>Previous</span>Interactable Component</a><a class="next" href="interaction-slots.html"><span>Next</span>Interaction slots</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#purpose">Purpose</a></li><li class="l2"><a href="#how-it-works">How it works</a></li><li class="l3"><a href="#check-interaction-condition">Check Interaction Condition</a></li><li class="l2"><a href="#example-bp_hasiteminteractioncondition">Example: BP_HasItemInteractionCondition</a></li><li class="l2"><a href="#adding-conditions">Adding conditions</a></li><li class="l2"><a href="#tips">Tips</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

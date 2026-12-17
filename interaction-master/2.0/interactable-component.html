@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactable Component - Interaction Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="interactable-component" data-online="https://alex6092.github.io/OGS-Docs/interaction-master/2.0" data-version="2.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Interaction Master</a><span id="version" class="version">v2.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="user-interface.html">User interface</a></li><li><a href="first-interactable.html">Create interactable objects</a></li><li class="nav-section">Core concepts</li><li><a href="interactor-component.html">Interactor Component</a></li><li><a href="search-strategies.html">Search strategies</a></li><li class="active"><a href="interactable-component.html">Interactable Component</a><ul class="nav-sub"><li><a href="#what-is-an-interactable">What is an interactable?</a></li><li><a href="#creating-a-new-interactable">Creating a new interactable</a></li><li><a href="#enabling-and-disabling-interactables">Enabling and disabling interactables</a></li><li><a href="#chaining-interactables">Chaining interactables</a></li><li><a href="#multiplayer-support">Multiplayer support</a></li><li><a href="#properties">Properties</a></li><li><a href="#functions">Functions</a></li><li><a href="#events-and-event-dispatchers">Events and event dispatchers</a></li></ul></li><li><a href="prerequisites.html">Interaction prerequisites</a></li><li class="nav-section">Physical interactions (2.0)</li><li><a href="interaction-slots.html">Interaction slots</a></li><li><a href="npc-interactor.html">NPC Interactor Component</a></li><li><a href="hand-ik.html">Interaction Hand IK</a></li><li><a href="interaction-animations.html">Interaction animations</a></li><li class="nav-section">Examples &amp; integrations</li><li><a href="examples.html">Interactable examples</a></li><li><a href="dqm-integration.html">Integration with Dialogue &amp; Quest Master</a></li></ul></nav>
+<main>
+<article>
+<h1 id="interactable-component">Interactable Component</h1>
+<h2 id="what-is-an-interactable">What is an interactable?<a class="anchor" href="#what-is-an-interactable" aria-label="Link to this section">#</a></h2>
+<p><strong>Interactables</strong> are components you add to Actors to give them an interactive behavior. For example, adding the <code>BPC_Interactable_PlayDialogue</code> component to an Actor lets the player start a dialogue by interacting with it (if you also use <a href="dqm-integration.html">Dialogue &amp; Quest Master</a>).</p>
+<h2 id="creating-a-new-interactable">Creating a new interactable<a class="anchor" href="#creating-a-new-interactable" aria-label="Link to this section">#</a></h2>
+<p>To create a custom interactable, right-click in the Content Drawer, select <strong>Blueprint Class</strong> and pick <strong>Interactable Component</strong> as the parent class.</p>
+<figure><img src="images/interactable-component-01.webp" alt="Creating a Blueprint Class with Interactable Component as parent" loading="lazy"><figcaption>Creating a Blueprint Class with Interactable Component as parent</figcaption></figure>
+<p>This creates a new Blueprint that inherits from the base <code>InteractableComponent</code>. You can then override its functions and events as needed. An example of a custom interactable for a door, <code>BPC_Interactable_Door</code>, is available in the plugin content (<em>Blueprints / InteractableExamples / DoorExample</em>).</p>
+<h2 id="enabling-and-disabling-interactables">Enabling and disabling interactables<a class="anchor" href="#enabling-and-disabling-interactables" aria-label="Link to this section">#</a></h2>
+<p>It's often useful to enable or disable interactions based on the game state. For example, a player holding an item might not be allowed to pick up another one, or some interactions might only become available after unlocking an ability.</p>
+<p>Toggle an interactable's availability with Unreal Engine's built-in <code>Activate()</code> and <code>Deactivate()</code> functions: an inactive interactable is ignored by the search strategies.</p>
+<figure><img src="images/interactable-component-02.webp" alt="Activate and Deactivate called on an Interactable Component" loading="lazy"><figcaption>Activate and Deactivate called on an Interactable Component</figcaption></figure>
+<h2 id="chaining-interactables">Chaining interactables<a class="anchor" href="#chaining-interactables" aria-label="Link to this section">#</a></h2>
+<p>You can trigger several interactables in sequence to create more complex behaviors, such as opening a door after pressing a button. To do this:</p>
+<ul><li>call <code>Activate()</code> / <code>Deactivate()</code> on another interactable from within one;</li><li>or directly change properties of linked interactables in Blueprint.</li></ul>
+<h2 id="multiplayer-support">Multiplayer support<a class="anchor" href="#multiplayer-support" aria-label="Link to this section">#</a></h2>
+<p>Interactables are <strong>replicated</strong> out of the box: the interaction lock and the slot occupancy are server-authoritative. Make sure any custom variables or behaviors you add are properly replicated as well. The included door example shows how to handle replication for a networked interaction.</p>
+<h2 id="properties">Properties<a class="anchor" href="#properties" aria-label="Link to this section">#</a></h2>
+<p>Category <strong>Interactable</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Name</strong></th><th><strong>Type</strong></th><th><strong>Description</strong></th></tr></thead><tbody><tr><td>Interactable Name</td><td>FText</td><td>Name displayed in the UI to identify the interactable (e.g. "Door", "Chest", "Console"). Can be localized. Default: "Interactable Name".</td></tr><tr><td>Action Name</td><td>FText</td><td>Action verb displayed in the interaction prompt (e.g. "Open", "Talk", "Pick Up"). Can be localized. Default: "Interact".</td></tr><tr><td>Network Locked Message Text</td><td>FText</td><td>Message shown to a player when the interactable is locked by another player in multiplayer. Default: "In use...".</td></tr><tr><td>Interaction Required Time</td><td>float</td><td>Time (in seconds) the player must hold the Interact input to trigger the interaction. <code>0.0</code> (default) = instant interaction.</td></tr><tr><td>Max Interaction Distance</td><td>float</td><td>Maximum distance (in centimeters) at which the player can interact with this object. Default: 500.</td></tr><tr><td>Only One Interactor At A Time</td><td>bool</td><td>When enabled (default), only one player at a time can use an interactable that has an Interaction Required Time: the others see the Network Locked Message Text until the interaction ends. With <a href="interaction-slots.html">interaction slots</a>, the slots replace this lock.</td></tr><tr><td>Interaction Conditions</td><td>TArray&lt;UInteractionPrerequisite*&gt;</td><td><a href="prerequisites.html">Prerequisite</a> conditions that must be met before the interaction is allowed (quest progress, required item, gameplay state...).</td></tr><tr><td>Default Interactable Name Text Color</td><td>FLinearColor</td><td>Color of the interactable name in the prompt, used by the default Get Interactable Name Text Color. Default: white.</td></tr><tr><td>Default Interactable Action Text Color</td><td>FLinearColor</td><td>Color of the action name in the prompt, used by the default Get Interactable Action Text Color. Default: white.</td></tr></tbody></table></div>
+<p>Category <strong>Input</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Name</strong></th><th><strong>Type</strong></th><th><strong>Description</strong></th></tr></thead><tbody><tr><td>Interact Action</td><td>UInputAction*</td><td><strong>Optional.</strong> The input action used to interact with this interactable, shown in the prompt. If no value is set, the project's Default Input Action is used. See <a href="installation.html#handle-interact-input">input validation</a>.</td></tr></tbody></table></div>
+<p>Category <strong>UI</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Name</strong></th><th><strong>Type</strong></th><th><strong>Description</strong></th></tr></thead><tbody><tr><td>Additional Widget</td><td>UUserWidget*</td><td><strong>Optional.</strong> A third-party widget displayed in the interaction widget, on its left side. You create and drive this widget yourself, from an external system. Use it to add an image, or information coming from a more complex system the player interacts with (for example a grapple system).</td></tr></tbody></table></div>
+<p>Version 2.0 adds two categories, <strong>Interaction Slots</strong> and <strong>Interaction IK</strong>: see <a href="interaction-slots.html#properties">Interaction slots</a> and <a href="hand-ik.html#ik-targets">Interaction Hand IK</a>.</p>
+<h2 id="functions">Functions<a class="anchor" href="#functions" aria-label="Link to this section">#</a></h2>
+<h3 id="set-interactable-name">Set Interactable Name<a class="anchor" href="#set-interactable-name" aria-label="Link to this section">#</a></h3>
+<p><strong>Description</strong> Sets the name displayed for the interactable in the prompt.</p>
+<p><strong>Parameters</strong></p>
+<ul><li><code>New Name</code> (<code>FText</code>): the new name to display (e.g. "Door", "Chest", "Terminal").</li></ul>
+<p><strong>Usage</strong> Use this function to update the name shown to the player when looking at the interactable. On Data Updated is called when the name changes.</p>
+<figure><img src="images/interactable-component-03.webp" alt="The Set Interactable Name node" loading="lazy"><figcaption>The Set Interactable Name node</figcaption></figure>
+<h3 id="set-action-name">Set Action Name<a class="anchor" href="#set-action-name" aria-label="Link to this section">#</a></h3>
+<p><strong>Description</strong> Sets the action verb shown to the player in the prompt (e.g. "Open", "Talk", "Pick Up").</p>
+<p><strong>Parameters</strong></p>
+<ul><li><code>New Name</code> (<code>FText</code>): the new action text to display.</li></ul>
+<p><strong>Usage</strong> Common use case: switching between "Open" and "Close" for a door depending on its state. On Data Updated is called when the action changes.</p>
+<figure><img src="images/interactable-component-04.webp" alt="The Set Action Name node" loading="lazy"><figcaption>The Set Action Name node</figcaption></figure>
+<h3 id="set-interact-action">Set Interact Action<a class="anchor" href="#set-interact-action" aria-label="Link to this section">#</a></h3>
+<p>Sets the <a href="#properties">Interact Action</a> of the interactable at runtime and refreshes the prompt.</p>
+<h3 id="update-interactable-text-colors">Update Interactable Text Colors<a class="anchor" href="#update-interactable-text-colors" aria-label="Link to this section">#</a></h3>
+<p>Sets the Default Interactable Name Text Color and Default Interactable Action Text Color, and refreshes the prompt. Use it to change the prompt colors at runtime. <code>BP_CollectableCube_Basic_ColorPromptDynamicChange</code> (<em>InteractableExamples</em>) is an example.</p>
+<h3 id="get-interactable-name-text-color--get-interactable-action-text-color">Get Interactable Name Text Color / Get Interactable Action Text Color<a class="anchor" href="#get-interactable-name-text-color--get-interactable-action-text-color" aria-label="Link to this section">#</a></h3>
+<p>Overridable functions that return the colors of the prompt texts. By default, they return the Default Interactable Name / Action Text Color properties. Override them to compute the colors dynamically; the properties are then no longer used.</p>
+<h3 id="force-refresh">Force Refresh<a class="anchor" href="#force-refresh" aria-label="Link to this section">#</a></h3>
+<p>Calls On Data Updated, for example to make the UI update after you changed something it displays.</p>
+<h3 id="can-interact-with">Can Interact With<a class="anchor" href="#can-interact-with" aria-label="Link to this section">#</a></h3>
+<p><strong>Description</strong> Checks whether a specific pawn is allowed to interact with this interactable. Override this function in child classes to define custom logic (e.g. check whether a door is locked).</p>
+<p>The default implementation refuses the interaction when the interactable is locked by another player (Network Locked Message Text) or, with interaction slots, when every slot is taken (Slots Full Message Text), then checks the <a href="#check-interaction-conditions">Interaction Conditions</a>.</p>
+<p><strong>Parameters</strong></p>
+<ul><li><code>Interactor Pawn</code> (<code>APawn</code>): the player or NPC attempting the interaction.</li></ul>
+<p><strong>Returns</strong></p>
+<ul><li><code>Interact Info</code> (<code>FText</code>): a message explaining why the interaction is not allowed.</li><li><code>Return Value</code> (<code>bool</code>): <code>true</code> if the interaction is allowed, <code>false</code> otherwise.</li></ul>
+<p><strong>Usage</strong> If the interaction is denied, the <code>Interact Info</code> text is shown instead of the action name (e.g. "Locked" instead of "Open").</p>
+<figure><img src="images/interactable-component-05.webp" alt="Overriding Can Interact With" loading="lazy"><figcaption>Overriding Can Interact With</figcaption></figure>
+<p><strong>Example:</strong></p>
+<figure><img src="images/interactable-component-06.webp" alt="Example implementation of Can Interact With" loading="lazy"><figcaption>Example implementation of Can Interact With</figcaption></figure>
+<p>The text returned by this function is displayed in the UI when the interaction conditions are not met:</p>
+<figure><img src="images/interactable-component-07.webp" alt="The prompt showing the text returned by Can Interact With" loading="lazy"><figcaption>The prompt showing the text returned by Can Interact With</figcaption></figure>
+<h3 id="can-be-focused">Can Be Focused<a class="anchor" href="#can-be-focused" aria-label="Link to this section">#</a></h3>
+<p><strong>Description</strong> Checks whether a specific pawn is allowed to focus this interactable. Override this function in child classes to implement custom logic. For example, an Actor may be interactable, but you might not want it to be focusable while the character is already using it.</p>
+<p><strong>Parameters</strong></p>
+<ul><li><code>Interactor Pawn</code> (<code>APawn</code>): the player attempting to interact with the interactable.</li><li><code>Distance</code> (<code>float</code>): the distance between the interactor and the interactable, as measured by the search strategy.</li></ul>
+<p><strong>Returns</strong></p>
+<ul><li><code>Return Value</code> (<code>bool</code>): <code>true</code> if the interactable can be focused, <code>false</code> otherwise. The default implementation returns true when Distance is within Max Interaction Distance.</li></ul>
+<p><strong>Usage</strong> If the focus is denied, the interaction widget is not displayed for this interactable. Additionally, when this function returns <code>false</code>, the interactable is ignored by the search strategies, allowing other nearby interactables to be focused instead.</p>
+<h3 id="show-widget">Show Widget<a class="anchor" href="#show-widget" aria-label="Link to this section">#</a></h3>
+<p><strong>Description</strong> Checks whether a specific pawn is allowed to see the interaction widget. Override this function in child classes to implement custom logic. For example, an Actor may still be focusable and interactable, but you may want to hide its interaction widget depending on the state of other systems (e.g. while the player is sitting on it). The result is evaluated again while the interactable stays focused, and On Show Widget Status Changed is called when it changes.</p>
+<p><strong>Parameters</strong></p>
+<ul><li><code>Interactor Pawn</code> (<code>APawn</code>): the player attempting to interact with the interactable.</li></ul>
+<p><strong>Returns</strong></p>
+<ul><li><code>Return Value</code> (<code>bool</code>): <code>true</code> if the interaction widget can be displayed, <code>false</code> otherwise. Default: true.</li></ul>
+<h3 id="check-interaction-conditions">Check Interaction Conditions<a class="anchor" href="#check-interaction-conditions" aria-label="Link to this section">#</a></h3>
+<p><strong>Description</strong> Checks the list of prerequisites (<code>Interaction Conditions</code>) defined on this interactable. It is used by the default <code>Can Interact With</code> implementation, and exposed so it can be reused in your overrides.</p>
+<p><strong>Parameters</strong></p>
+<ul><li><code>Interactor Pawn</code> (<code>APawn</code>): the player or NPC attempting the interaction.</li></ul>
+<p><strong>Returns</strong></p>
+<ul><li><code>Interact Info</code> (<code>FText</code>): the message of the first failed prerequisite, if any.</li><li><code>Return Value</code> (<code>bool</code>): <code>true</code> if all conditions are satisfied, <code>false</code> otherwise.</li></ul>
+<p><strong>Usage</strong> Call this function inside a custom <code>Can Interact With</code> override to keep the default condition checking while adding your own logic (e.g. a door lock state).</p>
+<figure><img src="images/interactable-component-08.webp" alt="Check Interaction Conditions called in a Can Interact With override" loading="lazy"><figcaption>Check Interaction Conditions called in a Can Interact With override</figcaption></figure>
+<h2 id="events-and-event-dispatchers">Events and event dispatchers<a class="anchor" href="#events-and-event-dispatchers" aria-label="Link to this section">#</a></h2>
+<p>Each event is called during the interaction process and comes with a matching <strong>event dispatcher</strong> for external binding: implement the event in a child class of the Interactable Component, or bind the dispatcher from any Blueprint.</p>
+<p>Unless specified otherwise, events and dispatchers have the following parameters:</p>
+<ul><li><code>Interactor Pawn</code> (<code>APawn</code>): the player or NPC that initiated or is affected by the event.</li><li>for <strong>event dispatchers</strong> only: <code>Interactable</code> (<code>UInteractableComponent</code>), the component instance related to the event.</li></ul>
+<h3 id="oninteractionstart--on-interaction-started">OnInteractionStart / On Interaction Started<a class="anchor" href="#oninteractionstart--on-interaction-started" aria-label="Link to this section">#</a></h3>
+<p><strong>Called when the interaction begins</strong>, for example when the player starts pressing the Interact key.</p>
+<ul><li><strong>Event</strong>: used to implement the interaction behavior in Blueprint child classes.</li><li><strong>Dispatcher</strong>: allows external systems (UI, logic...) to react when an interaction starts.</li></ul>
+<figure><img src="images/interactable-component-09.webp" alt="The On Interaction Started event" loading="lazy"><figcaption>The On Interaction Started event</figcaption></figure>
+<h3 id="oninteract--on-interacted">OnInteract / On Interacted<a class="anchor" href="#oninteract--on-interacted" aria-label="Link to this section">#</a></h3>
+<p><strong>Called when the interaction is validated</strong>, either instantly or after the hold time (Interaction Required Time).</p>
+<ul><li>This is typically where the main action happens (pick up an item, open a door, start a dialogue).</li><li>The dispatcher can be used to notify gameplay systems or update the UI or state.</li></ul>
+<figure><img src="images/interactable-component-10.webp" alt="The On Interacted event" loading="lazy"><figcaption>The On Interacted event</figcaption></figure>
+<h3 id="oninteractionstop--on-interaction-stopped">OnInteractionStop / On Interaction Stopped<a class="anchor" href="#oninteractionstop--on-interaction-stopped" aria-label="Link to this section">#</a></h3>
+<p><strong>Called when the interaction ends</strong>: when the player releases the Interact key (before or after the interaction was validated), when the interactable loses the focus during an interaction, or when a <a href="interaction-slots.html#one-shot-and-persistent-interactions">persistent interaction</a> is ended.</p>
+<ul><li>Useful to reset animation states or sounds, or to stop feedback.</li><li>For hold-to-interact interactables, it lets you handle interactions released before the end.</li></ul>
+<figure><img src="images/interactable-component-11.webp" alt="The On Interaction Stopped event" loading="lazy"><figcaption>The On Interaction Stopped event</figcaption></figure>
+<h3 id="oninteractionfail--on-interaction-failed">OnInteractionFail / On Interaction Failed<a class="anchor" href="#oninteractionfail--on-interaction-failed" aria-label="Link to this section">#</a></h3>
+<p><em>Introduced in version 1.1.0.</em></p>
+<p>Called when the interaction is refused, i.e. when <code>Can Interact With</code> returns false (and, since 2.0, when no interaction slot is free or an NPC order fails).</p>
+<ul><li>Useful to play a sound when, for example, a player tries to open a locked door.</li></ul>
+<h3 id="on-data-updated">On Data Updated<a class="anchor" href="#on-data-updated" aria-label="Link to this section">#</a></h3>
+<p>Dispatcher called when Set Action Name or Set Interactable Name changes the displayed text (the new value is different from the previous one). It is also called by Force Refresh, Set Interact Action and Update Interactable Text Colors. The interaction widget uses it to refresh itself. It has no parameter.</p>
+<h3 id="on-show-widget-status-changed">On Show Widget Status Changed<a class="anchor" href="#on-show-widget-status-changed" aria-label="Link to this section">#</a></h3>
+<p>Dispatcher called when the result of Show Widget changes for the pawn focusing this interactable. Parameters: <code>Interactor Pawn</code>, <code>Interactable</code> and <code>New State</code> (<code>bool</code>, true = the widget can be displayed).</p>
+<h3 id="onfocusgained--on-gained-focus">OnFocusGained / On Gained Focus<a class="anchor" href="#onfocusgained--on-gained-focus" aria-label="Link to this section">#</a></h3>
+<p><strong>Called when a player starts looking at or targeting the interactable</strong>, typically when the prompt becomes visible.</p>
+<ul><li>Use it to play focus effects, highlight the object, or show additional information.</li><li>In multiplayer, each player triggers it individually.</li></ul>
+<figure><img src="images/interactable-component-12.webp" alt="The On Gained Focus event" loading="lazy"><figcaption>The On Gained Focus event</figcaption></figure>
+<p><strong>On First Focus Gained (dispatcher only)</strong></p>
+<p><strong>Called only when the <em>first</em> player gains focus on the interactable.</strong> In multiplayer, it happens once, when the first player looks at it.</p>
+<ul><li>Useful to trigger global reactions, e.g. auto-opening a door when at least one player is nearby.</li></ul>
+<h3 id="onfocuslost--on-lost-focus">OnFocusLost / On Lost Focus<a class="anchor" href="#onfocuslost--on-lost-focus" aria-label="Link to this section">#</a></h3>
+<p><strong>Called when a player stops looking at or targeting the interactable</strong>, and the prompt is hidden.</p>
+<ul><li>Common use case: remove highlights or hide contextual UI.</li></ul>
+<figure><img src="images/interactable-component-13.webp" alt="The On Lost Focus event" loading="lazy"><figcaption>The On Lost Focus event</figcaption></figure>
+<p><strong>On Last Focus Lost (dispatcher only)</strong></p>
+<p><strong>Called only when the <em>last</em> player stops looking at the interactable.</strong> In multiplayer, it is called once all players have lost focus.</p>
+<ul><li>Common use case: close a door only when no one is looking anymore, deactivate effects when no players are nearby, etc.</li></ul>
+<h3 id="oninteractablestatechange--on-interactable-state-changed">OnInteractableStateChange / On Interactable State Changed<a class="anchor" href="#oninteractablestatechange--on-interactable-state-changed" aria-label="Link to this section">#</a></h3>
+<p><strong>Called when the interactable is locked or unlocked for a specific player.</strong></p>
+<p>This event is only called on interactables that:</p>
+<ul><li>require an <strong>Interaction Required Time</strong> (not instant),</li><li>have the <strong>Only One Interactor At A Time</strong> option enabled,</li><li>and do not use <a href="interaction-slots.html">interaction slots</a> (slots replace this lock with one reservation per slot).</li></ul>
+<p>It is mainly used to <strong>track who owns the interaction while it runs</strong>, especially in multiplayer, for example to prevent others from interacting and to update the UI accordingly.</p>
+<figure><img src="images/interactable-component-14.webp" alt="The On Interactable State Changed event" loading="lazy"><figcaption>The On Interactable State Changed event</figcaption></figure>
+<p><strong>Event:</strong> <code>OnInteractableStateChange</code></p>
+<p><strong>Parameters:</strong></p>
+<ul><li><code>Locked For Pawn</code> (<code>APawn</code>): the player for whom the interactable is now locked (none when it is released).</li><li><code>Lock State</code> (<code>bool</code>): <code>true</code> if the interactable has just been locked; <code>false</code> if it has just been released.</li></ul>
+<p>Use this event in child Blueprint classes to update behavior or internal logic when the interaction exclusivity changes.</p>
+<p><strong>Event dispatcher:</strong> <code>On Interactable State Changed</code></p>
+<p><strong>Parameters:</strong></p>
+<ul><li><code>Interactable</code> (<code>UInteractableComponent</code>): the component whose state has changed.</li><li><code>Locked For</code> (<code>APawn</code>): the player who locked the interactable (none when it is released).</li><li><code>Lock State</code> (<code>bool</code>): <code>true</code> if the interactable is now locked; <code>false</code> if it's available again.</li></ul>
+<p>Use this dispatcher to:</p>
+<ul><li>update <strong>UI prompts</strong> to show that the object is currently in use;</li><li>trigger <strong>visual feedback</strong> (e.g. show a "busy" status on the object);</li><li>coordinate <strong>multiplayer behavior</strong>, such as disabling interaction inputs for others while one player is interacting.</li></ul>
+<div class="callout callout-tip"><p class="callout-title">Tip</p><p>If a player starts using a terminal that takes 3 seconds to activate and only one player is allowed at a time, this event tells who is currently using it, and when it becomes available again. This gives multiplayer-safe interactions with proper feedback for all connected players.</p></div>
+<h3 id="interaction-slot-events">Interaction slot events<a class="anchor" href="#interaction-slot-events" aria-label="Link to this section">#</a></h3>
+<p>Version 2.0 adds four events, each with its dispatcher: <strong>On Slot Assign / On Slot Assigned</strong>, <strong>On Alignment Start / On Alignment Started</strong>, <strong>On Alignment Complete / On Alignment Completed</strong> and <strong>On Alignment Cancel / On Alignment Canceled</strong>. See <a href="interaction-slots.html#events">Interaction slots</a>.</p>
+<h3 id="notes-and-best-practices">Notes and best practices<a class="anchor" href="#notes-and-best-practices" aria-label="Link to this section">#</a></h3>
+<ul><li>All events can be implemented, and all dispatchers bound, in Blueprint.</li><li>The split between local events and external event dispatchers allows both component-level logic and global reactions.</li><li>The focus events (On First Focus Gained, On Last Focus Lost...) are especially useful in multiplayer, to avoid duplicate triggers.</li></ul>
+</article>
+<footer class="pager"><a class="prev" href="search-strategies.html"><span>Previous</span>Search strategies</a><a class="next" href="prerequisites.html"><span>Next</span>Interaction prerequisites</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#what-is-an-interactable">What is an interactable?</a></li><li class="l2"><a href="#creating-a-new-interactable">Creating a new interactable</a></li><li class="l2"><a href="#enabling-and-disabling-interactables">Enabling and disabling interactables</a></li><li class="l2"><a href="#chaining-interactables">Chaining interactables</a></li><li class="l2"><a href="#multiplayer-support">Multiplayer support</a></li><li class="l2"><a href="#properties">Properties</a></li><li class="l2"><a href="#functions">Functions</a></li><li class="l3"><a href="#set-interactable-name">Set Interactable Name</a></li><li class="l3"><a href="#set-action-name">Set Action Name</a></li><li class="l3"><a href="#set-interact-action">Set Interact Action</a></li><li class="l3"><a href="#update-interactable-text-colors">Update Interactable Text Colors</a></li><li class="l3"><a href="#get-interactable-name-text-color--get-interactable-action-text-color">Get Interactable Name Text Color / Get Interactable Action Text Color</a></li><li class="l3"><a href="#force-refresh">Force Refresh</a></li><li class="l3"><a href="#can-interact-with">Can Interact With</a></li><li class="l3"><a href="#can-be-focused">Can Be Focused</a></li><li class="l3"><a href="#show-widget">Show Widget</a></li><li class="l3"><a href="#check-interaction-conditions">Check Interaction Conditions</a></li><li class="l2"><a href="#events-and-event-dispatchers">Events and event dispatchers</a></li><li class="l3"><a href="#oninteractionstart--on-interaction-started">OnInteractionStart / On Interaction Started</a></li><li class="l3"><a href="#oninteract--on-interacted">OnInteract / On Interacted</a></li><li class="l3"><a href="#oninteractionstop--on-interaction-stopped">OnInteractionStop / On Interaction Stopped</a></li><li class="l3"><a href="#oninteractionfail--on-interaction-failed">OnInteractionFail / On Interaction Failed</a></li><li class="l3"><a href="#on-data-updated">On Data Updated</a></li><li class="l3"><a href="#on-show-widget-status-changed">On Show Widget Status Changed</a></li><li class="l3"><a href="#onfocusgained--on-gained-focus">OnFocusGained / On Gained Focus</a></li><li class="l3"><a href="#onfocuslost--on-lost-focus">OnFocusLost / On Lost Focus</a></li><li class="l3"><a href="#oninteractablestatechange--on-interactable-state-changed">OnInteractableStateChange / On Interactable State Changed</a></li><li class="l3"><a href="#interaction-slot-events">Interaction slot events</a></li><li class="l3"><a href="#notes-and-best-practices">Notes and best practices</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

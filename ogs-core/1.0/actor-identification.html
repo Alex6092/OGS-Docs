@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persistent actor IDs - OGS Core</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="actor-identification" data-online="https://alex6092.github.io/OGS-Docs/ogs-core/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">OGS Core</a><span id="version" class="version">v1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Project Setup wizard</a></li><li class="nav-section">Reference</li><li><a href="controller-input-data.html">Controller input data</a></li><li><a href="ui-resources.html">Fonts and text styles</a></li><li class="active"><a href="actor-identification.html">Persistent actor IDs</a><ul class="nav-sub"><li><a href="#paid-tag">The PAID tag</a></li><li><a href="#automatic">Automatic IDs in the editor</a></li><li><a href="#blueprint-functions">Blueprint functions</a></li></ul></li></ul></nav>
+<main>
+<article>
+<h1 id="persistent-actor-ids">Persistent actor IDs</h1>
+<p>Save systems need to find the same actor again when a game is loaded, in a new session. Actor names and object pointers are not reliable for that, so OGS Core gives every actor placed in a level a <strong>persistent ID</strong>: a GUID stored as an actor tag. The OGS plugins use it to identify actors in their saved data, and you can use it in your own save system.</p>
+<h2 id="paid-tag">The PAID tag<a class="anchor" href="#paid-tag" aria-label="Link to this section">#</a></h2>
+<p>The ID is stored in the actor's <strong>Tags</strong> property (Details panel) as:</p>
+<pre><code>PAID:&lt;32 hexadecimal digits&gt;</code></pre>
+<p>For example <code>PAID:0123456789ABCDEF0123456789ABCDEF</code>. Because it is a regular tag, it is saved with the level and is available in packaged games.</p>
+<h2 id="automatic">Automatic IDs in the editor<a class="anchor" href="#automatic" aria-label="Link to this section">#</a></h2>
+<p>You have nothing to do for the actors placed in your levels. In the editor, OGS Core adds the <code>PAID:</code> tag automatically, using the actor's own editor GUID:</p>
+<ul><li>to every actor of a level when you open it in the editor,</li><li>to every actor you add to a level.</li></ul>
+<p>Actors that already have a <code>PAID:</code> tag are left unchanged, so an ID never changes once assigned.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>When you open a level that contains actors without an ID (for example the first time after installing OGS Core), the level is marked as modified: <strong>save it</strong> so the IDs are kept.</p></div>
+<div class="callout callout-warning"><p class="callout-title">Warning</p><p>Duplicating an actor (copy/paste, <em>Duplicate</em>, Alt+drag) also copies its tags, so the copy keeps the <code>PAID:</code> tag of the original and both actors share the same ID. If the copy needs its own ID, delete its <code>PAID:</code> tag: a new one is added the next time the level is opened.</p></div>
+<h2 id="blueprint-functions">Blueprint functions<a class="anchor" href="#blueprint-functions" aria-label="Link to this section">#</a></h2>
+<p>Two functions are available in the <strong>OGS Core</strong> category of the Blueprint context menu.</p>
+<h3 id="get-actor-guid">Get Actor Guid<a class="anchor" href="#get-actor-guid" aria-label="Link to this section">#</a></h3>
+<p><code>OGSCore_GetActorGuid(Actor) -&gt; Guid</code></p>
+<p>Returns the persistent ID of an actor, read from its <code>PAID:</code> tag. If the actor has no <code>PAID:</code> tag, the returned GUID is invalid (all zeros): check it with <strong>Is Valid</strong> before using it.</p>
+<div class="callout callout-warning"><p class="callout-title">Warning</p><p>Always pass a valid actor reference to this function.</p></div>
+<h3 id="add-guid-as-tag">Add Guid As Tag To Actor<a class="anchor" href="#add-guid-as-tag" aria-label="Link to this section">#</a></h3>
+<p><code>OGSCore_AddGuidAsTagToActor(Actor, Guid)</code></p>
+<p>Gives an ID to an actor that does not have one, typically an actor <strong>spawned at runtime</strong> (the automatic IDs only exist for actors placed in the editor). Create the GUID with <strong>New Guid</strong>, store it in your save data, and give the same GUID back to the actor you spawn when the game is loaded.</p>
+<p>The function does nothing if the actor is not valid, if the GUID is not valid, or if the actor already has a <code>PAID:</code> tag.</p>
+</article>
+<footer class="pager"><a class="prev" href="ui-resources.html"><span>Previous</span>Fonts and text styles</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#paid-tag">The PAID tag</a></li><li class="l2"><a href="#automatic">Automatic IDs in the editor</a></li><li class="l2"><a href="#blueprint-functions">Blueprint functions</a></li><li class="l3"><a href="#get-actor-guid">Get Actor Guid</a></li><li class="l3"><a href="#add-guid-as-tag">Add Guid As Tag To Actor</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

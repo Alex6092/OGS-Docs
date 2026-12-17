@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User interface - Interaction Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="user-interface" data-online="https://alex6092.github.io/OGS-Docs/interaction-master/2.0" data-version="2.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Interaction Master</a><span id="version" class="version">v2.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li class="active"><a href="user-interface.html">User interface</a><ul class="nav-sub"><li><a href="#screen-center">With the Trace Screen Center strategy</a></li><li><a href="#widget-actor">With other strategies or in third-person games</a></li></ul></li><li><a href="first-interactable.html">Create interactable objects</a></li><li class="nav-section">Core concepts</li><li><a href="interactor-component.html">Interactor Component</a></li><li><a href="search-strategies.html">Search strategies</a></li><li><a href="interactable-component.html">Interactable Component</a></li><li><a href="prerequisites.html">Interaction prerequisites</a></li><li class="nav-section">Physical interactions (2.0)</li><li><a href="interaction-slots.html">Interaction slots</a></li><li><a href="npc-interactor.html">NPC Interactor Component</a></li><li><a href="hand-ik.html">Interaction Hand IK</a></li><li><a href="interaction-animations.html">Interaction animations</a></li><li class="nav-section">Examples &amp; integrations</li><li><a href="examples.html">Interactable examples</a></li><li><a href="dqm-integration.html">Integration with Dialogue &amp; Quest Master</a></li></ul></nav>
+<main>
+<article>
+<h1 id="user-interface">User interface</h1>
+<p>The interaction prompt (interactable name, action name and input key) is the <code>WBP_InteractionWidget</code> widget, in the plugin content (<em>Blueprints / UI</em>). It uses the <strong>OGS Core</strong> text styles, which is why OGS Core is required (see <a href="installation.html#1-enabling-required-plugins">Installation</a>). There are two ways to display it.</p>
+<h2 id="screen-center">With the Trace Screen Center strategy<a class="anchor" href="#screen-center" aria-label="Link to this section">#</a></h2>
+<p>With the default <a href="search-strategies.html">search strategy</a>, the player aims at interactables with the center of the screen: display <code>WBP_InteractionWidget</code> in the center of your game UI.</p>
+<p>If you already have a User Widget for your game UI, open it. Otherwise, create one (right-click in the Content Drawer, <strong>User Interface &gt; Widget Blueprint</strong>) and open it.</p>
+<p>In the widget editor, search for <strong>Interaction Widget</strong> in the Palette and add it to your game UI:</p>
+<ul><li>anchor it to the center of the screen;</li><li>set its <strong>Size X</strong> to 400 and its <strong>Size Y</strong> to 100;</li><li>set its <strong>Alignment</strong> to 0.0 and 0.5;</li><li>you can also offset it a little to the right, so it is not displayed on top of your character.</li></ul>
+<figure><img src="images/user-interface-01.webp" alt="WBP_InteractionWidget added to a game UI and anchored to the center of the screen" loading="lazy"><figcaption>WBP_InteractionWidget added to a game UI and anchored to the center of the screen</figcaption></figure>
+<p>If you just created your UI, don't forget to add it to the viewport (for example in your custom Player Controller class).</p>
+<figure><img src="images/user-interface-02.webp" alt="Adding the game UI to the viewport in the Player Controller" loading="lazy"><figcaption>Adding the game UI to the viewport in the Player Controller</figcaption></figure>
+<h2 id="widget-actor">With other strategies or in third-person games<a class="anchor" href="#widget-actor" aria-label="Link to this section">#</a></h2>
+<p>For third-person games, or when using the <strong>Search Around Player</strong> strategy, you may want the interaction widget to appear next to the interactable actor. To do this, use <code>BP_InteractionWidgetActor</code> (<em>Blueprints / WidgetActor</em>): simply place it in your level.</p>
+<figure><img src="images/user-interface-03.webp" alt="BP_InteractionWidgetActor placed in the level" loading="lazy"><figcaption>BP_InteractionWidgetActor placed in the level</figcaption></figure>
+<h3 id="adjusting-the-widget-position">Adjusting the widget position<a class="anchor" href="#adjusting-the-widget-position" aria-label="Link to this section">#</a></h3>
+<p>With <code>BP_InteractionWidgetActor</code>, the interaction widget is sometimes not positioned correctly on an interactable:</p>
+<figure><img src="images/user-interface-04.webp" alt="The interaction widget badly placed on an interactable" loading="lazy"><figcaption>The interaction widget badly placed on an interactable</figcaption></figure>
+<p>To fix this, define where the widget should appear on that interactable actor:</p>
+<ol><li><p>Add an <strong>Arrow Component</strong> to the actor and place it at the desired widget location.</p>
+<figure><img src="images/user-interface-05.webp" alt="An Arrow Component placed where the widget should appear" loading="lazy"><figcaption>An Arrow Component placed where the widget should appear</figcaption></figure></li><li>In <strong>Class Settings</strong>, add <code>BPI_InteractionWidgetPosition</code> to the <strong>Implemented Interfaces</strong>.</li><li><p>Implement its <code>GetInteractionWidgetAttachPoint</code> function to return the Arrow Component.</p>
+<figure><img src="images/user-interface-06.webp" alt="GetInteractionWidgetAttachPoint returning the Arrow Component" loading="lazy"><figcaption>GetInteractionWidgetAttachPoint returning the Arrow Component</figcaption></figure></li></ol>
+<p>Result:</p>
+<figure><img src="images/user-interface-07.webp" alt="The interaction widget displayed at the arrow location" loading="lazy"><figcaption>The interaction widget displayed at the arrow location</figcaption></figure>
+</article>
+<footer class="pager"><a class="prev" href="installation.html"><span>Previous</span>Installation</a><a class="next" href="first-interactable.html"><span>Next</span>Create interactable objects</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#screen-center">With the Trace Screen Center strategy</a></li><li class="l2"><a href="#widget-actor">With other strategies or in third-person games</a></li><li class="l3"><a href="#adjusting-the-widget-position">Adjusting the widget position</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

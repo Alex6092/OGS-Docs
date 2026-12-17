@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Setup wizard - OGS Core</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="setup-wizard" data-online="https://alex6092.github.io/OGS-Docs/ogs-core/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">OGS Core</a><span id="version" class="version">v1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li class="active"><a href="setup-wizard.html">Project Setup wizard</a><ul class="nav-sub"><li><a href="#open">Opening the wizard</a></li><li><a href="#using">Using the wizard</a></li><li><a href="#enhanced-input">Enhanced Input enabled</a></li><li><a href="#common-ui-viewport">Common UI game viewport</a></li><li><a href="#controller-input-data">Controller input data (Windows)</a></li><li><a href="#show-content">Show Engine &amp; Plugin content</a></li><li><a href="#manual-steps">What the wizard does not do</a></li></ul></li><li class="nav-section">Reference</li><li><a href="controller-input-data.html">Controller input data</a></li><li><a href="ui-resources.html">Fonts and text styles</a></li><li><a href="actor-identification.html">Persistent actor IDs</a></li></ul></nav>
+<main>
+<article>
+<h1 id="project-setup-wizard">Project Setup wizard</h1>
+<p>OGS Core includes a <strong>Project Setup wizard</strong> that checks the project settings needed by the OGS Suite and fixes them for you. It is the recommended way to <a href="installation.html">install</a> OGS Core in a new or existing project.</p>
+<p>The wizard belongs to OGS Core and works on its own: the other OGS plugins (for example Dialogue &amp; Quest Master) have their own setup wizard for their specific steps, and point you to this one for the shared settings.</p>
+<h2 id="open">Opening the wizard<a class="anchor" href="#open" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Tools &gt; OGS Suite &gt; OGS Core Setup…</strong> in the main menu.</li><li>The <strong>OGS Core</strong> button in the Level Editor toolbar.</li><li>When the editor starts and at least one item needs action, a notification says <em>Your project isn't fully configured for the OGS tool suite.</em> Click <strong>Configure…</strong> to open the wizard, <strong>Not now</strong> to close the notification, or <strong>Never</strong> to stop showing it for this project (this choice is only stored on your computer).</li></ul>
+<h2 id="using">Using the wizard<a class="anchor" href="#using" aria-label="Link to this section">#</a></h2>
+<p>The <strong>OGS Core — Project Setup</strong> window lists one item per setting, with its status:</p>
+<ul><li>a green check: the item is configured, nothing to do;</li><li>a yellow warning: optional item, recommended but not blocking;</li><li>a red error: the item needs action.</li></ul>
+<p>For each item that is not configured:</p>
+<ul><li><strong>Fix</strong> applies the change.</li><li><strong>Settings…</strong> opens the matching Project Settings page, if you prefer to change the setting by hand.</li></ul>
+<p>The buttons at the bottom of the window:</p>
+<ul><li><strong>Fix All</strong> applies every fix at once. Items already configured are skipped, so you can run it again safely.</li><li><strong>Re-check</strong> runs the checks again, for example after you changed a setting by hand.</li><li><strong>Documentation</strong> opens the <a href="installation.html">installation guide</a> in the built-in documentation.</li><li><strong>Restart Editor Now</strong> appears after a fix that needs a restart to take effect.</li><li><strong>Close</strong> closes the window. You can come back to the wizard at any time.</li></ul>
+<p>A notification lists what each fix changed. The project settings are saved in your project's <code>Config</code> folder (<code>DefaultInput.ini</code>, <code>DefaultEngine.ini</code>, <code>DefaultGame.ini</code>): commit them so that your whole team gets them.</p>
+<h2 id="enhanced-input">Enhanced Input enabled<a class="anchor" href="#enhanced-input" aria-label="Link to this section">#</a></h2>
+<p>The OGS plugins use Enhanced Input. This item checks that <strong>Project Settings &gt; Engine &gt; Input &gt; Default Classes</strong> uses the Enhanced Input classes:</p>
+<ul><li><strong>Default Player Input Class</strong>: <code>EnhancedPlayerInput</code>,</li><li><strong>Default Input Component Class</strong>: <code>EnhancedInputComponent</code>.</li></ul>
+<p>The item shows the current player input class. <strong>Fix</strong> sets both classes (saved in <code>DefaultInput.ini</code>). If the Enhanced Input classes cannot be found, check that the <strong>Enhanced Input</strong> plugin is enabled. Restart the editor after the fix.</p>
+<div class="callout callout-warning"><p class="callout-title">Warning</p><p>This item does not check the <strong>Enable Enhanced Input Support</strong> option of the Common Input Settings: verify it by hand (see <a href="installation.html#4-enable-enhanced-input-support-in-common-input">Installation</a>).</p></div>
+<h2 id="common-ui-viewport">Common UI game viewport<a class="anchor" href="#common-ui-viewport" aria-label="Link to this section">#</a></h2>
+<p>Common UI routes input to your widgets through its own game viewport client. This item checks that <strong>Project Settings &gt; Engine &gt; General Settings &gt; Default Classes &gt; Game Viewport Client Class</strong> is <code>CommonGameViewportClient</code>, and shows the current value.</p>
+<p><strong>Fix</strong> sets it (saved in <code>DefaultEngine.ini</code>). Restart the editor after the fix.</p>
+<h2 id="controller-input-data">Controller input data (Windows)<a class="anchor" href="#controller-input-data" aria-label="Link to this section">#</a></h2>
+<p>The OGS plugins display their button prompts with Common Input. This item checks that the <strong>Windows</strong> controller data of <strong>Project Settings &gt; Game &gt; Common Input Settings</strong> contains both OGS entries:</p>
+<ul><li><code>OGS_CID_Xbox</code>,</li><li><code>OGS_CID_KeyboardMouse</code>.</li></ul>
+<p><strong>Fix</strong> adds the missing entries (saved in <code>DefaultGame.ini</code>). It does not remove or replace the controller data you already have. Restart the editor after the fix.</p>
+<p>If the Common Input platform settings cannot be read, the item shows a warning instead: configure the controller data by hand (see <a href="installation.html#6-add-the-controller-input-data">Installation</a>). Other platforms are not configured by the wizard, see <a href="controller-input-data.html">Controller input data</a>.</p>
+<h2 id="show-content">Show Engine &amp; Plugin content<a class="anchor" href="#show-content" aria-label="Link to this section">#</a></h2>
+<p>Optional item, shown as a warning when it is not set: it checks that the Content Browser options <strong>Show Engine Content</strong> and <strong>Show Plugin Content</strong> are enabled, so that you can see the OGS assets.</p>
+<p><strong>Fix</strong> enables both options. This is an editor preference: it is stored for your own editor only, not in the project, and it does not need a restart. To change it by hand, use the Content Browser <strong>Settings</strong> menu (see <a href="installation.html#7-enable-show-engine-content-and-show-plugin-content">Installation</a>); this item has no Project Settings page.</p>
+<h2 id="manual-steps">What the wizard does not do<a class="anchor" href="#manual-steps" aria-label="Link to this section">#</a></h2>
+<p>The other installation steps are still done by hand:</p>
+<ul><li><a href="installation.html#1-enabling-the-ogs-core-plugin">enabling the OGS Core plugin</a>,</li><li><a href="installation.html#4-enable-enhanced-input-support-in-common-input">enabling Enhanced Input support in Common Input</a>,</li><li>the installation steps of each OGS plugin you use (see their own documentation).</li></ul>
+</article>
+<footer class="pager"><a class="prev" href="installation.html"><span>Previous</span>Installation</a><a class="next" href="controller-input-data.html"><span>Next</span>Controller input data</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#open">Opening the wizard</a></li><li class="l2"><a href="#using">Using the wizard</a></li><li class="l2"><a href="#enhanced-input">Enhanced Input enabled</a></li><li class="l2"><a href="#common-ui-viewport">Common UI game viewport</a></li><li class="l2"><a href="#controller-input-data">Controller input data (Windows)</a></li><li class="l2"><a href="#show-content">Show Engine &amp; Plugin content</a></li><li class="l2"><a href="#manual-steps">What the wizard does not do</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation - OGS Core</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="installation" data-online="https://alex6092.github.io/OGS-Docs/ogs-core/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">OGS Core</a><span id="version" class="version">v1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li class="active"><a href="installation.html">Installation</a><ul class="nav-sub"><li><a href="#1-enabling-the-ogs-core-plugin">1. Enabling the OGS Core plugin</a></li><li><a href="#2-running-the-project-setup-wizard">2. Running the Project Setup wizard</a></li><li><a href="#3-enhanced-input-default-classes">3. Enhanced Input default classes</a></li><li><a href="#4-enable-enhanced-input-support-in-common-input">4. Enable Enhanced Input support in Common Input</a></li><li><a href="#5-update-the-game-viewport-client-class">5. Update the Game Viewport Client Class</a></li><li><a href="#6-add-the-controller-input-data">6. Add the controller input data</a></li><li><a href="#7-enable-show-engine-content-and-show-plugin-content">7. Enable Show Engine Content and Show Plugin Content</a></li><li><a href="#next-steps">Next steps</a></li></ul></li><li><a href="setup-wizard.html">Project Setup wizard</a></li><li class="nav-section">Reference</li><li><a href="controller-input-data.html">Controller input data</a></li><li><a href="ui-resources.html">Fonts and text styles</a></li><li><a href="actor-identification.html">Persistent actor IDs</a></li></ul></nav>
+<main>
+<article>
+<h1 id="installation">Installation</h1>
+<p>This page shows every step required to start working with OGS Core in a new or existing project.</p>
+<div class="callout callout-tip"><p class="callout-title">Tip</p><p>The <a href="setup-wizard.html">Project Setup wizard</a> does steps 3, 5, 6 and 7 for you: enable the plugin, run the wizard, then come back here for <a href="#4-enable-enhanced-input-support-in-common-input">step 4</a>, which you still do by hand.</p></div>
+<h2 id="1-enabling-the-ogs-core-plugin">1. Enabling the OGS Core plugin<a class="anchor" href="#1-enabling-the-ogs-core-plugin" aria-label="Link to this section">#</a></h2>
+<p>Go to <strong>Edit &gt; Plugins</strong>, search for <em>OGS</em> and enable <strong>OGS - Core</strong> (category <em>OGS Suite</em>).</p>
+<figure><img src="images/installation-01.webp" alt="Enabling OGS Core in the Plugins window" loading="lazy"><figcaption>Enabling OGS Core in the Plugins window</figcaption></figure>
+<p>OGS Core automatically enables the engine plugins it depends on: <strong>Common UI</strong> and <strong>Enhanced Input</strong>.</p>
+<p>Restart the editor.</p>
+<h2 id="2-running-the-project-setup-wizard">2. Running the Project Setup wizard<a class="anchor" href="#2-running-the-project-setup-wizard" aria-label="Link to this section">#</a></h2>
+<p>After the restart, a notification tells you when your project is not fully configured for the OGS Suite. Click <strong>Configure…</strong>, or open the wizard from <strong>Tools &gt; OGS Suite &gt; OGS Core Setup…</strong>, then click <strong>Fix All</strong> and restart the editor.</p>
+<p>See <a href="setup-wizard.html">Project Setup wizard</a> for what each item does. The following steps describe the same settings, if you prefer to configure them by hand.</p>
+<h2 id="3-enhanced-input-default-classes">3. Enhanced Input default classes<a class="anchor" href="#3-enhanced-input-default-classes" aria-label="Link to this section">#</a></h2>
+<p>Open <strong>Edit &gt; Project Settings &gt; Engine &gt; Input</strong> and, in <strong>Default Classes</strong>, check that:</p>
+<ul><li><strong>Default Player Input Class</strong> is <code>EnhancedPlayerInput</code>,</li><li><strong>Default Input Component Class</strong> is <code>EnhancedInputComponent</code>.</li></ul>
+<p>Recent Unreal Engine templates already use these classes. Restart the editor after changing them.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>Wizard item: <a href="setup-wizard.html#enhanced-input">Enhanced Input enabled</a>.</p></div>
+<h2 id="4-enable-enhanced-input-support-in-common-input">4. Enable Enhanced Input support in Common Input<a class="anchor" href="#4-enable-enhanced-input-support-in-common-input" aria-label="Link to this section">#</a></h2>
+<p>Open the Project Settings, go to <strong>Game &gt; Common Input Settings</strong> and check that <strong>Enable Enhanced Input Support</strong> is enabled (search for <em>enhanced input</em>).</p>
+<figure><img src="images/installation-02.webp" alt="Enable Enhanced Input Support in the Common Input Settings" loading="lazy"><figcaption>Enable Enhanced Input Support in the Common Input Settings</figcaption></figure>
+<div class="callout callout-warning"><p class="callout-title">Warning</p><p>The setup wizard does not check this option: verify it by hand.</p></div>
+<h2 id="5-update-the-game-viewport-client-class">5. Update the Game Viewport Client Class<a class="anchor" href="#5-update-the-game-viewport-client-class" aria-label="Link to this section">#</a></h2>
+<p>In the Project Settings, search for <em>viewport</em> and set <strong>Engine &gt; General Settings &gt; Default Classes &gt; Game Viewport Client Class</strong> to <code>CommonGameViewportClient</code>. Common UI needs it to route input to your widgets.</p>
+<figure><img src="images/installation-03.webp" alt="Game Viewport Client Class set to CommonGameViewportClient" loading="lazy"><figcaption>Game Viewport Client Class set to CommonGameViewportClient</figcaption></figure>
+<p>Restart the editor.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>Wizard item: <a href="setup-wizard.html#common-ui-viewport">Common UI game viewport</a>.</p></div>
+<h2 id="6-add-the-controller-input-data">6. Add the controller input data<a class="anchor" href="#6-add-the-controller-input-data" aria-label="Link to this section">#</a></h2>
+<p>OGS Core provides Common Input controller data so that the OGS plugins display the right button prompts for the keyboard and mouse or an Xbox controller (see <a href="controller-input-data.html">Controller input data</a>).</p>
+<p>Open the Project Settings, search for <em>controller data</em> and, in <strong>Game &gt; Common Input Settings</strong>, add <code>OGS_CID_Xbox</code> and <code>OGS_CID_KeyboardMouse</code> to <strong>Windows &gt; Default &gt; Controller Data</strong>.</p>
+<figure><img src="images/installation-05.webp" alt="OGS_CID_Xbox and OGS_CID_KeyboardMouse in the Windows Controller Data" loading="lazy"><figcaption>OGS_CID_Xbox and OGS_CID_KeyboardMouse in the Windows Controller Data</figcaption></figure>
+<p>If you already have your own controller data, you can keep it: add the two OGS entries next to yours. Restart the editor after the change.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>Wizard item: <a href="setup-wizard.html#controller-input-data">Controller input data (Windows)</a>. The wizard only configures the <strong>Windows</strong> platform. For PlayStation button icons, see <a href="controller-input-data.html#playstation">Controller input data</a>.</p></div>
+<h2 id="7-enable-show-engine-content-and-show-plugin-content">7. Enable Show Engine Content and Show Plugin Content<a class="anchor" href="#7-enable-show-engine-content-and-show-plugin-content" aria-label="Link to this section">#</a></h2>
+<p>To see the OGS Core assets (and the content of the other OGS plugins) in the Content Browser, open the Content Browser <strong>Settings</strong> menu and check <strong>Show Engine Content</strong> and <strong>Show Plugin Content</strong>.</p>
+<figure><img src="images/installation-04.webp" alt="Show Engine Content and Show Plugin Content in the Content Browser settings" loading="lazy"><figcaption>Show Engine Content and Show Plugin Content in the Content Browser settings</figcaption></figure>
+<p>This is an editor preference: it only affects your own editor, not the project.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>Wizard item: <a href="setup-wizard.html#show-content">Show Engine &amp; Plugin content</a>.</p></div>
+<h2 id="next-steps">Next steps<a class="anchor" href="#next-steps" aria-label="Link to this section">#</a></h2>
+<p>OGS Core is ready. Install the OGS plugins you want to use (for example Dialogue &amp; Quest Master or Interaction Master) and follow their own installation guide: each of them relies on the settings above.</p>
+</article>
+<footer class="pager"><a class="prev" href="index.html"><span>Previous</span>OGS Core</a><a class="next" href="setup-wizard.html"><span>Next</span>Project Setup wizard</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#1-enabling-the-ogs-core-plugin">1. Enabling the OGS Core plugin</a></li><li class="l2"><a href="#2-running-the-project-setup-wizard">2. Running the Project Setup wizard</a></li><li class="l2"><a href="#3-enhanced-input-default-classes">3. Enhanced Input default classes</a></li><li class="l2"><a href="#4-enable-enhanced-input-support-in-common-input">4. Enable Enhanced Input support in Common Input</a></li><li class="l2"><a href="#5-update-the-game-viewport-client-class">5. Update the Game Viewport Client Class</a></li><li class="l2"><a href="#6-add-the-controller-input-data">6. Add the controller input data</a></li><li class="l2"><a href="#7-enable-show-engine-content-and-show-plugin-content">7. Enable Show Engine Content and Show Plugin Content</a></li><li class="l2"><a href="#next-steps">Next steps</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

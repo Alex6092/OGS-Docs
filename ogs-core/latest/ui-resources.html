@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fonts and text styles - OGS Core</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="ui-resources" data-online="https://alex6092.github.io/OGS-Docs/ogs-core/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">OGS Core</a><span id="version" class="version">v1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Project Setup wizard</a></li><li class="nav-section">Reference</li><li><a href="controller-input-data.html">Controller input data</a></li><li class="active"><a href="ui-resources.html">Fonts and text styles</a><ul class="nav-sub"><li><a href="#fonts">Fonts</a></li><li><a href="#text-styles">Common UI text styles</a></li></ul></li><li><a href="actor-identification.html">Persistent actor IDs</a></li></ul></nav>
+<main>
+<article>
+<h1 id="fonts-and-text-styles">Fonts and text styles</h1>
+<p>OGS Core stores the fonts and Common UI text styles shared by the OGS plugins, so they are not duplicated in each plugin. You can use them in your own user interface too.</p>
+<h2 id="fonts">Fonts<a class="anchor" href="#fonts" aria-label="Link to this section">#</a></h2>
+<p>The fonts are in the <strong>Fonts</strong> folder of the OGS Core plugin content (<code>/OGSCore/Fonts</code>).</p>
+<div class="table-wrap"><table><thead><tr><th>Font</th><th>Assets</th><th>Notes</th></tr></thead><tbody><tr><td>Oswald</td><td><code>F_OGSCore_Oswald-Regular_Font</code>, <code>F_OGSCore_Oswald-SemiBold_Font</code> (fonts) and <code>FF_OGSCore_Oswald-Regular</code>, <code>FF_OGSCore_Oswald-SemiBold</code> (font faces)</td><td>Ready to use in UMG widgets.</td></tr><tr><td>Roboto</td><td><code>Roboto-*.ttf</code> files: Thin, Light, Regular, Medium, Bold and Black, each with its italic</td><td>Font files used by the editor tools of the OGS plugins (for example the Dialogue &amp; Quest Master graph nodes).</td></tr></tbody></table></div>
+<p>Both fonts are distributed under the Apache License 2.0: the license texts (<code>OSWALD_LICENSE.txt</code>, <code>ROBOTO_LICENSE.txt</code>) are in the same folder.</p>
+<h2 id="text-styles">Common UI text styles<a class="anchor" href="#text-styles" aria-label="Link to this section">#</a></h2>
+<p>The <strong>UI &gt; Style</strong> folder (<code>/OGSCore/UI/Style</code>) contains two Common UI text styles shared by the OGS plugins:</p>
+<ul><li><code>CTS_Interactable</code>,</li><li><code>CTS_InteractAction</code>.</li></ul>
+<p>Select them in the <strong>Style</strong> property of a Common Text widget to reuse the OGS look in your own widgets.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>Do not edit the OGS Core assets directly: an update of the plugin would replace your changes. Duplicate them into your project's content first.</p></div>
+</article>
+<footer class="pager"><a class="prev" href="controller-input-data.html"><span>Previous</span>Controller input data</a><a class="next" href="actor-identification.html"><span>Next</span>Persistent actor IDs</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#fonts">Fonts</a></li><li class="l2"><a href="#text-styles">Common UI text styles</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactor Component - Interaction Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="interactor-component" data-online="https://alex6092.github.io/OGS-Docs/interaction-master/2.0" data-version="2.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Interaction Master</a><span id="version" class="version">v2.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="user-interface.html">User interface</a></li><li><a href="first-interactable.html">Create interactable objects</a></li><li class="nav-section">Core concepts</li><li class="active"><a href="interactor-component.html">Interactor Component</a><ul class="nav-sub"><li><a href="#setup">Setup</a></li><li><a href="#activating-and-deactivating">Activating and deactivating</a></li><li><a href="#is-interactable-research-enabled">Is Interactable Research Enabled</a></li><li><a href="#properties">Properties</a></li><li><a href="#functions">Functions</a></li><li><a href="#event-dispatchers">Event dispatchers</a></li></ul></li><li><a href="search-strategies.html">Search strategies</a></li><li><a href="interactable-component.html">Interactable Component</a></li><li><a href="prerequisites.html">Interaction prerequisites</a></li><li class="nav-section">Physical interactions (2.0)</li><li><a href="interaction-slots.html">Interaction slots</a></li><li><a href="npc-interactor.html">NPC Interactor Component</a></li><li><a href="hand-ik.html">Interaction Hand IK</a></li><li><a href="interaction-animations.html">Interaction animations</a></li><li class="nav-section">Examples &amp; integrations</li><li><a href="examples.html">Interactable examples</a></li><li><a href="dqm-integration.html">Integration with Dialogue &amp; Quest Master</a></li></ul></nav>
+<main>
+<article>
+<h1 id="interactor-component">Interactor Component</h1>
+<p>The <strong>Interactor Component</strong> is the player side of the interaction system. Placed on the Player Controller, it searches the world for interactables, keeps track of the one the player is focusing, and runs the interaction when the player presses the Interact input.</p>
+<p>An <strong>Interactable Component</strong> is the other side: a component you add to an Actor to make it interactive (see <a href="interactable-component.html">Interactable Component</a>).</p>
+<h2 id="setup">Setup<a class="anchor" href="#setup" aria-label="Link to this section">#</a></h2>
+<p>You need two components:</p>
+<ul><li>on your <strong>Player Controller</strong>, add the <strong>Interactor Component</strong> (see <a href="installation.html#4-the-player-controller-class">Installation</a>);</li><li>on any <strong>Actor you want to make interactive</strong>, add the <strong>Interactable Component</strong> (or a child class that you defined to add features to it).</li></ul>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>The Interactor Component must be on a Player Controller: it gets the pawn from it. For NPCs, use the <a href="npc-interactor.html">NPC Interactor Component</a> instead.</p></div>
+<h2 id="activating-and-deactivating">Activating and deactivating<a class="anchor" href="#activating-and-deactivating" aria-label="Link to this section">#</a></h2>
+<p>In many situations, you want to disable interactions temporarily: for example during a cutscene, when the player shouldn't be able to interact with anything. Use Unreal Engine's built-in <code>Activate()</code> and <code>Deactivate()</code> functions on the Interactor Component. Deactivating it ends any persistent interaction, stops the current interaction and makes the focused interactable lose the focus.</p>
+<figure><img src="images/interactor-component-01.webp" alt="Activate and Deactivate called on the Interactor Component" loading="lazy"><figcaption>Activate and Deactivate called on the Interactor Component</figcaption></figure>
+<h2 id="is-interactable-research-enabled">Is Interactable Research Enabled<a class="anchor" href="#is-interactable-research-enabled" aria-label="Link to this section">#</a></h2>
+<p>Another way to do it is to create a child class of the Interactor Component and override the <strong>Is Interactable Research Enabled</strong> function:</p>
+<figure><img src="images/interactor-component-02.webp" alt="Overriding Is Interactable Research Enabled in a child class of Interactor Component" loading="lazy"><figcaption>Overriding Is Interactable Research Enabled in a child class of Interactor Component</figcaption></figure>
+<p><strong>Description</strong> Determines whether the interactable research is enabled. When it returns false, the component stops searching and the focused interactable loses the focus.</p>
+<p><strong>Returns</strong></p>
+<ul><li><code>Return Value</code> (<code>bool</code>): <code>true</code> = interactions enabled, <code>false</code> = interactions disabled.</li></ul>
+<p><strong>Usage</strong> Override this function to enable or disable interactions dynamically, based on the state of other systems, of the character, etc.</p>
+<h2 id="properties">Properties<a class="anchor" href="#properties" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th><strong>Name</strong></th><th><strong>Type</strong></th><th><strong>Description</strong></th></tr></thead><tbody><tr><td>Debug Trace</td><td>bool</td><td>Draws the search traces during gameplay (development builds only).</td></tr><tr><td>Max Interaction Distance</td><td>float</td><td>Maximum distance (in centimeters) of the search trace. Default: 5000. Each interactable also has its own Max Interaction Distance (default 500).</td></tr><tr><td>Trace Channel</td><td>ECollisionChannel</td><td>Collision channel used by the search. Default: <strong>Visibility</strong>.</td></tr><tr><td>Search Interactable Period</td><td>float</td><td>Time (in seconds) between two searches. 0 searches every frame. Default: 0.05.</td></tr><tr><td>Search Interactable Strategies</td><td>TArray&lt;USearchInteractableStrategy&gt;</td><td>The ways of finding interactables. If left empty, the <strong>Trace Screen Center</strong> strategy is used. The strategies are tried in the order of the array: the focused interactable is the first valid result. You can define your own strategy by creating a child class of Search Interactable Strategy and implementing its Get Interactable Component function. See <a href="search-strategies.html">Search strategies</a>.</td></tr></tbody></table></div>
+<h2 id="functions">Functions<a class="anchor" href="#functions" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Start Interaction</strong> (<em>Input Used</em>, optional): starts interacting with the focused interactable. Call it when the Interact input starts. Pass the input action to enable the <a href="installation.html#handle-interact-input">input validation</a>. During a <a href="interaction-slots.html#one-shot-and-persistent-interactions">persistent interaction</a>, a new press ends the interaction instead.</li><li><strong>Stop Interaction</strong>: call it when the Interact input is released. It cancels a hold-to-interact that is not finished. It does not end a persistent interaction.</li><li><strong>End Interaction</strong> (2.0): ends the current persistent interaction, releases the slot and fires On Interaction Stopped. See <a href="interaction-slots.html#one-shot-and-persistent-interactions">Interaction slots</a>.</li><li><strong>Is Aligning</strong> (2.0, pure): true while the pawn is moving to an interaction slot. The hold countdown is paused meanwhile.</li><li><strong>Get Owner Pawn</strong>, <strong>Get Owner Player Controller</strong>, <strong>Get Max Interaction Distance</strong>, <strong>Get Trace Channel</strong>: accessors used by search strategies.</li></ul>
+<h2 id="event-dispatchers">Event dispatchers<a class="anchor" href="#event-dispatchers" aria-label="Link to this section">#</a></h2>
+<p>All of them pass the <strong>Interactor</strong> (this component) and the <strong>Interactable</strong> concerned.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Name</strong></th><th><strong>Called when</strong></th></tr></thead><tbody><tr><td>On Interactable Found</td><td>An interactable is focused (in range and found by a search strategy).</td></tr><tr><td>On Interactable Lost</td><td>The focused interactable is lost (out of range, no longer found, interactor deactivated).</td></tr><tr><td>On Interaction Start</td><td>The player starts pressing the Interact input on the focused interactable.</td></tr><tr><td>On Interaction Stop</td><td>The player releases the Interact input.</td></tr><tr><td>On Interact</td><td>The interaction is validated (just before the interactable's On Interacted).</td></tr><tr><td>On Interaction Fail</td><td>The interaction is refused (Can Interact With returned false, no free slot, or an NPC order that failed).</td></tr></tbody></table></div>
+</article>
+<footer class="pager"><a class="prev" href="first-interactable.html"><span>Previous</span>Create interactable objects</a><a class="next" href="search-strategies.html"><span>Next</span>Search strategies</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#setup">Setup</a></li><li class="l2"><a href="#activating-and-deactivating">Activating and deactivating</a></li><li class="l2"><a href="#is-interactable-research-enabled">Is Interactable Research Enabled</a></li><li class="l2"><a href="#properties">Properties</a></li><li class="l2"><a href="#functions">Functions</a></li><li class="l2"><a href="#event-dispatchers">Event dispatchers</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

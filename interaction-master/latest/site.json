@@ -1,0 +1,29 @@
+{
+  "title": "Interaction Master",
+  "version": "2.0.0",
+  "doc_version": "2.0",
+  "online_url": "https://alex6092.github.io/OGS-Docs/interaction-master/2.0",
+  "legacy_docs": [
+    {
+      "label": "Older versions (Google Doc)",
+      "url": "https://docs.google.com/document/d/1N2QgzV66FmYZq6eqv3v0qGpyQPfUu98UTKZN_FRtWp8/edit?usp=sharing"
+    }
+  ],
+  "pages": [
+    "index",
+    "whats-new",
+    "installation",
+    "user-interface",
+    "first-interactable",
+    "interactor-component",
+    "search-strategies",
+    "interactable-component",
+    "prerequisites",
+    "interaction-slots",
+    "npc-interactor",
+    "hand-ik",
+    "interaction-animations",
+    "examples",
+    "dqm-integration"
+  ]
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation - Interaction Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="installation" data-online="https://alex6092.github.io/OGS-Docs/interaction-master/2.0" data-version="2.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Interaction Master</a><span id="version" class="version">v2.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li class="active"><a href="installation.html">Installation</a><ul class="nav-sub"><li><a href="#1-enabling-required-plugins">1. Enabling required plugins</a></li><li><a href="#2-enable-show-engine-content-and-show-plugin-content">2. Enable Show Engine Content and Show Plugin Content</a></li><li><a href="#3-adding-the-input-action-to-your-input-mapping-context">3. Adding the Input Action to your Input Mapping Context</a></li><li><a href="#4-the-player-controller-class">4. The Player Controller class</a></li><li><a href="#handle-interact-input">5. Handling the Interact input</a></li><li><a href="#6-setting-up-collision">6. Setting up collision</a></li></ul></li><li><a href="user-interface.html">User interface</a></li><li><a href="first-interactable.html">Create interactable objects</a></li><li class="nav-section">Core concepts</li><li><a href="interactor-component.html">Interactor Component</a></li><li><a href="search-strategies.html">Search strategies</a></li><li><a href="interactable-component.html">Interactable Component</a></li><li><a href="prerequisites.html">Interaction prerequisites</a></li><li class="nav-section">Physical interactions (2.0)</li><li><a href="interaction-slots.html">Interaction slots</a></li><li><a href="npc-interactor.html">NPC Interactor Component</a></li><li><a href="hand-ik.html">Interaction Hand IK</a></li><li><a href="interaction-animations.html">Interaction animations</a></li><li class="nav-section">Examples &amp; integrations</li><li><a href="examples.html">Interactable examples</a></li><li><a href="dqm-integration.html">Integration with Dialogue &amp; Quest Master</a></li></ul></nav>
+<main>
+<article>
+<h1 id="installation">Installation</h1>
+<p>This page shows every step required to start working with Interaction Master in a new or existing project.</p>
+<h2 id="1-enabling-required-plugins">1. Enabling required plugins<a class="anchor" href="#1-enabling-required-plugins" aria-label="Link to this section">#</a></h2>
+<p>Interaction Master's user interface depends on <strong>OGS Core</strong>: install <strong>OGS Core</strong> for your Unreal Engine version and follow its installation guide.</p>
+<ul><li>OGS Core on Fab: <a href="https://www.fab.com/listings/74db1233-bfe8-4ed7-b1fb-bfc55aeee2c5" target="_blank" rel="noopener" class="ext">https://www.fab.com/listings/74db1233-bfe8-4ed7-b1fb-bfc55aeee2c5</a></li><li>OGS Core documentation: <a href="https://alex6092.github.io/OGS-Docs/ogs-core/latest/" target="_blank" rel="noopener" class="ext">OGS Core documentation</a></li><li>OGS Core installation guide (video): <a href="https://www.youtube.com/watch?v=WPUEy4G04e8" target="_blank" rel="noopener" class="ext">OGS Core - Installation guide</a></li></ul>
+<p>Then go to <strong>Edit &gt; Plugins</strong>, search for <em>Interaction Master</em> and enable it. Interaction Master also needs the engine plugins <strong>Enhanced Input</strong>, <strong>Common UI</strong> and <strong>Motion Warping</strong>: Unreal enables them automatically together with Interaction Master.</p>
+<figure><img src="images/installation-01.webp" alt="Enabling Interaction Master in the Plugins window" loading="lazy"><figcaption>Enabling Interaction Master in the Plugins window</figcaption></figure>
+<p>Restart the editor.</p>
+<h2 id="2-enable-show-engine-content-and-show-plugin-content">2. Enable Show Engine Content and Show Plugin Content<a class="anchor" href="#2-enable-show-engine-content-and-show-plugin-content" aria-label="Link to this section">#</a></h2>
+<p>If not already enabled, check the <strong>Show Engine Content</strong> and <strong>Show Plugin Content</strong> options in the Content Browser settings menu, so that the plugin's content (input actions, widgets, examples) is visible.</p>
+<figure><img src="images/installation-02.webp" alt="Show Engine Content and Show Plugin Content in the Content Browser settings" loading="lazy"><figcaption>Show Engine Content and Show Plugin Content in the Content Browser settings</figcaption></figure>
+<h2 id="3-adding-the-input-action-to-your-input-mapping-context">3. Adding the Input Action to your Input Mapping Context<a class="anchor" href="#3-adding-the-input-action-to-your-input-mapping-context" aria-label="Link to this section">#</a></h2>
+<p>Open your Input Mapping Context and add a mapping for <code>IA_Interact</code> (plugin content, <em>Blueprints / Inputs</em> folder). Here is an example of mappings; you can of course choose other keys.</p>
+<figure><img src="images/installation-03.webp" alt="Example mappings for IA_Interact" loading="lazy"><figcaption>Example mappings for IA_Interact</figcaption></figure>
+<h2 id="4-the-player-controller-class">4. The Player Controller class<a class="anchor" href="#4-the-player-controller-class" aria-label="Link to this section">#</a></h2>
+<p>Interaction Master requires the <strong>Interactor Component</strong> to be added to a <strong>Player Controller</strong> class. If you don't already have a custom Player Controller class in your project, create one and set it in your Game Mode.</p>
+<h3 id="creating-a-player-controller">Creating a Player Controller<a class="anchor" href="#creating-a-player-controller" aria-label="Link to this section">#</a></h3>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>If you already have a custom Player Controller class in your project, skip this section.</p></div>
+<p>To create a Player Controller class, right-click in the Content Drawer and select <strong>Blueprint Class</strong>.</p>
+<figure><img src="images/installation-04.webp" alt="Creating a Blueprint Class from the Content Drawer" loading="lazy"><figcaption>Creating a Blueprint Class from the Content Drawer</figcaption></figure>
+<p>In the next window, select <strong>Player Controller</strong> and name the new class the way you want.</p>
+<figure><img src="images/installation-05.webp" alt="Selecting the Player Controller parent class" loading="lazy"><figcaption>Selecting the Player Controller parent class</figcaption></figure>
+<p>Now update the current Game Mode to use this Player Controller class: open the Game Mode and set its <strong>Player Controller Class</strong> field to your new Player Controller class.</p>
+<figure><img src="images/installation-06.webp" alt="Player Controller Class field of the Game Mode" loading="lazy"><figcaption>Player Controller Class field of the Game Mode</figcaption></figure>
+<h3 id="adding-the-interactor-component-to-the-player-controller">Adding the Interactor Component to the Player Controller<a class="anchor" href="#adding-the-interactor-component-to-the-player-controller" aria-label="Link to this section">#</a></h3>
+<p>Open your custom Player Controller class and add the <strong>Interactor Component</strong> to it.</p>
+<figure><img src="images/installation-07.webp" alt="Interactor Component added to the Player Controller" loading="lazy"><figcaption>Interactor Component added to the Player Controller</figcaption></figure>
+<h2 id="handle-interact-input">5. Handling the Interact input<a class="anchor" href="#handle-interact-input" aria-label="Link to this section">#</a></h2>
+<p>In your custom Player Controller class, call <strong>Start Interaction</strong> on the Interactor Component when the Interact input starts, and <strong>Stop Interaction</strong> when it is completed:</p>
+<figure><img src="images/installation-08.webp" alt="IA_Interact Started calls Start Interaction, Completed calls Stop Interaction" loading="lazy"><figcaption>IA_Interact Started calls Start Interaction, Completed calls Stop Interaction</figcaption></figure>
+<p><strong>Since version 1.1.0</strong>, you can pass the <strong>Input Action</strong> to the <code>StartInteraction</code> function (its <em>Input Used</em> pin). The system then checks that the input matches the one required by the focused interactable: the interactable's own <strong>Interact Action</strong> if it has one, otherwise the project's <strong>Default Input Action</strong>. This lets different interactables use different keys. If the pin is left unconnected, the input is not validated.</p>
+<p>The input validation is configured in <strong>Project Settings &gt; Plugins &gt; OGS - Interaction Master</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Name</strong></th><th><strong>Type</strong></th><th><strong>Description</strong></th></tr></thead><tbody><tr><td>Use Input Validation System</td><td>bool</td><td>Enables the input validation described above. Default: true.</td></tr><tr><td>Default Input Action</td><td>UInputAction (soft reference)</td><td>Input action required by interactables that do not set their own Interact Action. When empty, the plugin looks for an input action named <code>IA_Interact</code>.</td></tr></tbody></table></div>
+<p>The same settings page also has the <a href="interaction-slots.html#project-settings">Interaction Slots</a> defaults.</p>
+<h2 id="6-setting-up-collision">6. Setting up collision<a class="anchor" href="#6-setting-up-collision" aria-label="Link to this section">#</a></h2>
+<p>By default, Interaction Master searches interactables with a trace on the <strong>Visibility</strong> channel. This is configurable: you can use a custom trace channel (see the <a href="interactor-component.html#properties">Interactor Component</a> properties).</p>
+<p>If you use the Visibility channel, you may want to interact with NPCs, but Unreal's default collision settings make Pawns ignore Visibility traces. To fix that, open <strong>Edit &gt; Project Settings &gt; Collision</strong>, expand <strong>Preset</strong> and double-click <strong>Pawn</strong>.</p>
+<figure><img src="images/installation-09.webp" alt="The Pawn collision preset in the Project Settings" loading="lazy"><figcaption>The Pawn collision preset in the Project Settings</figcaption></figure>
+<p>In the next window, on the <strong>Visibility</strong> row, check the <strong>Block</strong> column and click <strong>Accept</strong>.</p>
+<figure><img src="images/installation-10.webp" alt="Pawn preset: Visibility set to Block" loading="lazy"><figcaption>Pawn preset: Visibility set to Block</figcaption></figure>
+<p>Everything is now set up: your character is ready to interact with any interactable in the level. Next, <a href="user-interface.html">set up the user interface</a> and <a href="first-interactable.html">create your first interactable</a>.</p>
+</article>
+<footer class="pager"><a class="prev" href="whats-new.html"><span>Previous</span>What&#x27;s new</a><a class="next" href="user-interface.html"><span>Next</span>User interface</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#1-enabling-required-plugins">1. Enabling required plugins</a></li><li class="l2"><a href="#2-enable-show-engine-content-and-show-plugin-content">2. Enable Show Engine Content and Show Plugin Content</a></li><li class="l2"><a href="#3-adding-the-input-action-to-your-input-mapping-context">3. Adding the Input Action to your Input Mapping Context</a></li><li class="l2"><a href="#4-the-player-controller-class">4. The Player Controller class</a></li><li class="l3"><a href="#creating-a-player-controller">Creating a Player Controller</a></li><li class="l3"><a href="#adding-the-interactor-component-to-the-player-controller">Adding the Interactor Component to the Player Controller</a></li><li class="l2"><a href="#handle-interact-input">5. Handling the Interact input</a></li><li class="l2"><a href="#6-setting-up-collision">6. Setting up collision</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

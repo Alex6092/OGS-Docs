@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controller input data - OGS Core</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="controller-input-data" data-online="https://alex6092.github.io/OGS-Docs/ogs-core/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">OGS Core</a><span id="version" class="version">v1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Project Setup wizard</a></li><li class="nav-section">Reference</li><li class="active"><a href="controller-input-data.html">Controller input data</a><ul class="nav-sub"><li><a href="#controller-data">Controller data assets</a></li><li><a href="#windows">Windows setup</a></li><li><a href="#playstation">PlayStation icons</a></li><li><a href="#icons">Button icons</a></li></ul></li><li><a href="ui-resources.html">Fonts and text styles</a></li><li><a href="actor-identification.html">Persistent actor IDs</a></li></ul></nav>
+<main>
+<article>
+<h1 id="controller-input-data">Controller input data</h1>
+<p>The OGS plugins show input prompts (the key or button the player must press) with <strong>Common Input</strong>, the input part of Common UI. Common Input finds the icon of each key in <em>controller data</em> assets, registered per platform in the project settings. OGS Core provides ready-to-use controller data and the button icons they use, so every OGS plugin shows the same prompts.</p>
+<p>All the assets below are in the <strong>Inputs</strong> folder of the OGS Core plugin content (<code>/OGSCore/Inputs</code>). Enable <strong>Show Plugin Content</strong> in the Content Browser to see it (see <a href="installation.html#7-enable-show-engine-content-and-show-plugin-content">Installation</a>).</p>
+<h2 id="controller-data">Controller data assets<a class="anchor" href="#controller-data" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Asset</th><th>Input device</th></tr></thead><tbody><tr><td><code>OGS_CID_KeyboardMouse</code></td><td>Keyboard and mouse</td></tr><tr><td><code>OGS_CID_Xbox</code></td><td>Xbox controller</td></tr><tr><td><code>OGS_CID_PS5</code></td><td>PlayStation 5 controller</td></tr></tbody></table></div>
+<h2 id="windows">Windows setup<a class="anchor" href="#windows" aria-label="Link to this section">#</a></h2>
+<p>On Windows, add <code>OGS_CID_Xbox</code> and <code>OGS_CID_KeyboardMouse</code> to <strong>Project Settings &gt; Game &gt; Common Input Settings &gt; Windows &gt; Default &gt; Controller Data</strong>. The <a href="setup-wizard.html#controller-input-data">Project Setup wizard</a> does it for you, and the setup wizards of the other OGS plugins check that both entries are present.</p>
+<p>If your project already has its own controller data, keep it and add the OGS entries next to yours: the wizard never removes existing entries.</p>
+<h2 id="playstation">PlayStation icons<a class="anchor" href="#playstation" aria-label="Link to this section">#</a></h2>
+<p>The wizard does not register <code>OGS_CID_PS5</code>. If you want PlayStation button prompts, add <code>OGS_CID_PS5</code> by hand to the <strong>Controller Data</strong> of the platform where you need it, in the same <strong>Common Input Settings</strong> page.</p>
+<h2 id="icons">Button icons<a class="anchor" href="#icons" aria-label="Link to this section">#</a></h2>
+<p>The icon textures are in <strong>Inputs &gt; Brushes</strong>, one folder per device. You can also use them in your own widgets.</p>
+<div class="table-wrap"><table><thead><tr><th>Folder</th><th>Content</th><th>Examples</th></tr></thead><tbody><tr><td><code>Keyboard_Images</code></td><td>Letters, digits, function keys, arrows, modifiers, numeric keypad</td><td><code>T_Key_E</code>, <code>T_Key_Spacebar</code>, <code>T_Key_F1</code>, <code>T_Key_NumPad_0</code></td></tr><tr><td><code>Mouse_Images</code></td><td>Mouse buttons, wheel and movement</td><td><code>T_Mouse_Button_Left</code>, <code>T_Mouse_Scroll_Up</code>, <code>T_Mouse_Move_2D</code></td></tr><tr><td><code>XboxSeries_Images</code></td><td>Xbox Series controller buttons, triggers, sticks and D-pad</td><td><code>T_XboxSeriesX_A</code>, <code>T_XboxSeriesX_LT</code>, <code>T_XboxSeriesX_Left_Stick</code></td></tr><tr><td><code>PS5_Images</code></td><td>PlayStation 5 controller buttons, triggers, sticks, D-pad and touch pad</td><td><code>T_PS5_Cross</code>, <code>T_PS5_R2</code>, <code>T_PS5_Touch_Pad</code></td></tr></tbody></table></div>
+<p>The Xbox and PS5 folders also contain controller diagrams (<code>T_XboxSeriesX_Diagram</code>, <code>T_PS5_Diagram</code> and their <code>_Simple</code> variants), handy for a controls screen.</p>
+</article>
+<footer class="pager"><a class="prev" href="setup-wizard.html"><span>Previous</span>Project Setup wizard</a><a class="next" href="ui-resources.html"><span>Next</span>Fonts and text styles</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#controller-data">Controller data assets</a></li><li class="l2"><a href="#windows">Windows setup</a></li><li class="l2"><a href="#playstation">PlayStation icons</a></li><li class="l2"><a href="#icons">Button icons</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

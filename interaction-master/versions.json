@@ -1,0 +1,12 @@
+{
+  "latest": "2.0",
+  "versions": [
+    "2.0"
+  ],
+  "legacy": [
+    {
+      "label": "Older versions (Google Doc)",
+      "url": "https://docs.google.com/document/d/1N2QgzV66FmYZq6eqv3v0qGpyQPfUu98UTKZN_FRtWp8/edit?usp=sharing"
+    }
+  ]
+}

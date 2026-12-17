@@ -1,1 +1,249 @@
-<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Overwhelmed Guy's Studio - Documentation</title><body style="font-family:Segoe UI,Arial,sans-serif;max-width:640px;margin:48px auto;padding:0 16px"><h1>Documentation</h1><ul><li><a href="dqm/latest/">Dialogue & Quest Master</a></li></ul></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OGS Suite - Documentation | Overwhelmed Guy's Studio</title>
+<meta name="description" content="Documentation of the OGS Suite, Unreal Engine plugins by Overwhelmed Guy's Studio: Dialogue & Quest Master, Interaction Master and OGS Core.">
+<link rel="icon" href="assets/ogs-core.webp">
+<style>
+  :root {
+    --bg: #0f1013; --bg-2: #15171c; --card: #1a1c22; --border: #2a2d35;
+    --text: #d8d9dd; --muted: #9a9ca5; --heading: #f4f4f6;
+    --gold: #e0a63a; --gold-2: #f3c66b; --cyan: #38c6f0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top bar */
+  .top { position: sticky; top: 0; z-index: 5; background: rgba(15, 16, 19, .85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  .top .wrap { display: flex; align-items: center; gap: 20px; height: 56px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--heading); }
+  .logo::before { content: ""; width: 12px; height: 12px; background: var(--gold); transform: rotate(45deg); }
+  .top nav { margin-left: auto; display: flex; gap: 22px; font-size: .92rem; color: var(--muted); }
+  .top nav a:hover { color: var(--heading); }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: 96px 0 80px; text-align: center; }
+  .hero::before {
+    content: ""; position: absolute; inset: -40% -10% auto; height: 140%; z-index: -1;
+    background:
+      radial-gradient(ellipse 40% 35% at 30% 40%, rgba(56, 198, 240, .16), transparent 70%),
+      radial-gradient(ellipse 40% 35% at 70% 45%, rgba(224, 166, 58, .18), transparent 70%);
+  }
+  .eyebrow { display: inline-block; padding: 4px 14px; border: 1px solid var(--border); border-radius: 999px; font-size: .82rem; color: var(--muted); letter-spacing: .04em; }
+  .hero h1 { margin: 22px 0 14px; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; color: var(--heading); letter-spacing: -.02em; }
+  .hero h1 span { background: linear-gradient(90deg, var(--gold-2), var(--gold) 45%, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { max-width: 640px; margin: 0 auto; font-size: 1.12rem; color: var(--muted); }
+  .cta { display: flex; justify-content: center; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: .95rem; border: 1px solid var(--border); transition: border-color .15s, background .15s, transform .15s; }
+  .btn:hover { transform: translateY(-1px); border-color: var(--gold); }
+  .btn.primary { background: var(--gold); border-color: var(--gold); color: #1b1406; }
+  .btn.primary:hover { background: var(--gold-2); }
+
+  /* Sections */
+  section { padding: 56px 0; }
+  .section-head { margin-bottom: 28px; }
+  .section-head h2 { margin: 0 0 6px; font-size: 1.7rem; color: var(--heading); }
+  .section-head p { margin: 0; color: var(--muted); }
+
+  /* Plugin cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+  .card {
+    position: relative; display: flex; flex-direction: column; padding: 24px; border-radius: 14px;
+    background: linear-gradient(180deg, var(--card), var(--bg-2)); border: 1px solid var(--border);
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); box-shadow: 0 14px 40px -18px var(--accent); }
+  .card.dqm { --accent: var(--gold); }
+  .card.im { --accent: var(--cyan); }
+  .card.core { --accent: #4da3ff; }
+  .card header { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+  .card img { width: 72px; height: 72px; border-radius: 14px; flex: none; }
+  .card h3 { margin: 0; font-size: 1.2rem; color: var(--heading); }
+  .tag { display: inline-block; white-space: nowrap; margin-top: 4px; font-size: .74rem; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .tag.hl { border-color: var(--accent); color: var(--accent); }
+  .card p { margin: 0 0 14px; color: var(--text); }
+  .card ul { margin: 0 0 20px; padding: 0; list-style: none; font-size: .92rem; color: var(--muted); }
+  .card li { position: relative; padding-left: 18px; margin: 5px 0; }
+  .card li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 6px; height: 6px; transform: rotate(45deg); background: var(--accent); }
+  .card .links { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+  .card .links .btn { padding: 8px 14px; font-size: .9rem; }
+  .card .links .btn.primary { background: var(--accent); border-color: var(--accent); }
+
+  /* How it fits together */
+  .stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
+  .stack div { padding: 20px; border-radius: 12px; border: 1px dashed var(--border); background: var(--bg-2); }
+  .stack div::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; margin-bottom: 10px; background: rgba(224, 166, 58, .15); color: var(--gold); font-weight: 700; }
+  .stack h4 { margin: 0 0 6px; color: var(--heading); }
+  .stack p { margin: 0; font-size: .93rem; color: var(--muted); }
+
+  /* Community */
+  .community { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .community a { padding: 18px 20px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-2); transition: border-color .15s; }
+  .community a:hover { border-color: var(--gold); }
+  .community b { display: block; color: var(--heading); }
+  .community span { font-size: .9rem; color: var(--muted); }
+
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .top nav { display: none; }
+    .stack { grid-template-columns: 1fr; }
+    .hero { padding: 64px 0 48px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">OGS Suite</a>
+    <nav>
+      <a href="#plugins">Plugins</a>
+      <a href="#suite">How it fits together</a>
+      <a href="#community">Community</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Unreal Engine plugins by Overwhelmed Guy's Studio</span>
+      <h1>Build <span>living game worlds</span><br>with the OGS Suite</h1>
+      <p>Dialogues, quests and in-game interactions that work together out of the box, in solo and in multiplayer. Find the documentation of each plugin below.</p>
+      <div class="cta">
+        <a class="btn primary" href="#plugins">Browse the documentation</a>
+        <a class="btn" href="https://www.fab.com/sellers/Overwhelmed%20Guy%E2%80%99s%20Studio" target="_blank" rel="noopener">See the plugins on Fab</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="plugins">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Plugins &amp; documentation</h2>
+        <p>Each plugin ships with its own documentation and setup tools.</p>
+      </div>
+      <div class="grid">
+
+        <article class="card dqm">
+          <header>
+            <img src="assets/dqm.webp" alt="Dialogue &amp; Quest Master logo" width="72" height="72">
+            <div>
+              <h3>Dialogue &amp; Quest Master</h3>
+              <span class="tag hl">Docs built into the plugin</span>
+            </div>
+          </header>
+          <p>An all-in-one tool for dialogue and quest design in Unreal Engine.</p>
+          <ul>
+            <li>Node-based dialogue and quest graph editors</li>
+            <li>Cinematic camera shots, conditions and actions</li>
+            <li>Quest journal, rewards, statistics and save system</li>
+            <li>Coop / teams, debugger and breakpoints</li>
+          </ul>
+          <div class="links">
+            <a class="btn primary" href="dqm/">Documentation</a>
+            <a class="btn" href="https://www.fab.com/listings/6598b2f6-b22c-4906-85bd-f8e6c9ad5b9c" target="_blank" rel="noopener">Fab</a>
+          </div>
+        </article>
+
+        <article class="card im">
+          <header>
+            <img src="assets/interaction-master.webp" alt="Interaction Master logo" width="72" height="72">
+            <div>
+              <h3>Interaction Master</h3>
+              <span class="tag">Works with Dialogue &amp; Quest Master</span>
+            </div>
+          </header>
+          <p>Easily create and manage in-game interactions.</p>
+          <ul>
+            <li>Interactable actors and interaction components</li>
+            <li>Ready-made quest tasks for Dialogue &amp; Quest Master</li>
+          </ul>
+          <div class="links">
+            <a class="btn primary" href="https://docs.google.com/document/d/1N2QgzV66FmYZq6eqv3v0qGpyQPfUu98UTKZN_FRtWp8/edit?usp=sharing" target="_blank" rel="noopener">Documentation</a>
+            <a class="btn" href="https://www.fab.com/sellers/Overwhelmed%20Guy%E2%80%99s%20Studio" target="_blank" rel="noopener">Fab</a>
+          </div>
+        </article>
+
+        <article class="card core">
+          <header>
+            <img src="assets/ogs-core.webp" alt="OGS Core logo" width="72" height="72">
+            <div>
+              <h3>OGS Core</h3>
+              <span class="tag">Foundation of the suite</span>
+            </div>
+          </header>
+          <p>Contains the common features shared by the OGS plugins.</p>
+          <ul>
+            <li>Shared UI resources and controller input data</li>
+            <li>Project Setup wizard (Enhanced Input, Common UI)</li>
+            <li>Required by Dialogue &amp; Quest Master</li>
+          </ul>
+          <div class="links">
+            <a class="btn primary" href="https://docs.google.com/document/d/173HWVT6YB_ZtxZQVmu25KICKKaQiJQkDxyoxn9GvLIU/edit?usp=sharing" target="_blank" rel="noopener">Documentation</a>
+            <a class="btn" href="https://www.fab.com/listings/74db1233-bfe8-4ed7-b1fb-bfc55aeee2c5" target="_blank" rel="noopener">Fab</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="suite">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How it fits together</h2>
+        <p>Start with the foundation, then add the plugins your game needs.</p>
+      </div>
+      <div class="stack">
+        <div>
+          <h4>Install OGS Core</h4>
+          <p>The shared foundation: UI resources, input data and its own setup wizard.</p>
+        </div>
+        <div>
+          <h4>Add Dialogue &amp; Quest Master</h4>
+          <p>Its Project Setup wizard checks your project and wires the Player Controller for you.</p>
+        </div>
+        <div>
+          <h4>Connect Interaction Master</h4>
+          <p>Turn interactions into quest objectives with the built-in integration tasks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="community">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Community &amp; support</h2>
+        <p>Questions, feedback or a bug to report? Come and talk to us.</p>
+      </div>
+      <div class="community">
+        <a href="https://discord.gg/8EVbzQSFpb" target="_blank" rel="noopener"><b>Discord</b><span>Support and community</span></a>
+        <a href="https://www.youtube.com/@Overwhelmed-Guys-Studio/videos" target="_blank" rel="noopener"><b>YouTube</b><span>Tutorials and showcases</span></a>
+        <a href="https://x.com/OverwhelmedGS" target="_blank" rel="noopener"><b>X</b><span>News and updates</span></a>
+        <a href="https://www.fab.com/sellers/Overwhelmed%20Guy%E2%80%99s%20Studio" target="_blank" rel="noopener"><b>Fab</b><span>All our plugins</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Overwhelmed Guy's Studio</span>
+    <span>Unreal Engine is a trademark of Epic Games, Inc.</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -35,8 +35,7 @@
 <p>Two functions are available in the <strong>OGS Core</strong> category of the Blueprint context menu.</p>
 <h3 id="get-actor-guid">Get Actor Guid<a class="anchor" href="#get-actor-guid" aria-label="Link to this section">#</a></h3>
 <p><code>OGSCore_GetActorGuid(Actor) -&gt; Guid</code></p>
-<p>Returns the persistent ID of an actor, read from its <code>PAID:</code> tag. If the actor has no <code>PAID:</code> tag, the returned GUID is invalid (all zeros): check it with <strong>Is Valid</strong> before using it.</p>
-<div class="callout callout-warning"><p class="callout-title">Warning</p><p>Always pass a valid actor reference to this function.</p></div>
+<p>Returns the persistent ID of an actor, read from its <code>PAID:</code> tag. If the actor has no <code>PAID:</code> tag, or if the actor reference is not valid, the returned GUID is invalid (all zeros): check it with <strong>Is Valid</strong> before using it.</p>
 <h3 id="add-guid-as-tag">Add Guid As Tag To Actor<a class="anchor" href="#add-guid-as-tag" aria-label="Link to this section">#</a></h3>
 <p><code>OGSCore_AddGuidAsTagToActor(Actor, Guid)</code></p>
 <p>Gives an ID to an actor that does not have one, typically an actor <strong>spawned at runtime</strong> (the automatic IDs only exist for actors placed in the editor). Create the GUID with <strong>New Guid</strong>, store it in your save data, and give the same GUID back to the actor you spawn when the game is loaded.</p>

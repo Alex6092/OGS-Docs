@@ -21,7 +21,7 @@
 <article>
 <h1 id="installation">Installation</h1>
 <p>This page shows every step required to start working with OGS Core in a new or existing project.</p>
-<div class="callout callout-tip"><p class="callout-title">Tip</p><p>The <a href="setup-wizard.html">Project Setup wizard</a> does steps 3, 5, 6 and 7 for you: enable the plugin, run the wizard, then come back here for <a href="#4-enable-enhanced-input-support-in-common-input">step 4</a>, which you still do by hand.</p></div>
+<div class="callout callout-tip"><p class="callout-title">Tip</p><p>The <a href="setup-wizard.html">Project Setup wizard</a> does steps 3 to 7 for you: enable the plugin, then run the wizard.</p></div>
 <h2 id="1-enabling-the-ogs-core-plugin">1. Enabling the OGS Core plugin<a class="anchor" href="#1-enabling-the-ogs-core-plugin" aria-label="Link to this section">#</a></h2>
 <p>Go to <strong>Edit &gt; Plugins</strong>, search for <em>OGS</em> and enable <strong>OGS - Core</strong> (category <em>OGS Suite</em>).</p>
 <figure><img src="images/installation-01.webp" alt="Enabling OGS Core in the Plugins window" loading="lazy"><figcaption>Enabling OGS Core in the Plugins window</figcaption></figure>
@@ -38,7 +38,8 @@
 <h2 id="4-enable-enhanced-input-support-in-common-input">4. Enable Enhanced Input support in Common Input<a class="anchor" href="#4-enable-enhanced-input-support-in-common-input" aria-label="Link to this section">#</a></h2>
 <p>Open the Project Settings, go to <strong>Game &gt; Common Input Settings</strong> and check that <strong>Enable Enhanced Input Support</strong> is enabled (search for <em>enhanced input</em>).</p>
 <figure><img src="images/installation-02.webp" alt="Enable Enhanced Input Support in the Common Input Settings" loading="lazy"><figcaption>Enable Enhanced Input Support in the Common Input Settings</figcaption></figure>
-<div class="callout callout-warning"><p class="callout-title">Warning</p><p>The setup wizard does not check this option: verify it by hand.</p></div>
+<p>Restart the editor after changing it.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>Wizard item: <a href="setup-wizard.html#common-input-enhanced-input">Common Input Enhanced Input support</a>.</p></div>
 <h2 id="5-update-the-game-viewport-client-class">5. Update the Game Viewport Client Class<a class="anchor" href="#5-update-the-game-viewport-client-class" aria-label="Link to this section">#</a></h2>
 <p>In the Project Settings, search for <em>viewport</em> and set <strong>Engine &gt; General Settings &gt; Default Classes &gt; Game Viewport Client Class</strong> to <code>CommonGameViewportClient</code>. Common UI needs it to route input to your widgets.</p>
 <figure><img src="images/installation-03.webp" alt="Game Viewport Client Class set to CommonGameViewportClient" loading="lazy"><figcaption>Game Viewport Client Class set to CommonGameViewportClient</figcaption></figure>

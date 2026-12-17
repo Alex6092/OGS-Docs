@@ -1,0 +1,17 @@
+{
+  "title": "Dialogue & Quest Master",
+  "version": "3.1.0",
+  "doc_version": "3.1",
+  "online_url": "https://alex6092.github.io/OGS-Docs/dqm/3.1",
+  "legacy_docs": [
+    {
+      "label": "Older versions (Google Doc)",
+      "url": "https://docs.google.com/document/d/1pSZq3hOmTuL4VzEU0JAGQr2jlDaPFxhPdoavNYV7xJI/edit?usp=sharing"
+    }
+  ],
+  "pages": [
+    "index",
+    "installation",
+    "setup-wizard"
+  ]
+}

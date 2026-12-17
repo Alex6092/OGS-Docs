@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Setup wizard - Dialogue &amp; Quest Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="setup-wizard" data-online="https://alex6092.github.io/OGS-Docs/dqm/3.1" data-version="3.1">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Dialogue &amp; Quest Master</a><span id="version" class="version">v3.1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li class="active"><a href="setup-wizard.html">Project Setup wizard</a><ul class="nav-sub"><li><a href="#open">Opening the wizard</a></li><li><a href="#ogs-core">OGS Core prerequisites</a></li><li><a href="#player-controller">Player Controller integration</a></li><li><a href="#manual-steps">What the wizard does not do</a></li></ul></li></ul></nav>
+<main>
+<article>
+<h1 id="project-setup-wizard">Project Setup wizard</h1>
+<p>Dialogue &amp; Quest Master includes a <strong>Project Setup wizard</strong> that checks your project and fixes the main setup steps for you. It is the recommended way to <a href="installation.html">install</a> the plugin in a new or existing project.</p>
+<figure><img src="images/setup-wizard-01.png" alt="The Dialogue &amp; Quest Master Project Setup wizard" loading="lazy"><figcaption>The Dialogue &amp; Quest Master Project Setup wizard</figcaption></figure>
+<h2 id="open">Opening the wizard<a class="anchor" href="#open" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Tools &gt; OGS Suite &gt; Dialogue &amp; Quest Master Setup…</strong> in the main menu.</li><li><strong>OGS DQM &gt; Setup Wizard…</strong> in the Level Editor toolbar.</li><li>While the setup still needs action, a notification offers to open it when the editor starts. Choose <strong>Never</strong> to hide it for this project.</li></ul>
+<p>The wizard lists each check with its status and a <strong>Fix</strong> button. <strong>Fix All</strong> applies every fix at once, and <strong>Re-check</strong> runs the checks again: you can come back to the wizard at any time.</p>
+<h2 id="ogs-core">OGS Core prerequisites<a class="anchor" href="#ogs-core" aria-label="Link to this section">#</a></h2>
+<p>Enhanced Input, the Common UI game viewport and the controller input data are provided by <strong>OGS Core</strong>, which Dialogue &amp; Quest Master needs for its user interface.</p>
+<p>This item is read-only: the DQM wizard checks these settings and, when something is missing, points you to the OGS Core setup wizard (<strong>Tools &gt; OGS Suite &gt; OGS Core Setup…</strong>) that owns the fixes. If OGS Core is not installed, install it from Fab, enable it in <strong>Edit &gt; Plugins</strong> and restart the editor (see <a href="installation.html#1-enabling-required-plugins">Enabling required plugins</a>).</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>The <em>Show Engine Content</em> and <em>Show Plugin Content</em> options are also set by the OGS Core setup wizard.</p></div>
+<h2 id="player-controller">Player Controller integration<a class="anchor" href="#player-controller" aria-label="Link to this section">#</a></h2>
+<p>Dialogue &amp; Quest Master needs its component on your Player Controller (see <a href="installation.html#4-the-player-controller-class">The Player Controller class</a>). When you click <strong>Fix</strong>, the wizard shows the Game Mode and Player Controller it detected and asks for confirmation. Answer <strong>No</strong> to pick another Game Mode instead.</p>
+<ul><li><strong>Your Game Mode uses its own Player Controller Blueprint</strong>: the wizard adds the <code>BPC_DialogueMasterComponent</code> to it and copies the nodes of <code>BP_DialogueMaster_PlayerController</code> that create the dialogue UI, bind the skip and quest journal inputs and load the saved state. The copied nodes are framed in a <em>Dialogue &amp; Quest Master</em> comment and run from your <strong>Begin Play</strong>, after your own logic.</li><li><strong>Your Game Mode has no Player Controller of its own</strong>: the wizard sets the plugin's <code>BP_DialogueMaster_PlayerController</code> on it.</li></ul>
+<h2 id="manual-steps">What the wizard does not do<a class="anchor" href="#manual-steps" aria-label="Link to this section">#</a></h2>
+<p>The other installation steps are still done by hand:</p>
+<ul><li><a href="installation.html#1-enabling-required-plugins">enabling the required plugins</a>,</li><li><a href="installation.html#3-adding-input-action-to-your-input-mapping-context">adding the input actions to your Input Mapping Context</a>.</li></ul>
+</article>
+<footer class="pager"><a class="prev" href="installation.html"><span>Previous</span>Installation</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#open">Opening the wizard</a></li><li class="l2"><a href="#ogs-core">OGS Core prerequisites</a></li><li class="l2"><a href="#player-controller">Player Controller integration</a></li><li class="l2"><a href="#manual-steps">What the wizard does not do</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

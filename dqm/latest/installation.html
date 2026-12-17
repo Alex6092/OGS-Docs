@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation - Dialogue &amp; Quest Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="installation" data-online="https://alex6092.github.io/OGS-Docs/dqm/3.1" data-version="3.1">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Dialogue &amp; Quest Master</a><span id="version" class="version">v3.1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li class="active"><a href="installation.html">Installation</a><ul class="nav-sub"><li><a href="#1-enabling-required-plugins">1. Enabling required plugins</a></li><li><a href="#2-enable-show-engine-content-and-show-plugin-content">2. Enable Show Engine Content and Show Plugin Content</a></li><li><a href="#3-adding-input-action-to-your-input-mapping-context">3. Adding Input Action to your Input Mapping Context</a></li><li><a href="#4-the-player-controller-class">4. The Player Controller class</a></li><li><a href="#demo-project">Demo project</a></li></ul></li><li><a href="setup-wizard.html">Project Setup wizard</a></li></ul></nav>
+<main>
+<article>
+<h1 id="installation">Installation</h1>
+<p>This page shows every step required to start working with Dialogue &amp; Quest Master in a new or existing project.</p>
+<div class="callout callout-tip"><p class="callout-title">Tip</p><p>The <a href="setup-wizard.html">Project Setup wizard</a> does most of these steps for you: run it first, then come back here for the manual steps (required plugins and input mappings).</p></div>
+<h2 id="1-enabling-required-plugins">1. Enabling required plugins<a class="anchor" href="#1-enabling-required-plugins" aria-label="Link to this section">#</a></h2>
+<p>Dialogue &amp; Quest Master's user interface depends on <strong>OGS Core</strong>: install <strong>OGS Core</strong> for your Unreal Engine version and follow its installation guide.</p>
+<ul><li>OGS Core on Fab: <a href="https://www.fab.com/listings/74db1233-bfe8-4ed7-b1fb-bfc55aeee2c5" target="_blank" rel="noopener" class="ext">https://www.fab.com/listings/74db1233-bfe8-4ed7-b1fb-bfc55aeee2c5</a></li><li>OGS Core documentation: <a href="https://docs.google.com/document/d/173HWVT6YB_ZtxZQVmu25KICKKaQiJQkDxyoxn9GvLIU/edit?usp=sharing" target="_blank" rel="noopener" class="ext">OGS Core 1.0.0 - Documentation</a></li><li>OGS Core installation guide (video): <a href="https://www.youtube.com/watch?v=WPUEy4G04e8" target="_blank" rel="noopener" class="ext">OGS Core - Installation guide</a></li></ul>
+<p>Then go to <strong>Edit &gt; Plugins</strong>, search for <em>Dialogue &amp; Quest Master</em> and enable it.</p>
+<figure><img src="images/installation-01.png" alt="Enabling Dialogue &amp; Quest Master in the Plugins window" loading="lazy"><figcaption>Enabling Dialogue &amp; Quest Master in the Plugins window</figcaption></figure>
+<p>Restart the editor.</p>
+<h2 id="2-enable-show-engine-content-and-show-plugin-content">2. Enable Show Engine Content and Show Plugin Content<a class="anchor" href="#2-enable-show-engine-content-and-show-plugin-content" aria-label="Link to this section">#</a></h2>
+<p>If not already enabled, check the <strong>Show Engine Content</strong> and <strong>Show Plugin Content</strong> options in the Content Browser settings menu. The OGS Core setup wizard can do it for you.</p>
+<figure><img src="images/installation-02.png" alt="Show Engine Content and Show Plugin Content in the Content Browser settings" loading="lazy"><figcaption>Show Engine Content and Show Plugin Content in the Content Browser settings</figcaption></figure>
+<h2 id="3-adding-input-action-to-your-input-mapping-context">3. Adding Input Action to your Input Mapping Context<a class="anchor" href="#3-adding-input-action-to-your-input-mapping-context" aria-label="Link to this section">#</a></h2>
+<p>Open your Input Mapping Context and add a mapping for <code>IA_ToggleQuestJournalUI</code>. Here is an example of mappings; you can of course choose other keys.</p>
+<figure><img src="images/installation-03.png" alt="Example mapping for IA_ToggleQuestJournalUI" loading="lazy"><figcaption>Example mapping for IA_ToggleQuestJournalUI</figcaption></figure>
+<p><strong>Optional:</strong> <code>IA_DisplayQuestTrackingUI</code>. Add this mapping when you use the fade-out option of the quest tracking UI: when the player presses this key, the tracking UI is displayed.</p>
+<figure><img src="images/installation-04.png" alt="Example mapping for IA_DisplayQuestTrackingUI" loading="lazy"><figcaption>Example mapping for IA_DisplayQuestTrackingUI</figcaption></figure>
+<h2 id="4-the-player-controller-class">4. The Player Controller class<a class="anchor" href="#4-the-player-controller-class" aria-label="Link to this section">#</a></h2>
+<p>Dialogue &amp; Quest Master has a component that stores and handles its data and processes. It drives the dialogue playback (it creates the Dialogue Player Component automatically), so to make it easily accessible we add it to the Player Controller. It also loads and saves the game state linked to Dialogue &amp; Quest Master (switches, counters and quests).</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>The <a href="setup-wizard.html#player-controller">Project Setup wizard</a> handles both cases below automatically.</p></div>
+<h3 id="case-1-you-dont-have-a-custom-player-controller-class">Case 1: you don't have a custom Player Controller class<a class="anchor" href="#case-1-you-dont-have-a-custom-player-controller-class" aria-label="Link to this section">#</a></h3>
+<p>Use the Player Controller provided by Dialogue &amp; Quest Master: configure your Game Mode class to use <code>BP_DialogueMaster_PlayerController</code>. If you use the Third Person template, a <code>BP_ThirdPersonGameMode</code> already exists: edit it and set its Player Controller Class to <code>BP_DialogueMaster_PlayerController</code>.</p>
+<figure><img src="images/installation-05.png" alt="Game Mode using BP_DialogueMaster_PlayerController" loading="lazy"><figcaption>Game Mode using BP_DialogueMaster_PlayerController</figcaption></figure>
+<h3 id="case-2-you-already-have-a-custom-player-controller-class">Case 2: you already have a custom Player Controller class<a class="anchor" href="#case-2-you-already-have-a-custom-player-controller-class" aria-label="Link to this section">#</a></h3>
+<ol><li><p><strong>Add the <code>BPC_DialogueMasterComponent</code> to your custom Player Controller class.</strong></p>
+<p>Open your custom Player Controller class and add the <code>BPC_DialogueMasterComponent</code> to it.</p>
+<figure><img src="images/installation-06.png" alt="Adding BPC_DialogueMasterComponent to a Player Controller" loading="lazy"><figcaption>Adding BPC_DialogueMasterComponent to a Player Controller</figcaption></figure></li><li><p><strong>Copy the required implementation from the provided Player Controller class.</strong></p>
+<p>Open the <code>BP_DialogueMaster_PlayerController</code> Blueprint, located in the plugin's content folder (in the <em>Blueprints</em> folder), and copy all the selected nodes from its event graph.</p>
+<figure><img src="images/installation-07.png" alt="Nodes to copy from BP_DialogueMaster_PlayerController" loading="lazy"><figcaption>Nodes to copy from BP_DialogueMaster_PlayerController</figcaption></figure>
+<p>Paste them in your custom Player Controller class's event graph, and connect the node coming from the <strong>BeginPlay</strong> event at the end of your class's <strong>BeginPlay</strong> event.</p></li><li><p><strong>Create the missing variables.</strong></p>
+<p>Only <code>DialogueMaster_UI</code> should be missing: right-click the missing variable nodes and select <strong>Create variable…</strong>.</p>
+<figure><img src="images/installation-08.png" alt="The integration nodes pasted in a custom Player Controller" loading="lazy"><figcaption>The integration nodes pasted in a custom Player Controller</figcaption></figure></li></ol>
+<h2 id="demo-project">Demo project<a class="anchor" href="#demo-project" aria-label="Link to this section">#</a></h2>
+<p>A demo project is available here: <a href="https://1drv.ms/u/c/eeeb54fe6bb63ac5/IQCsreisqJ5qQZv-NgSzgi3oAf5-Vq7YXRSR5d85vsgdTec" target="_blank" rel="noopener" class="ext">https://1drv.ms/u/c/eeeb54fe6bb63ac5/IQCsreisqJ5qQZv-NgSzgi3oAf5-Vq7YXRSR5d85vsgdTec</a></p>
+<p>It contains a lot of preconfigured content (everything presented in this documentation and more). To quickly test the plugin with free Mixamo animations, it also contains body animations retargeted from Mixamo.</p>
+</article>
+<footer class="pager"><a class="prev" href="index.html"><span>Previous</span>Dialogue &amp; Quest Master</a><a class="next" href="setup-wizard.html"><span>Next</span>Project Setup wizard</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#1-enabling-required-plugins">1. Enabling required plugins</a></li><li class="l2"><a href="#2-enable-show-engine-content-and-show-plugin-content">2. Enable Show Engine Content and Show Plugin Content</a></li><li class="l2"><a href="#3-adding-input-action-to-your-input-mapping-context">3. Adding Input Action to your Input Mapping Context</a></li><li class="l2"><a href="#4-the-player-controller-class">4. The Player Controller class</a></li><li class="l3"><a href="#case-1-you-dont-have-a-custom-player-controller-class">Case 1: you don&#x27;t have a custom Player Controller class</a></li><li class="l3"><a href="#case-2-you-already-have-a-custom-player-controller-class">Case 2: you already have a custom Player Controller class</a></li><li class="l2"><a href="#demo-project">Demo project</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

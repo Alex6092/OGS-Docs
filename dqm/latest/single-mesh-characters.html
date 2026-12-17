@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-mesh characters - Dialogue &amp; Quest Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="single-mesh-characters" data-online="https://alex6092.github.io/OGS-Docs/dqm/3.1" data-version="3.1">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Dialogue &amp; Quest Master</a><span id="version" class="version">v3.1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Project Setup wizard</a></li><li class="nav-section">Dialogue system</li><li><a href="character-linking.html">Character linking</a></li><li><a href="dialogue-asset.html">Dialogue asset</a></li><li><a href="dialogue-actors.html">Dialogue actors</a></li><li><a href="metahuman-characters.html">MetaHuman characters</a></li><li><a href="body-animation.html">Body animation</a></li><li><a href="facial-animation.html">Facial animation</a></li><li><a href="conditions-and-actions.html">Conditions and actions</a></li><li><a href="camera-shots.html">Camera shots</a></li><li><a href="level-sequences.html">Level sequences</a></li><li><a href="interfaces.html">Dialogue interfaces</a></li><li><a href="interrupting-dialogues.html">Interrupting dialogues</a></li><li><a href="enhanced-workflow.html">Enhanced workflow</a></li><li><a href="sequencer-dialogue-lines.html">Dialogue lines in Sequencer</a></li><li class="active"><a href="single-mesh-characters.html">Single-mesh characters</a><ul class="nav-sub"><li><a href="#updating-the-animation-blueprint">Updating the Animation Blueprint</a></li><li><a href="#tagging-the-character">Tagging the character</a></li><li><a href="#update-your-face-anim-montages">Update your face Anim Montages</a></li><li><a href="#add-arkit-curves-to-metahuman-performance-animsequence">Add ARKit curves to Metahuman Performance AnimSequence</a></li><li><a href="#test-it">Test it</a></li></ul></li><li><a href="environmental-dialogue.html">Environmental dialogue</a></li><li class="nav-section">Quest system</li><li><a href="quests.html">Quest system</a></li><li><a href="quest-editor.html">Quest editor</a></li><li><a href="quest-tasks.html">Quest tasks</a></li><li><a href="built-in-tasks.html">Built-in tasks</a></li><li><a href="quest-rewards.html">Quest rewards</a></li><li><a href="quest-journal.html">Quest journal</a></li><li class="nav-section">Systems</li><li><a href="statistics.html">Statistics</a></li><li><a href="coop.html">Coop / Teams</a></li><li><a href="save-system.html">Save system</a></li><li><a href="input-bindings.html">Input bindings</a></li><li class="nav-section">Editor tools</li><li><a href="graph-editor-tools.html">Graph editor tools</a></li><li><a href="debugging-tools.html">Debugging tools</a></li><li class="nav-section">Reference</li><li><a href="changelog.html">Changelog</a></li></ul></nav>
+<main>
+<article>
+<h1 id="single-mesh-characters">Single-mesh characters</h1>
+<p>Using Dialogue &amp; Quest Master with a custom character that uses a single mesh for body and head.</p>
+<p><strong>Prerequisite: Your character must be ARKit compatible and have ARKit Blendshapes.</strong></p>
+<h2 id="updating-the-animation-blueprint">Updating the Animation Blueprint<a class="anchor" href="#updating-the-animation-blueprint" aria-label="Link to this section">#</a></h2>
+<p>The idea here is to be able to play both Body and Head Animation Montages on the same mesh. To do so, we can set up the Animation Blueprint with a Layered Blend per bones and use multiple <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-slots-in-unreal-engine" target="_blank" rel="noopener" class="ext">Animation slots</a>.</p>
+<p>In this example I will use the <code>ABP_Manny</code> as a demonstration purpose.</p>
+<p>Open your custom character Animation Blueprint.</p>
+<figure><img src="images/single-mesh-characters-01.webp" alt="" loading="lazy"></figure>
+<p>The default <code>ABP_Manny</code> looks like this.</p>
+<p>We want to blend the Face AnimMontage with the character pose. To do so, we save the result of the MainStates in a cached pose. I name mine Body Pose. After this first iteration, the Animation Blueprint should looks like:</p>
+<figure><img src="images/single-mesh-characters-02.webp" alt="" loading="lazy"></figure>
+<p>Now we need to create a new Animation Slot to play the Face AnimMontage.</p>
+<p>To do so, in the Anim Slot Manager, click on Add Slot and name it FaceSlot. Save it.</p>
+<figure><img src="images/single-mesh-characters-03.webp" alt="" loading="lazy"></figure>
+<p>Now we can add the Face Slot in the Animation Blueprint and create a Layered Blend per bone.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>To create the Face Slot, you have to create a new Default Slot, and then in the details panel, you can change it to be a Face Slot.</p></div>
+<figure><img src="images/single-mesh-characters-04.webp" alt="" loading="lazy"></figure>
+<p>The next step depends on the skeleton you use. Search for the nearest bone from the head and copy-paste its name in this field.</p>
+<figure><img src="images/single-mesh-characters-05.webp" alt="" loading="lazy"></figure>
+<h2 id="tagging-the-character">Tagging the character<a class="anchor" href="#tagging-the-character" aria-label="Link to this section">#</a></h2>
+<p>When using Metahumans, we tagged the Head component of the Metahuman. If your character only has one unified mesh, you have to add both Body and Head tag on the Mesh component.</p>
+<p>In this example I use this character from the Marketplace.</p>
+<figure><img src="images/single-mesh-characters-06.webp" alt="" loading="lazy"></figure>
+<p>Select the mesh and search for tags, then add the both tags (Body and Head).</p>
+<h2 id="update-your-face-anim-montages">Update your face Anim Montages<a class="anchor" href="#update-your-face-anim-montages" aria-label="Link to this section">#</a></h2>
+<p>Now you have to update your Face Anim Montages to play on the FaceSlot. Open your Anim montages and change them to use the Face Slot.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>Because the Metahuman face skeleton is not the same as the one your character uses. You may have to also add the FaceSlot on this Skeleton.</p></div>
+<figure><img src="images/single-mesh-characters-07.webp" alt="" loading="lazy"></figure>
+<h2 id="add-arkit-curves-to-metahuman-performance-animsequence">Add ARKit curves to Metahuman Performance AnimSequence<a class="anchor" href="#add-arkit-curves-to-metahuman-performance-animsequence" aria-label="Link to this section">#</a></h2>
+<p>If you generated your animation with the Metahuman Performance tool. There is a high chance that the animation will not play on your custom character. The reason is simple: the generated animations are not embedding the ARKit curves. I developed a workaround tool that adds these curves to the AnimSequence from the Metahumans curves. It is far from perfect but at least it allows you to use the Metahuman Performance tool with ARKit compatible characters.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>Sometimes it can randomly crash the editor for unknown reasons. The result is not always convincing, I guess it depends on the custom character Blendshapes quality. If the result is not satisfying, the best way to enhance it might be to record facial animation with the live link face app. Then you can use voice morphing AI tools to change your voice to the character voice.</p></div>
+<p>To use this tool, select the face animation sequence and right-click on it. Select Scripted Asset Actions / Anim utils / Copy Metahuman Curves to ARKit.</p>
+<figure><img src="images/single-mesh-characters-08.webp" alt="" loading="lazy"></figure>
+<p>The animation would now have the ARKit curves.</p>
+<figure><img src="images/single-mesh-characters-09.webp" alt="" loading="lazy"></figure>
+<h2 id="test-it">Test it<a class="anchor" href="#test-it" aria-label="Link to this section">#</a></h2>
+<p>The last step is to test if everything works correctly. So configure a dialogue using your facial animation and body animation and check that it can play both animations correctly.</p>
+<figure><img src="images/single-mesh-characters-10.webp" alt="" loading="lazy"></figure>
+</article>
+<footer class="pager"><a class="prev" href="sequencer-dialogue-lines.html"><span>Previous</span>Dialogue lines in Sequencer</a><a class="next" href="environmental-dialogue.html"><span>Next</span>Environmental dialogue</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#updating-the-animation-blueprint">Updating the Animation Blueprint</a></li><li class="l2"><a href="#tagging-the-character">Tagging the character</a></li><li class="l2"><a href="#update-your-face-anim-montages">Update your face Anim Montages</a></li><li class="l2"><a href="#add-arkit-curves-to-metahuman-performance-animsequence">Add ARKit curves to Metahuman Performance AnimSequence</a></li><li class="l2"><a href="#test-it">Test it</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

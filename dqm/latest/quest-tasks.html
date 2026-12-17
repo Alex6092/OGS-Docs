@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quest tasks - Dialogue &amp; Quest Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="quest-tasks" data-online="https://alex6092.github.io/OGS-Docs/dqm/3.1" data-version="3.1">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Dialogue &amp; Quest Master</a><span id="version" class="version">v3.1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Project Setup wizard</a></li><li class="nav-section">Dialogue system</li><li><a href="character-linking.html">Character linking</a></li><li><a href="dialogue-asset.html">Dialogue asset</a></li><li><a href="dialogue-actors.html">Dialogue actors</a></li><li><a href="metahuman-characters.html">MetaHuman characters</a></li><li><a href="body-animation.html">Body animation</a></li><li><a href="facial-animation.html">Facial animation</a></li><li><a href="conditions-and-actions.html">Conditions and actions</a></li><li><a href="camera-shots.html">Camera shots</a></li><li><a href="level-sequences.html">Level sequences</a></li><li><a href="interfaces.html">Dialogue interfaces</a></li><li><a href="interrupting-dialogues.html">Interrupting dialogues</a></li><li><a href="enhanced-workflow.html">Enhanced workflow</a></li><li><a href="sequencer-dialogue-lines.html">Dialogue lines in Sequencer</a></li><li><a href="single-mesh-characters.html">Single-mesh characters</a></li><li><a href="environmental-dialogue.html">Environmental dialogue</a></li><li class="nav-section">Quest system</li><li><a href="quests.html">Quest system</a></li><li><a href="quest-editor.html">Quest editor</a></li><li class="active"><a href="quest-tasks.html">Quest tasks</a><ul class="nav-sub"><li><a href="#create-task">Create task</a></li><li><a href="#implement-a-task">Implement a task</a></li><li><a href="#use-task">Use task</a></li></ul></li><li><a href="built-in-tasks.html">Built-in tasks</a></li><li><a href="quest-rewards.html">Quest rewards</a></li><li><a href="quest-journal.html">Quest journal</a></li><li class="nav-section">Systems</li><li><a href="statistics.html">Statistics</a></li><li><a href="coop.html">Coop / Teams</a></li><li><a href="save-system.html">Save system</a></li><li><a href="input-bindings.html">Input bindings</a></li><li class="nav-section">Editor tools</li><li><a href="graph-editor-tools.html">Graph editor tools</a></li><li><a href="debugging-tools.html">Debugging tools</a></li><li class="nav-section">Reference</li><li><a href="changelog.html">Changelog</a></li></ul></nav>
+<main>
+<article>
+<h1 id="quest-tasks">Quest tasks</h1>
+<p>Tasks are the objectives that the player must accomplish to progress in a quest. Each task is a specific action or condition that contributes to completing a <strong>Task List</strong>, which in turn allows the quest to move to the next <strong>Quest Step</strong>.</p>
+<p>A <strong>Task List</strong> can contain multiple tasks, all of which must be completed before advancing—unless some tasks are marked as <strong>optional</strong>. Optional tasks are not required for progression but can add depth and variation to quests.</p>
+<p><strong>Dialogue &amp; Quest Master</strong> comes with a set of pre-built tasks to help you quickly set up your quests. You can also extend the system by creating custom tasks tailored to your game's needs.</p>
+<h2 id="create-task">Create task<a class="anchor" href="#create-task" aria-label="Link to this section">#</a></h2>
+<p>You can create a new task by right-clicking in the <strong>Content Drawer / Dialogue Master / Quest Task</strong>.</p>
+<figure><img src="images/quest-tasks-01.webp" alt="" loading="lazy"></figure>
+<h2 id="implement-a-task">Implement a task<a class="anchor" href="#implement-a-task" aria-label="Link to this section">#</a></h2>
+<p>To create a custom task in <strong>Dialogue &amp; Quest Master</strong>, you need to define how it tracks completion based on in-game events.</p>
+<p><strong>1. Handling Task Activation</strong></p>
+<p>When a task becomes active, the system calls the <code>BeginTask</code> function. This is where you should bind to any necessary <strong>event dispatchers</strong> from other systems to track player actions.</p>
+<p>For example, if you're creating a <strong>KillEnemy</strong> task, you would:</p>
+<ul><li>Get a reference to the target enemy.</li><li>Bind to an event dispatcher (e.g., <code>OnKilled</code>).</li><li>When the enemy broadcasts <code>OnKilled</code>, the task should update accordingly.</li></ul>
+<p><strong>Multiplayer and coop:</strong> tasks run on the server. If the quest can be shared by a team, override Install Member Listeners / Uninstall Member Listeners instead of binding your events in Begin Task / End Task, and credit progress with Add Task Completion For Member (see <a href="coop.html#coop-aware-tasks">Coop-aware tasks</a>). These events are also called in solo (once, for the player), so a task written this way works in both cases.</p>
+<p>To create the Begin Task implementation, override it from the Functions menu.</p>
+<figure><img src="images/quest-tasks-02.webp" alt="" loading="lazy"></figure>
+<figure><img src="images/quest-tasks-03.webp" alt="" loading="lazy"></figure>
+<p><strong>2. Updating Task Progress</strong></p>
+<p>To update a task’s progress, you can use one of the following methods:</p>
+<ul><li><code>AddTaskCompletion:</code> Increases the completion count by the <code>Nb Of Completion</code> given value.</li></ul>
+<figure><img src="images/quest-tasks-04.webp" alt="" loading="lazy"></figure>
+<ul><li><code>CompleteTask:</code> Marks the task as fully completed.</li></ul>
+<figure><img src="images/quest-tasks-05.webp" alt="" loading="lazy"></figure>
+<ul><li><code>SetTaskCompletion:</code> Directly sets the completion count to a specific value.</li></ul>
+<figure><img src="images/quest-tasks-06.webp" alt="" loading="lazy"></figure>
+<p><strong>3. Handling Task Deactivation</strong></p>
+<p>When the task becomes inactive, the system calls <code>EndTask</code>. Here, you must <strong>unbind</strong> from any events you subscribed to in <code>BeginTask</code> to prevent unintended behavior.</p>
+<p>By following this structure, you can seamlessly integrate new tasks that respond to in-game events while ensuring proper cleanup when they are no longer needed.</p>
+<p>To create the End Task implementation, override it from the Functions menu.</p>
+<p><strong>4. Other functions you have / may want to implement</strong></p>
+<p>When implementing a new task in <strong>Dialogue &amp; Quest Master</strong>, you must also define how the task's progress and objectives are displayed to the player.</p>
+<p><strong>Implementing</strong> <code>GetDescription</code></p>
+<p>The <code>GetDescription</code> function is responsible for formatting the text that describes the task. This ensures that the player sees clear and relevant information about what they need to do.</p>
+<p>Example: Implementation of GetDescription of the <code>DMT_GoToLocation</code> task.</p>
+<figure><img src="images/quest-tasks-07.webp" alt="" loading="lazy"></figure>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>How the UI Retrieves Task Descriptions</p></div>
+<p>The in-game UI (Quest Tracking, Quest Journal, and node descriptions in the Quest Graph Editor) calls <code>GetInGameTaskDescription</code>, which follows this process:</p>
+<ul><li>If the task has an <strong>override description</strong>, it is displayed.</li><li>Otherwise, the result of <code>GetDescription</code> is used.</li></ul>
+<p><strong>You may also want to customize Task Progress Display</strong></p>
+<p>By default, task progress is shown as: <strong>(Current Completions / Required Completions)</strong></p>
+<p>If you need a different format, you can override the <code>GetProgressText</code> function to customize how the progress appears to the player.</p>
+<p>By properly implementing these functions, you ensure that players receive clear, informative updates on their quest objectives.</p>
+<p><strong>Task properties</strong></p>
+<div class="table-wrap"><table><thead><tr><th><strong>Name</strong></th><th><strong>Type</strong></th><th><strong>Description</strong></th></tr></thead><tbody><tr><td>CurrentNumberOfCompletionDone</td><td>int</td><td>This is the number of completions already done by the player.<br>It is read-only.</td></tr><tr><td>NumberOfCompletionRequired</td><td>int</td><td>This is the number of completions required to update the quest task list state.</td></tr><tr><td>bOptionalTask</td><td>bool</td><td>Check this box if this task is optional to complete the task list.</td></tr><tr><td>bHiddenTask</td><td>bool</td><td>Check this box if you don’t want to show explicitly this task to the player in the quest description. If true, the task will not appear in the UI.</td></tr><tr><td>DescriptionOverride</td><td>FText</td><td>Use this field to override the default generated description (to display a better description to the player).</td></tr><tr><td>ParentQuest</td><td>UQuestAsset*</td><td>A reference to the Quest this task is part of.</td></tr><tr><td>OwningComponent</td><td>UDialogueMasterComponent*</td><td>A reference to the DialogueMasterComponent, so you don’t have to search for it manually.</td></tr><tr><td>OwningPlayerController</td><td>APlayerController*</td><td>A reference to the controller of the player owning the quest (for a shared quest, the member driving it).</td></tr><tr><td>Aggregation</td><td>ETaskAggregation</td><td>Shared quests only: how the contributions of the team members combine (Cumulative, Any member completes, Each member must complete). See <a href="coop.html#task-aggregation">Task aggregation</a>.</td></tr><tr><td>bUseReminderDialogue</td><td>bool</td><td>Plays a reminder dialogue at random intervals while the task is active.</td></tr><tr><td>ReminderDialogue</td><td>UDialogAsset*</td><td>The reminder dialogue to play.</td></tr><tr><td>OnlyPlayReminderWhenQuestIsTracked</td><td>bool</td><td>Only plays the reminder while the quest is tracked (enabled by default).</td></tr><tr><td>ReminderIntervalMinSeconds / ReminderIntervalMaxSeconds</td><td>float</td><td>The random interval between two reminders, in seconds (120 to 600 by default).</td></tr></tbody></table></div>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>You can refer to the built-in tasks provided with the system as examples to better understand how tasks are structured and implemented.</p></div>
+<h2 id="use-task">Use task<a class="anchor" href="#use-task" aria-label="Link to this section">#</a></h2>
+<p>You can populate TaskList nodes with any task that exists in your project.</p>
+<figure><img src="images/quest-tasks-08.webp" alt="" loading="lazy"></figure>
+</article>
+<footer class="pager"><a class="prev" href="quest-editor.html"><span>Previous</span>Quest editor</a><a class="next" href="built-in-tasks.html"><span>Next</span>Built-in tasks</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#create-task">Create task</a></li><li class="l2"><a href="#implement-a-task">Implement a task</a></li><li class="l2"><a href="#use-task">Use task</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

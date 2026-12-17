@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quest system - Dialogue &amp; Quest Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="quests" data-online="https://alex6092.github.io/OGS-Docs/dqm/3.1" data-version="3.1">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Dialogue &amp; Quest Master</a><span id="version" class="version">v3.1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Project Setup wizard</a></li><li class="nav-section">Dialogue system</li><li><a href="character-linking.html">Character linking</a></li><li><a href="dialogue-asset.html">Dialogue asset</a></li><li><a href="dialogue-actors.html">Dialogue actors</a></li><li><a href="metahuman-characters.html">MetaHuman characters</a></li><li><a href="body-animation.html">Body animation</a></li><li><a href="facial-animation.html">Facial animation</a></li><li><a href="conditions-and-actions.html">Conditions and actions</a></li><li><a href="camera-shots.html">Camera shots</a></li><li><a href="level-sequences.html">Level sequences</a></li><li><a href="interfaces.html">Dialogue interfaces</a></li><li><a href="interrupting-dialogues.html">Interrupting dialogues</a></li><li><a href="enhanced-workflow.html">Enhanced workflow</a></li><li><a href="sequencer-dialogue-lines.html">Dialogue lines in Sequencer</a></li><li><a href="single-mesh-characters.html">Single-mesh characters</a></li><li><a href="environmental-dialogue.html">Environmental dialogue</a></li><li class="nav-section">Quest system</li><li class="active"><a href="quests.html">Quest system</a><ul class="nav-sub"><li><a href="#key-features">Key Features</a></li><li><a href="#how-it-works">How It Works</a></li><li><a href="#create-a-quest">Create a quest</a></li></ul></li><li><a href="quest-editor.html">Quest editor</a></li><li><a href="quest-tasks.html">Quest tasks</a></li><li><a href="built-in-tasks.html">Built-in tasks</a></li><li><a href="quest-rewards.html">Quest rewards</a></li><li><a href="quest-journal.html">Quest journal</a></li><li class="nav-section">Systems</li><li><a href="statistics.html">Statistics</a></li><li><a href="coop.html">Coop / Teams</a></li><li><a href="save-system.html">Save system</a></li><li><a href="input-bindings.html">Input bindings</a></li><li class="nav-section">Editor tools</li><li><a href="graph-editor-tools.html">Graph editor tools</a></li><li><a href="debugging-tools.html">Debugging tools</a></li><li class="nav-section">Reference</li><li><a href="changelog.html">Changelog</a></li></ul></nav>
+<main>
+<article>
+<h1 id="quest-system">Quest system</h1>
+<p>With <strong>version 2.0</strong>, <strong>Dialogue &amp; Quest Master</strong> introduces a flexible <strong>quest system</strong>, allowing developers to create engaging and non-linear quest experiences. This system enables you to define quests, track player progress, and dynamically adjust quest flow based on completed tasks.</p>
+<h2 id="key-features">Key Features<a class="anchor" href="#key-features" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Quest Assets:</strong> Manage quests with dedicated assets, making it easy to define objectives and progression.</li><li><strong>Quest Tasks:</strong> Each quest consists of multiple tasks that the player must complete to advance.</li><li><strong>Non-Linear Progression:</strong> Quests can include <strong>alternative task lists</strong>, allowing different paths based on the player's actions. This makes it possible to create <strong>dynamic and branching quests</strong> where completing specific tasks changes the course of the quest.</li><li><strong>Stat Tracking Integration:</strong> Use the statistic system to track player actions and trigger quest updates.</li><li><strong>Persistent State:</strong> The system supports saving and loading quest progress to ensure continuity across play sessions.</li><li><strong>Easily Extensible:</strong> The system can be extended and integrated with other mechanics by implementing <strong>custom quest tasks</strong>, allowing seamless interaction with external systems.</li><li><strong>Coop:</strong> Quests can be shared by a team of players (see <a href="coop.html">Coop / Teams</a>).</li><li><strong>Rewards and categories:</strong> Quests can grant rewards and be grouped by quest line, quest giver or region in the quest journal.</li></ul>
+<h2 id="how-it-works">How It Works<a class="anchor" href="#how-it-works" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Create a Quest Asset</strong> – Define the overall quest structure.</li><li><strong>Assign Tasks &amp; Alternative Paths</strong> – Structure the quest with primary objectives and optional alternative paths that lead to different outcomes.</li><li><strong>Track Player Progression</strong> – The system automatically updates quest states based on completed tasks.</li><li><strong>Dynamically Adjust Quest Flow</strong> – Depending on which tasks the player completes, the quest can branch into different variations.</li><li><strong>Integrate with Other Systems</strong> – Implement <strong>custom task types</strong> to connect quests with combat, crafting, reputation systems, or any other mechanics.</li><li><strong>Grant Rewards &amp; Consequences</strong> – Give rewards when the quest succeeds (Rewards of the Quest Asset) and use step actions to define what happens when the quest is completed, failed, or takes an alternative route.</li></ul>
+<p>This <strong>quest system</strong> seamlessly integrates with the <strong>dialogue system</strong>, enabling deep storytelling possibilities where <strong>player choices and actions shape their journey</strong>.</p>
+<h3 id="understanding-quests-in-dialogue--quest-master">Understanding Quests in Dialogue &amp; Quest Master<a class="anchor" href="#understanding-quests-in-dialogue--quest-master" aria-label="Link to this section">#</a></h3>
+<p>In <strong>Dialogue &amp; Quest Master</strong>, quests are structured as <strong>graphs</strong> that alternate between two key node types:</p>
+<ul><li><strong>Quest Steps</strong> – Representing stages or milestones in the quest.</li><li><strong>Task Lists</strong> – Containing the objectives the player must complete to progress.</li></ul>
+<p>This structured approach ensures <strong>a clear and controlled flow</strong> of progression, similar to a <strong>state machine</strong> where each step leads to a new set of conditions before advancing.</p>
+<h3 id="how-quests-work">How Quests Work<a class="anchor" href="#how-quests-work" aria-label="Link to this section">#</a></h3>
+<ul><li><strong>The quest starts</strong> at an <strong>initial Quest Step</strong>.</li><li>Each <strong>Quest Step</strong> connects to one or more <strong>Task Lists</strong>.</li><li><strong>Task Lists</strong> define what the player must achieve before moving forward.</li><li>Once a <strong>Task List is completed</strong>, the system <strong>automatically transitions</strong> to the next <strong>Quest Step</strong> linked to it.</li><li>This alternation continues until the quest reaches its conclusion.</li></ul>
+<p>The <strong>core rule</strong> is: ✅ <strong>Quest Steps → connect to → Task Lists</strong> ✅ <strong>Task Lists → connect to → Quest Steps</strong></p>
+<p>🚫 <strong>Quest Steps cannot directly connect to other Quest Steps.</strong> 🚫 <strong>Task Lists cannot directly connect to other Task Lists.</strong></p>
+<p><strong>Linear quest example:</strong></p>
+<figure><img src="images/quests-01.webp" alt="" loading="lazy"></figure>
+<p><strong>Branching quest example:</strong></p>
+<figure><img src="images/quests-02.webp" alt="" loading="lazy"></figure>
+<h3 id="visualizing-the-flow">Visualizing the Flow<a class="anchor" href="#visualizing-the-flow" aria-label="Link to this section">#</a></h3>
+<p>Think of a <strong>quest</strong> as a <strong>board game with checkpoints</strong>:</p>
+<ul><li><strong>Quest Steps</strong> are the checkpoints where you assess progress and decide the next actions.</li><li><strong>Task Lists</strong> are the conditions (roll the dice, pick a card, complete a challenge) that determine if you can move to the next checkpoint.</li></ul>
+<p>Each completed <strong>Task List</strong> is like fulfilling the requirements to advance to the next level in a game, ensuring a controlled yet dynamic progression.</p>
+<p>This <strong>structured yet flexible</strong> system allows for <strong>linear and branching</strong> quest designs, making it ideal for both <strong>simple objectives and complex multi-path narratives</strong>.</p>
+<h2 id="create-a-quest">Create a quest<a class="anchor" href="#create-a-quest" aria-label="Link to this section">#</a></h2>
+<p>You can create a new quest by right-clicking in the <strong>Content Drawer / Dialogue Master / Quest Asset</strong>.</p>
+<figure><img src="images/quests-03.webp" alt="" loading="lazy"></figure>
+</article>
+<footer class="pager"><a class="prev" href="environmental-dialogue.html"><span>Previous</span>Environmental dialogue</a><a class="next" href="quest-editor.html"><span>Next</span>Quest editor</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#key-features">Key Features</a></li><li class="l2"><a href="#how-it-works">How It Works</a></li><li class="l3"><a href="#understanding-quests-in-dialogue--quest-master">Understanding Quests in Dialogue &amp; Quest Master</a></li><li class="l3"><a href="#how-quests-work">How Quests Work</a></li><li class="l3"><a href="#visualizing-the-flow">Visualizing the Flow</a></li><li class="l2"><a href="#create-a-quest">Create a quest</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

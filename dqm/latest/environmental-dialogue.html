@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environmental dialogue - Dialogue &amp; Quest Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="environmental-dialogue" data-online="https://alex6092.github.io/OGS-Docs/dqm/3.1" data-version="3.1">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Dialogue &amp; Quest Master</a><span id="version" class="version">v3.1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Project Setup wizard</a></li><li class="nav-section">Dialogue system</li><li><a href="character-linking.html">Character linking</a></li><li><a href="dialogue-asset.html">Dialogue asset</a></li><li><a href="dialogue-actors.html">Dialogue actors</a></li><li><a href="metahuman-characters.html">MetaHuman characters</a></li><li><a href="body-animation.html">Body animation</a></li><li><a href="facial-animation.html">Facial animation</a></li><li><a href="conditions-and-actions.html">Conditions and actions</a></li><li><a href="camera-shots.html">Camera shots</a></li><li><a href="level-sequences.html">Level sequences</a></li><li><a href="interfaces.html">Dialogue interfaces</a></li><li><a href="interrupting-dialogues.html">Interrupting dialogues</a></li><li><a href="enhanced-workflow.html">Enhanced workflow</a></li><li><a href="sequencer-dialogue-lines.html">Dialogue lines in Sequencer</a></li><li><a href="single-mesh-characters.html">Single-mesh characters</a></li><li class="active"><a href="environmental-dialogue.html">Environmental dialogue</a><ul class="nav-sub"><li><a href="#bp_environmentaldialoguetriggervolume">BP_EnvironmentalDialogueTriggerVolume</a></li><li><a href="#actor-components">Actor components</a></li></ul></li><li class="nav-section">Quest system</li><li><a href="quests.html">Quest system</a></li><li><a href="quest-editor.html">Quest editor</a></li><li><a href="quest-tasks.html">Quest tasks</a></li><li><a href="built-in-tasks.html">Built-in tasks</a></li><li><a href="quest-rewards.html">Quest rewards</a></li><li><a href="quest-journal.html">Quest journal</a></li><li class="nav-section">Systems</li><li><a href="statistics.html">Statistics</a></li><li><a href="coop.html">Coop / Teams</a></li><li><a href="save-system.html">Save system</a></li><li><a href="input-bindings.html">Input bindings</a></li><li class="nav-section">Editor tools</li><li><a href="graph-editor-tools.html">Graph editor tools</a></li><li><a href="debugging-tools.html">Debugging tools</a></li><li class="nav-section">Reference</li><li><a href="changelog.html">Changelog</a></li></ul></nav>
+<main>
+<article>
+<h1 id="environmental-dialogue">Environmental dialogue</h1>
+<p>Environmental dialogues allow NPCs to engage in conversations with each other or simulate phone calls, adding immersion and depth to the game world. These dialogues are automatically triggered when the player is nearby, making the environment feel more dynamic and alive.</p>
+<p><strong>Key Features:</strong></p>
+<ul><li><strong>Proximity-Based Activation</strong>: Environmental dialogues start when the player enters a predefined area (collide with the trigger volume).</li><li><strong>NPC-to-NPC Conversations &amp; Phone Calls</strong>: Characters can interact naturally, whether talking face-to-face or over the phone.</li><li><strong>Conditional Branching</strong>: Just like standard dialogues, environmental dialogues can have conditional branches to adapt to the game’s context.</li><li><strong>Flexible Integration Options</strong>:
+<ul><li><strong><code>BP_EnvironmentalDialogueTriggerVolume</code></strong>: Ideal for NPCs that remain in a specific location.</li><li><strong>Actor Components</strong>:
+<ul><li><strong><code>BPC_EnvironmentalDialogueActorComponent</code></strong>: Attachable to any actor to enable environmental dialogue. Since it moves with the actor, the trigger sphere follows the NPC dynamically.</li><li><strong><code>BPC_RandomEnvironmentalDialogueActorComponent</code></strong>: Allows for randomized environmental dialogues to create more variety. It’s the same as the <code>BPC_EnvironmentalDialogueActorComponent</code> but you can specify multiple dialogue assets and it will play one randomly.</li><li><strong>Custom Child Classes</strong>: You can create child classes of these components for specific needs, such as integration with procedurally generated NPCs. In such cases, you can use <strong>manual actor linking</strong> by passing an actor reference to the <code>PlayDialogue</code> method.</li></ul></li></ul></li></ul>
+<h2 id="bp_environmentaldialoguetriggervolume">BP_EnvironmentalDialogueTriggerVolume<a class="anchor" href="#bp_environmentaldialoguetriggervolume" aria-label="Link to this section">#</a></h2>
+<p>If you have static NPCs (not moving), you can use the <code>BP_EnvironmentalDialogueTriggerVolume</code>. This method is used in the demo project. Place the sphere in the level, scale the trigger volume and set the Dialogue Asset info.</p>
+<figure><img src="images/environmental-dialogue-01.webp" alt="" loading="lazy"></figure>
+<p>The actor linking can be operated with tags if the actor is placed in the level via the editor. If it is procedurally generated, you have to create a child class to proceed to the manual linking using the Link actor manually option in the actor configuration and the NPCManualReferences parameter of the PlayDialogue method.</p>
+<p>When setting up an environmental dialogue asset, you generally want to avoid having a cinematic camera spawned and player movement to be locked. So here is a setup example for an environmental dialogue using the “Link actor with tags” method.</p>
+<figure><img src="images/environmental-dialogue-02.webp" alt="" loading="lazy"></figure>
+<h2 id="actor-components">Actor components<a class="anchor" href="#actor-components" aria-label="Link to this section">#</a></h2>
+<h3 id="bpc_environmentaldialogueactorcomponent">BPC_EnvironmentalDialogueActorComponent<a class="anchor" href="#bpc_environmentaldialogueactorcomponent" aria-label="Link to this section">#</a></h3>
+<p>The <strong><code>BPC_EnvironmentalDialogueActorComponent</code></strong> allows you to easily set up <strong>environmental dialogues</strong>. To use it, simply add the component to an actor in the level or in its Blueprint.</p>
+<p>This component <strong>automatically handles</strong> both the <strong>trigger volume</strong> and the <strong>dialogue player</strong>, simplifying the setup process. Since the trigger volume is attached to the NPC, it moves along with the character, ensuring the dialogue trigger remains in sync with the NPC's position.</p>
+<p>Once the component is added to the NPC, all that’s left to do is <strong>specify the dialogue to play</strong> and <strong>adjust the trigger volume size</strong>.</p>
+<figure><img src="images/environmental-dialogue-03.webp" alt="" loading="lazy"></figure>
+<figure><img src="images/environmental-dialogue-04.webp" alt="" loading="lazy"></figure>
+<h3 id="bpc_randomenvironmentaldialogueactorcomponent">BPC_RandomEnvironmentalDialogueActorComponent<a class="anchor" href="#bpc_randomenvironmentaldialogueactorcomponent" aria-label="Link to this section">#</a></h3>
+<p>The <strong><code>BPC_RandomEnvironmentalDialogueActorComponent</code></strong> works similarly to the <strong><code>BPC_EnvironmentalDialogueActorComponent</code></strong>, with one key difference: instead of playing a single predefined dialogue, it allows you to specify multiple dialogues in the <strong>Dialogue Pool</strong> (an array of dialogue assets).</p>
+<p>When the player triggers the dialogue by approaching the NPC, the component <strong>randomly selects a dialogue from the pool</strong> and plays it.</p>
+<p>This component is particularly useful for <strong>populating the world with random background conversations</strong> for secondary characters, making the environment feel more dynamic and alive.</p>
+<p><strong>Important Note:</strong> The <strong>Dialogue Asset</strong> variable is ignored by this component, as it is replaced by the <strong>Dialogue Pool</strong>.</p>
+<figure><img src="images/environmental-dialogue-05.webp" alt="" loading="lazy"></figure>
+</article>
+<footer class="pager"><a class="prev" href="single-mesh-characters.html"><span>Previous</span>Single-mesh characters</a><a class="next" href="quests.html"><span>Next</span>Quest system</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#bp_environmentaldialoguetriggervolume">BP_EnvironmentalDialogueTriggerVolume</a></li><li class="l2"><a href="#actor-components">Actor components</a></li><li class="l3"><a href="#bpc_environmentaldialogueactorcomponent">BPC_EnvironmentalDialogueActorComponent</a></li><li class="l3"><a href="#bpc_randomenvironmentaldialogueactorcomponent">BPC_RandomEnvironmentalDialogueActorComponent</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

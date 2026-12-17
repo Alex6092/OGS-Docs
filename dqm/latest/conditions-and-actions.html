@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditions and actions - Dialogue &amp; Quest Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="conditions-and-actions" data-online="https://alex6092.github.io/OGS-Docs/dqm/3.1" data-version="3.1">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Dialogue &amp; Quest Master</a><span id="version" class="version">v3.1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Project Setup wizard</a></li><li class="nav-section">Dialogue system</li><li><a href="character-linking.html">Character linking</a></li><li><a href="dialogue-asset.html">Dialogue asset</a></li><li><a href="dialogue-actors.html">Dialogue actors</a></li><li><a href="metahuman-characters.html">MetaHuman characters</a></li><li><a href="body-animation.html">Body animation</a></li><li><a href="facial-animation.html">Facial animation</a></li><li class="active"><a href="conditions-and-actions.html">Conditions and actions</a><ul class="nav-sub"><li><a href="#checking-conditions">Checking conditions</a></li><li><a href="#the-branching-node">The branching node</a></li><li><a href="#updating-values-and-triggering-actions">Updating values and triggering actions</a></li></ul></li><li><a href="camera-shots.html">Camera shots</a></li><li><a href="level-sequences.html">Level sequences</a></li><li><a href="interfaces.html">Dialogue interfaces</a></li><li><a href="interrupting-dialogues.html">Interrupting dialogues</a></li><li><a href="enhanced-workflow.html">Enhanced workflow</a></li><li><a href="sequencer-dialogue-lines.html">Dialogue lines in Sequencer</a></li><li><a href="single-mesh-characters.html">Single-mesh characters</a></li><li><a href="environmental-dialogue.html">Environmental dialogue</a></li><li class="nav-section">Quest system</li><li><a href="quests.html">Quest system</a></li><li><a href="quest-editor.html">Quest editor</a></li><li><a href="quest-tasks.html">Quest tasks</a></li><li><a href="built-in-tasks.html">Built-in tasks</a></li><li><a href="quest-rewards.html">Quest rewards</a></li><li><a href="quest-journal.html">Quest journal</a></li><li class="nav-section">Systems</li><li><a href="statistics.html">Statistics</a></li><li><a href="coop.html">Coop / Teams</a></li><li><a href="save-system.html">Save system</a></li><li><a href="input-bindings.html">Input bindings</a></li><li class="nav-section">Editor tools</li><li><a href="graph-editor-tools.html">Graph editor tools</a></li><li><a href="debugging-tools.html">Debugging tools</a></li><li class="nav-section">Reference</li><li><a href="changelog.html">Changelog</a></li></ul></nav>
+<main>
+<article>
+<h1 id="conditions-and-actions">Conditions and actions</h1>
+<p>Dialogue &amp; Quest Master offers you the possibility to set conditions on your dialogue nodes, so you can make advanced dialogues with more natural NPC that can react to gameplay elements of your game.</p>
+<p>Let’s duplicate our WelcomeDialogue asset and name it ConditionalDialogue.</p>
+<figure><img src="images/conditions-and-actions-01.webp" alt="" loading="lazy"></figure>
+<p>In this new dialogue, we will change a little bit the way the NPC are interacting with the player. We will set it up so instead of repeating the same dialogue lines, they will remember that they already see the player.</p>
+<p>As you can see I’ve already added new dialogue lines but I haven’t configured any conditions on it.</p>
+<p>To configure conditions we have multiple tools provided by Dialogue &amp; Quest Master.</p>
+<h2 id="checking-conditions">Checking conditions<a class="anchor" href="#checking-conditions" aria-label="Link to this section">#</a></h2>
+<h3 id="switches-conditions">Switches conditions<a class="anchor" href="#switches-conditions" aria-label="Link to this section">#</a></h3>
+<p>A switch condition is a named boolean variable that is stored in a Map data structure in the DialogueMasterComponent.This map associates a FName with a Boolean value.</p>
+<p><strong>How does the code work ?</strong></p>
+<p>When a dialogue node is reached during a dialogue execution, if this node has switch conditions to check, it will internally call the <strong>GetSwitchValue</strong> method of the <strong>SwitchAndCounterPrerequisitesInterface</strong> interface on the DialogueMasterComponent (that should be present on your custom PlayerController class if you followed this guide).</p>
+<p><strong>Important to know: When a switch has not been initialized previously, GetSwitchValue will return false by default.</strong></p>
+<p><strong>Example: Setup a condition on the dialogue line “Hi, I’m Dickon !”</strong></p>
+<p>We want this dialogue line to be played only if the player has never triggered the dialogue. So we select the dialogue node, and in its details, we can see the parameter “Switch prerequisites”.</p>
+<figure><img src="images/conditions-and-actions-02.webp" alt="" loading="lazy"></figure>
+<p>We will check if PlayerHasTriggeredDickonDialogue is false. So add a new element to the array and configure it this way:</p>
+<figure><img src="images/conditions-and-actions-03.webp" alt="" loading="lazy"></figure>
+<p>Switch Prerequisite Name is the variable name; Needed Value is the value we want the variable to store, so we execute the dialogue.</p>
+<p>If this named variable has never been initialized (which is the case by default), it will return false, so the first time the player triggers the dialogue, this condition will be true. And if it is not true, we want to play the other dialogue line “Oh, it’s you again !”. That can be done using a <strong>branching node</strong>.</p>
+<h3 id="counters-conditions">Counters conditions<a class="anchor" href="#counters-conditions" aria-label="Link to this section">#</a></h3>
+<p>A counter condition is a named integer variable that is stored in a Map data structure in the DialogueMasterComponent.This map associates a FName with an Integer value.</p>
+<p>These conditions work the same way the switch conditions does, so refer to the previous section if you want more details about it. The only difference is the method of the interface called, for counter, the method called is <strong>GetCounterValue</strong>.</p>
+<p><strong>Important to know: When a counter has not been initialized previously, GetCounterValue will return 0 by default.</strong></p>
+<p>Counter condition can be set up by selecting a dialogue node, and in its details add a new element to the Counter Prerequisites array (see below).</p>
+<figure><img src="images/conditions-and-actions-04.webp" alt="" loading="lazy"></figure>
+<p>With counter prerequisites, you can perform multiple different checks depending on your needs.</p>
+<p>Dialogue &amp; Quest Master offers you the following comparison operation for counter condition: With a counter condition, you can check if a counter is equals / not equals / greater / greater or equals / smaller / smaller or equals to a specified value.</p>
+<h3 id="advanced-conditions">Advanced conditions<a class="anchor" href="#advanced-conditions" aria-label="Link to this section">#</a></h3>
+<p>Dialogue &amp; Quest Master offers you the ability to extend its existing functionality to perfectly fit with your existing gameplay features. So, imagine that you want to play a dialogue depending on your player inventory’s content. It is perfectly doable. All you have to do is create a new advanced condition. To do so, create a new Blueprint / C++ child class of <strong>AdvancedPrerequisiteBase</strong>.</p>
+<figure><img src="images/conditions-and-actions-05.webp" alt="" loading="lazy"></figure>
+<p>Name it the way you want (I will do an example with a <code>BP_HasItemCondition</code> blueprint) and open it.</p>
+<figure><img src="images/conditions-and-actions-06.webp" alt="" loading="lazy"></figure>
+<p>There is two overridable functions, you have to implement both:</p>
+<ul><li>Check Prerequisite: This method is called when a dialogue node with this condition set on it is reached during the dialogue execution. If it returns true, the condition is valid, if it returns false, the condition is not valid. So all you have to do in this method is check if your custom prerequisite is verified and return true if it is the case, false otherwise. You receive as an input a reference to the Player and a reference to the main NPC (the one you passed in parameter when you called the PlayDialogue method (see <a href="interfaces.html#character-reposition-example">Character reposition example</a>)). This way, you can easily perform checks either on the player or on the NPC.</li><li>Get Description: This method is used to display a description of the condition in the dialogue graph so the dialogue graph is easily understandable.</li></ul>
+<p>In this example I will add a basic inventory component to the Player character, so we can have a better understanding of how advanced conditions are supposed to be implemented.</p>
+<h4 id="optional-create-the-bpc_basicinventorycomponent">Optional: Create the BPC_BasicInventoryComponent<a class="anchor" href="#optional-create-the-bpc_basicinventorycomponent" aria-label="Link to this section">#</a></h4>
+<p>If you want to follow this example, create a new Actor Component class and name it <code>BPC_BasicInventoryComponent</code>.</p>
+<p>In it, add a String Array variable (named ItemsPossessed).</p>
+<p>And create two functions:</p>
+<ul><li>AddItem (that add an item to the array)</li><li>HasItem (that checks if an item is present in the array).</li></ul>
+<p>AddItem implementation:</p>
+<figure><img src="images/conditions-and-actions-07.webp" alt="" loading="lazy"></figure>
+<p>HasItem implementation:</p>
+<figure><img src="images/conditions-and-actions-08.webp" alt="" loading="lazy"></figure>
+<p><code>BPC_BasicInventoryComponent</code> general aspect:</p>
+<figure><img src="images/conditions-and-actions-09.webp" alt="" loading="lazy"></figure>
+<p>Then add the <code>BPC_BasicInventoryComponent</code> to the <code>BP_PlayableMetahuman</code>.</p>
+<figure><img src="images/conditions-and-actions-10.webp" alt="" loading="lazy"></figure>
+<p>Come back to <code>BP_HasItemCondition</code> and implement it this way:</p>
+<figure><img src="images/conditions-and-actions-11.webp" alt="" loading="lazy"></figure>
+<p>Add a NeededItem String variable (that is instance editable) and implement the CheckPrerequisite method like that. Note that instead of using a cast like in this example, it will be better to use an interface to get the inventory component, but for the sake of simplicity, here I just use a cast.</p>
+<p>Implementation of Get Description:</p>
+<figure><img src="images/conditions-and-actions-12.webp" alt="" loading="lazy"></figure>
+<h4 id="using-an-advanced-condition-in-dialogue-graph">Using an advanced condition in dialogue graph<a class="anchor" href="#using-an-advanced-condition-in-dialogue-graph" aria-label="Link to this section">#</a></h4>
+<p>Once you implemented your custom advanced condition, you can now use it to condition any dialogue line with new gameplay features.</p>
+<p>Come back to your dialogue asset and select the node you want to add an advanced condition on. In the details panel, locate the <strong>Advanced Prerequisites</strong> parameter and add a new element to the array.</p>
+<figure><img src="images/conditions-and-actions-13.webp" alt="" loading="lazy"></figure>
+<p>As you can see, you can select any child class of Advanced Prerequisite Base and directly set your custom parameter in the dialogue node details. Then the node will display the description of the advanced condition using your GetDescription implementation.</p>
+<h4 id="test-it">Test it!<a class="anchor" href="#test-it" aria-label="Link to this section">#</a></h4>
+<p>To test the custom prerequisite, we can add a key event in our character event graph to easily add the sword to the inventory.</p>
+<p>To do so, open the <code>BP_PlayableMetahuman</code> and add the following stuff to it:</p>
+<figure><img src="images/conditions-and-actions-14.webp" alt="" loading="lazy"></figure>
+<p>With this little addition, you can test the inventory condition by pressing the I key to add the “Epic sword” to the basic inventory.</p>
+<h2 id="the-branching-node">The branching node<a class="anchor" href="#the-branching-node" aria-label="Link to this section">#</a></h2>
+<p>This node is pretty useful if you want your NPC to have multiple possible dialogue lines played according to conditions verifications.</p>
+<figure><img src="images/conditions-and-actions-15.webp" alt="" loading="lazy"></figure>
+<p>The branching node behavior is the following: it will check if the condition for the dialogue node following the branching node is verified starting with the first one (from the top to the bottom), and it will select the first dialogue node that has its conditions verified.</p>
+<p>For people who have programming experience, it acts exactly like a if … else if … else statement.</p>
+<p><strong>Example :</strong></p>
+<p>Let’s virtually execute the dialogue graph. We suppose that the character does not have the Epic sword in its inventory and that PlayerHasTriggeredDickonDialogue is effectively false.</p>
+<p>The branching node will first check the first answer available (Wow! Your sword looks epic! Where did you find it ?!) so it will check if the character has Epic sword in its inventory. The check will fail because the character does not have the Epic sword in its inventory.</p>
+<p>So the branching node will check the next available answer conditions (Hi, I’m Dickon !). Because PlayerHasTriggeredDickonDialogue is effectively false, the branching node will select and play the second answer (Hi, I’m Dickon !).</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>When you want a node to be played only once, you can use the “Playable Only Once” checkbox shortcut instead of setting up manually a switch update and a switch condition. When this checkbox is checked, the system will internally create a switch and check it automatically. It will save you a lot of time.</p></div>
+<p>Here is the previous dialogue graph updated with this tip on the “Hi, I’m Dickon” node:</p>
+<figure><img src="images/conditions-and-actions-16.webp" alt="" loading="lazy"></figure>
+<h2 id="updating-values-and-triggering-actions">Updating values and triggering actions<a class="anchor" href="#updating-values-and-triggering-actions" aria-label="Link to this section">#</a></h2>
+<h3 id="switches-values-update">Switches values update<a class="anchor" href="#switches-values-update" aria-label="Link to this section">#</a></h3>
+<p>This parameter (Update Switch Value array) can be used to update a Switch named variable’s value. As an example, when you speak to a NPC, you can memorize this with a switch variable. Continuing with our example, we will add a switch value update to the “Hi, I’m Dickon” dialogue node.</p>
+<figure><img src="images/conditions-and-actions-17.webp" alt="" loading="lazy"></figure>
+<p>You have the same field as in the Switch Prerequisites parameter.</p>
+<ul><li>Switch Prerequisite Name: The named variable name.</li><li>Needed Value: The value the variable is going to take.</li></ul>
+<p><strong>How does the code work ?</strong></p>
+<p>When the node is reached and played during the dialogue execution, the Update Switch Value will be executed. It internally calls the <strong>SetSwitchValue</strong> method of the <strong>SwitchAndCounterPrerequisitesInterface</strong> interface on the DialogueMasterComponent.</p>
+<h3 id="counters-values-update">Counters values update<a class="anchor" href="#counters-values-update" aria-label="Link to this section">#</a></h3>
+<p>This parameter (Update Counter Value array) can be used to update a Counter named variable’s value. As an example, when you speak to a NPC, you can memorize the number of times the Player came speaking to the NPC with a counter variable.</p>
+<figure><img src="images/conditions-and-actions-18.webp" alt="" loading="lazy"></figure>
+<p>Description of parameters:</p>
+<ul><li>Counter Name: The named variable name.</li><li>Modify Value Operator: Dialogue &amp; Quest Master allows you to
+<ul><li>Set the value of a counter to the specified New Value</li><li>Increment the value of a counter with the specified New Value</li><li>Decrement the value of a counter with the specified New Value</li></ul></li></ul>
+<p><strong>How does the code work ?</strong></p>
+<p>When the node is reached and played during the dialogue execution, the Update Counter Value will be executed. It internally calls the SetCounterValue method of the <strong>SwitchAndCounterPrerequisitesInterface</strong> interface on the DialogueMasterComponent.</p>
+<h3 id="custom-action">Custom action<a class="anchor" href="#custom-action" aria-label="Link to this section">#</a></h3>
+<p>Dialogue &amp; Quest Master offers you the ability to extend its existing functionality to perfectly fit with your existing gameplay features. So, imagine that you want to open a door, give an item to the player, open a crafting menu, open a shop menu, etc… from a dialogue with a NPC; It is perfectly doable. All you have to do is create a new dialogue action. To do so, create a new Blueprint / C++ child class of <strong>DialogueMasterAction</strong>.</p>
+<h4 id="example-action-give-item-action">Example action: Give item action<a class="anchor" href="#example-action-give-item-action" aria-label="Link to this section">#</a></h4>
+<p>Let’s continue with the Basic Inventory example. In this section we will create a “Give Item Action”, so NPCs can give items to the player from a dialogue!</p>
+<p>First thing first, create a new child of DialogueMasterAction Blueprint class.</p>
+<figure><img src="images/conditions-and-actions-19.webp" alt="" loading="lazy"></figure>
+<p>Name it the way you want (I named it GiveItemAction) and open it.</p>
+<p>Here, you have 3 overridable functions: <img src="images/conditions-and-actions-20.webp" alt="" loading="lazy"></p>
+<ul><li>Initialize: You can override it if you have something to initialize in it. If you override this function, you have to call the parent Initialize function (otherwise the action will not work correctly because of missing important attribute initialization performed by the parent class !).</li><li>GetDescription: This method is used to display a description of the action in the dialogue graph so the dialogue graph is easily understandable.</li><li>Trigger: This method is called when the dialogue line is reached. Every action have a trigger moment parameter that can be:
+<ul><li>At the beginning of the dialogue line;</li><li>At the end of the dialogue line;</li><li>At the beginning AND the end of the dialogue line;</li><li>After the end of the dialogue execution (Postponed action system).</li></ul></li></ul>
+<p>Depending on this parameter the Trigger function can be called at the beginning, at the end or both (beginning and end) of the dialogue line. With the Postponed Action system, you can stack actions to be triggered after the dialogue ends (for example, opening an NPC shop once the dialogue has blended out).</p>
+<p>In the Trigger function implementation, you can do anything you want (open / close a door, give an item to the player, trigger an explosion in the environment, etc…). The only limit is your imagination!</p>
+<p>As an example, I will implement the GiveItemAction that will be based on the Basic Inventory, previously implemented.</p>
+<p>So, go ahead and add a new String variable and name it “ItemName” (set the Instance Editable flag in variable parameters).</p>
+<figure><img src="images/conditions-and-actions-21.webp" alt="" loading="lazy"></figure>
+<p>Then implement the GetDescription function:</p>
+<figure><img src="images/conditions-and-actions-22.webp" alt="" loading="lazy"></figure>
+<p>And implement the Trigger event:</p>
+<figure><img src="images/conditions-and-actions-23.webp" alt="" loading="lazy"></figure>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>As you can see, in a DialogueMasterAction, you have access to NPC and Player references. These references are set from the info you transmit to the PlayDialogue method of the DialogueMasterComponent.</p></div>
+<figure><img src="images/conditions-and-actions-24.webp" alt="" loading="lazy"></figure>
+<p>These references allow you to perform actions either on the Player or the NPC.</p>
+<h4 id="using-the-action">Using the action<a class="anchor" href="#using-the-action" aria-label="Link to this section">#</a></h4>
+<p>Once the action is implemented, you can use it in dialogue assets.</p>
+<p>Let’s test it out and add an action to one of our dialogue nodes.</p>
+<figure><img src="images/conditions-and-actions-25.webp" alt="" loading="lazy"></figure>
+<p>I added some dialogue lines to test it, and as you can see, you can directly select the action we created and edit its parameters directly on the dialogue node!</p>
+<p><strong>Note: As long as the basic inventory we made is really … basic; if you want to see anything on the screen to indicate that the item is now in our inventory, we can add a “Print String” to the Add Item function of the <code>BPC_BasicInventoryComponent</code>.</strong> So open it, and edit it:</p>
+<figure><img src="images/conditions-and-actions-26.webp" alt="" loading="lazy"></figure>
+</article>
+<footer class="pager"><a class="prev" href="facial-animation.html"><span>Previous</span>Facial animation</a><a class="next" href="camera-shots.html"><span>Next</span>Camera shots</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#checking-conditions">Checking conditions</a></li><li class="l3"><a href="#switches-conditions">Switches conditions</a></li><li class="l3"><a href="#counters-conditions">Counters conditions</a></li><li class="l3"><a href="#advanced-conditions">Advanced conditions</a></li><li class="l2"><a href="#the-branching-node">The branching node</a></li><li class="l2"><a href="#updating-values-and-triggering-actions">Updating values and triggering actions</a></li><li class="l3"><a href="#switches-values-update">Switches values update</a></li><li class="l3"><a href="#counters-values-update">Counters values update</a></li><li class="l3"><a href="#custom-action">Custom action</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

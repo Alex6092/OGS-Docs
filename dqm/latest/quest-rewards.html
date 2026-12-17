@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quest rewards - Dialogue &amp; Quest Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="quest-rewards" data-online="https://alex6092.github.io/OGS-Docs/dqm/3.1" data-version="3.1">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Dialogue &amp; Quest Master</a><span id="version" class="version">v3.1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Project Setup wizard</a></li><li class="nav-section">Dialogue system</li><li><a href="character-linking.html">Character linking</a></li><li><a href="dialogue-asset.html">Dialogue asset</a></li><li><a href="dialogue-actors.html">Dialogue actors</a></li><li><a href="metahuman-characters.html">MetaHuman characters</a></li><li><a href="body-animation.html">Body animation</a></li><li><a href="facial-animation.html">Facial animation</a></li><li><a href="conditions-and-actions.html">Conditions and actions</a></li><li><a href="camera-shots.html">Camera shots</a></li><li><a href="level-sequences.html">Level sequences</a></li><li><a href="interfaces.html">Dialogue interfaces</a></li><li><a href="interrupting-dialogues.html">Interrupting dialogues</a></li><li><a href="enhanced-workflow.html">Enhanced workflow</a></li><li><a href="sequencer-dialogue-lines.html">Dialogue lines in Sequencer</a></li><li><a href="single-mesh-characters.html">Single-mesh characters</a></li><li><a href="environmental-dialogue.html">Environmental dialogue</a></li><li class="nav-section">Quest system</li><li><a href="quests.html">Quest system</a></li><li><a href="quest-editor.html">Quest editor</a></li><li><a href="quest-tasks.html">Quest tasks</a></li><li><a href="built-in-tasks.html">Built-in tasks</a></li><li class="active"><a href="quest-rewards.html">Quest rewards</a><ul class="nav-sub"><li><a href="#reward-types">Reward types</a></li><li><a href="#displaying-and-reacting-to-rewards">Displaying and reacting to rewards</a></li></ul></li><li><a href="quest-journal.html">Quest journal</a></li><li class="nav-section">Systems</li><li><a href="statistics.html">Statistics</a></li><li><a href="coop.html">Coop / Teams</a></li><li><a href="save-system.html">Save system</a></li><li><a href="input-bindings.html">Input bindings</a></li><li class="nav-section">Editor tools</li><li><a href="graph-editor-tools.html">Graph editor tools</a></li><li><a href="debugging-tools.html">Debugging tools</a></li><li class="nav-section">Reference</li><li><a href="changelog.html">Changelog</a></li></ul></nav>
+<main>
+<article>
+<h1 id="quest-rewards">Quest rewards</h1>
+<p>A quest can declare what the player receives when it succeeds: the <strong>Rewards</strong> array of the Quest Asset (Properties tab of the quest editor). Each entry is a Quest Reward object with a display name, a description, an icon and a quantity, so the Quest Journal can show the rewards of a quest while it is still in progress. Rewards are granted automatically on the server, once per quest instance, when the quest reaches a Quest Succeeded step. They are never granted on failure, and never granted again after a save / load or a forced step. Consequences that depend on the path taken (a specific success or failure node) still belong to the Actions of that step.</p>
+<figure><img src="images/quest-rewards-01.webp" alt="QuestAsset_RewardsExpanded" loading="lazy"><figcaption>QuestAsset_RewardsExpanded</figcaption></figure>
+<h2 id="reward-types">Reward types<a class="anchor" href="#reward-types" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Reward (handled by the game)</strong>: the generic reward. Fill in the display data and a free <strong>Reward Id</strong> (an item row name, a currency id...). When it is granted, it calls <strong>Receive Quest Reward</strong> of the <strong>Dialogue Master Reward Receiver</strong> interface on the recipient's Player Controller, Player State or Pawn (the first one that implements it). Implement this interface once in your game and use the Reward Id or the reward class to give the item, XP or currency with your own systems.</li><li><strong>Reward: run an Action</strong>: uses any Dialogue Master Action (built-in or yours) as a reward. The action is initialized with the recipient's pawn and triggered once per recipient.</li><li><strong>Reward: add to a counter</strong>: adds Quantity to a counter of the recipient (Personal scope) or of the team (Team scope, on a channel).</li><li><strong>Reward: update a statistic</strong>: adds Quantity to a Statistic (a coop-shared statistic is updated on the team).</li><li><strong>Your own rewards</strong>: create a Blueprint from Content Browser &gt; Dialogue Master &gt; Quest Reward (parent class Dialogue Master Reward) and override <strong>Grant Reward</strong> (called on the server only). You can also override Get Display Name, Get Description, Get Icon and Get Quantity to compute them from your own data.</li></ul>
+<p><strong>Random rewards:</strong> Grant Reward runs on the server, once per recipient, on a copy of the reward (never on the asset), and the fields of the reward (Reward Id, Quantity, Display Name...) can be written at runtime. A Blueprint reward can therefore draw an item from its own loot table in Grant Reward, write the result into Reward Id and Quantity, then call the parent implementation or grant the item itself. The plugin only tells the client which rewards were granted, not a value drawn at runtime: show it through your own replicated systems (inventory) or a client RPC of the Player Controller (Get Recipient Controller).</p>
+<p><strong>Hidden In Journal</strong> keeps a reward secret: it is not listed in the journal until it has been granted.</p>
+<h2 id="displaying-and-reacting-to-rewards">Displaying and reacting to rewards<a class="anchor" href="#displaying-and-reacting-to-rewards" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Get Rewards</strong> (Quest Asset) returns the rewards to display. Pass Include Hidden = Are Rewards Granted to reveal the secret rewards once they are received. <strong>Are Rewards Granted</strong> tells whether the quest already gave its rewards. Both work on the client.</li><li><strong>On Quest Rewards Granted</strong> (Dialogue Master Component) is called on each recipient, on the server and on its owning client, right after On Quest End, with the list of rewards that player received. Bind it to show a notification.</li><li>The default quest journal lists the rewards in the quest details, and the quest end notification shows the rewards received.</li></ul>
+<figure><img src="images/quest-rewards-02.webp" alt="Journal_Rewards" loading="lazy"><figcaption>Journal_Rewards</figcaption></figure>
+<figure><img src="images/quest-rewards-03.webp" alt="QuestEndNotification_Rewards" loading="lazy"><figcaption>QuestEndNotification_Rewards</figcaption></figure>
+<ul><li>Console: DQM.Quest.List shows the rewards of each quest and whether they were granted, and DQM.Quest.GrantRewards &lt;Quest&gt; grants them again (development builds only).</li></ul>
+<p>In a shared quest, the rewards are distributed to the team members: see <a href="coop.html#shared-quest-rewards">Shared quest rewards</a>.</p>
+</article>
+<footer class="pager"><a class="prev" href="built-in-tasks.html"><span>Previous</span>Built-in tasks</a><a class="next" href="quest-journal.html"><span>Next</span>Quest journal</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#reward-types">Reward types</a></li><li class="l2"><a href="#displaying-and-reacting-to-rewards">Displaying and reacting to rewards</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

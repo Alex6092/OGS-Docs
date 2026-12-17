@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input bindings - Dialogue &amp; Quest Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="input-bindings" data-online="https://alex6092.github.io/OGS-Docs/dqm/3.1" data-version="3.1">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Dialogue &amp; Quest Master</a><span id="version" class="version">v3.1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Project Setup wizard</a></li><li class="nav-section">Dialogue system</li><li><a href="character-linking.html">Character linking</a></li><li><a href="dialogue-asset.html">Dialogue asset</a></li><li><a href="dialogue-actors.html">Dialogue actors</a></li><li><a href="metahuman-characters.html">MetaHuman characters</a></li><li><a href="body-animation.html">Body animation</a></li><li><a href="facial-animation.html">Facial animation</a></li><li><a href="conditions-and-actions.html">Conditions and actions</a></li><li><a href="camera-shots.html">Camera shots</a></li><li><a href="level-sequences.html">Level sequences</a></li><li><a href="interfaces.html">Dialogue interfaces</a></li><li><a href="interrupting-dialogues.html">Interrupting dialogues</a></li><li><a href="enhanced-workflow.html">Enhanced workflow</a></li><li><a href="sequencer-dialogue-lines.html">Dialogue lines in Sequencer</a></li><li><a href="single-mesh-characters.html">Single-mesh characters</a></li><li><a href="environmental-dialogue.html">Environmental dialogue</a></li><li class="nav-section">Quest system</li><li><a href="quests.html">Quest system</a></li><li><a href="quest-editor.html">Quest editor</a></li><li><a href="quest-tasks.html">Quest tasks</a></li><li><a href="built-in-tasks.html">Built-in tasks</a></li><li><a href="quest-rewards.html">Quest rewards</a></li><li><a href="quest-journal.html">Quest journal</a></li><li class="nav-section">Systems</li><li><a href="statistics.html">Statistics</a></li><li><a href="coop.html">Coop / Teams</a></li><li><a href="save-system.html">Save system</a></li><li class="active"><a href="input-bindings.html">Input bindings</a></li><li class="nav-section">Editor tools</li><li><a href="graph-editor-tools.html">Graph editor tools</a></li><li><a href="debugging-tools.html">Debugging tools</a></li><li class="nav-section">Reference</li><li><a href="changelog.html">Changelog</a></li></ul></nav>
+<main>
+<article>
+<h1 id="input-bindings">Input bindings</h1>
+<p>Input bindings in <strong>Dialogue &amp; Quest Master</strong> can be easily modified, as they are grouped into <strong>specific Input Mapping Contexts (IMC)</strong>.</p>
+<p>These <strong>IMC assets</strong> are located in: 📂 <strong>Dialogue &amp; Quest Master Plugin's Content Folder &gt; Blueprints &gt; Inputs</strong></p>
+<p><strong>Available Input Mapping Contexts:</strong></p>
+<ul><li><strong><code>IMC_DialogUI</code></strong> – Handles <strong>SkipDialogue</strong> (allows skipping dialogue lines if they are marked as <strong>Skippable</strong>).</li></ul>
+<figure><img src="images/input-bindings-01.webp" alt="" loading="lazy"></figure>
+<ul><li><strong><code>IMC_ExampleMenu</code></strong> – Handles <strong>menu navigation</strong> in the example UI:
+<ul><li><strong>Tab Left / Tab Right</strong> – Switch between menu tabs.</li><li><strong>ToggleQuestJournalUI</strong> – Open/close the quest journal.</li><li><strong>TrackUntrackQuest</strong> – Toggle quest tracking.</li><li><strong>ChangeQuestFilter</strong> – Cycle the journal filter (All, In progress, Finished, Succeeded, Failed).</li><li><strong>ChangeQuestGrouping</strong> – Cycle the journal grouping (Importance, Quest Line, Quest Giver, Region).</li></ul></li></ul>
+<figure><img src="images/input-bindings-02.webp" alt="" loading="lazy"></figure>
+<p>To customize input bindings, simply <strong>edit the corresponding IMC asset</strong> and adjust the key mappings to fit your project.</p>
+</article>
+<footer class="pager"><a class="prev" href="save-system.html"><span>Previous</span>Save system</a><a class="next" href="graph-editor-tools.html"><span>Next</span>Graph editor tools</a></footer>
+</main>
+
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

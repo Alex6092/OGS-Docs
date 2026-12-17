@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save system - Dialogue &amp; Quest Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="save-system" data-online="https://alex6092.github.io/OGS-Docs/dqm/3.1" data-version="3.1">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Dialogue &amp; Quest Master</a><span id="version" class="version">v3.1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Project Setup wizard</a></li><li class="nav-section">Dialogue system</li><li><a href="character-linking.html">Character linking</a></li><li><a href="dialogue-asset.html">Dialogue asset</a></li><li><a href="dialogue-actors.html">Dialogue actors</a></li><li><a href="metahuman-characters.html">MetaHuman characters</a></li><li><a href="body-animation.html">Body animation</a></li><li><a href="facial-animation.html">Facial animation</a></li><li><a href="conditions-and-actions.html">Conditions and actions</a></li><li><a href="camera-shots.html">Camera shots</a></li><li><a href="level-sequences.html">Level sequences</a></li><li><a href="interfaces.html">Dialogue interfaces</a></li><li><a href="interrupting-dialogues.html">Interrupting dialogues</a></li><li><a href="enhanced-workflow.html">Enhanced workflow</a></li><li><a href="sequencer-dialogue-lines.html">Dialogue lines in Sequencer</a></li><li><a href="single-mesh-characters.html">Single-mesh characters</a></li><li><a href="environmental-dialogue.html">Environmental dialogue</a></li><li class="nav-section">Quest system</li><li><a href="quests.html">Quest system</a></li><li><a href="quest-editor.html">Quest editor</a></li><li><a href="quest-tasks.html">Quest tasks</a></li><li><a href="built-in-tasks.html">Built-in tasks</a></li><li><a href="quest-rewards.html">Quest rewards</a></li><li><a href="quest-journal.html">Quest journal</a></li><li class="nav-section">Systems</li><li><a href="statistics.html">Statistics</a></li><li><a href="coop.html">Coop / Teams</a></li><li class="active"><a href="save-system.html">Save system</a><ul class="nav-sub"><li><a href="#what-is-saved">What is saved</a></li><li><a href="#custom-save-backend">Custom save backend</a></li></ul></li><li><a href="input-bindings.html">Input bindings</a></li><li class="nav-section">Editor tools</li><li><a href="graph-editor-tools.html">Graph editor tools</a></li><li><a href="debugging-tools.html">Debugging tools</a></li><li class="nav-section">Reference</li><li><a href="changelog.html">Changelog</a></li></ul></nav>
+<main>
+<article>
+<h1 id="save-system">Save system</h1>
+<p>Dialogue &amp; Quest Master offers you an easy way to save your dialogue &amp; quest state (if you are using switches and counters, other extra systems are not handled by Dialogue &amp; Quest Master and needs you to perform an extra implementation for your gameplay extension).</p>
+<p>On the Dialogue Master Component, you have three functions:</p>
+<ul><li>DialogueMaster_SaveState</li><li>DialogueMaster_LoadState</li><li>DialogueMaster_DeleteSave</li></ul>
+<figure><img src="images/save-system-01.webp" alt="" loading="lazy"></figure>
+<p>Saving and loading are synchronous. The Dialogue Master Component exposes multiple events, so you can be notified at different moments of the process.</p>
+<p>The events are the following:</p>
+<ul><li>OnLoadGameStateBegin: Called at the beginning of the loading process (but only if the save file exists!).</li><li>OnGameStateLoaded: Called whatever the process succeeded (if it failed, the Success boolean will be set to false).</li><li>OnLoadGameStateCompleted: Called when the loading process completed with success.</li><li>OnSaveGameStateBegin: Called at the beginning of the saving process.</li><li>OnGameStateSaved: Called whatever the process succeeded (if it failed, the Success boolean will be set to false).</li><li>OnSaveGameStateCompleted: Called when the saving process completed with success.</li></ul>
+<p>To be notified when one of these events occurs, you can implement event handlers. Here is an example implementation of the <code>BPC_DialogueMasterComponent</code> that display a string when the event occurs:</p>
+<figure><img src="images/save-system-02.webp" alt="" loading="lazy"></figure>
+<h2 id="what-is-saved">What is saved<a class="anchor" href="#what-is-saved" aria-label="Link to this section">#</a></h2>
+<p><strong>DialogueMaster_SaveState</strong> and <strong>DialogueMaster_LoadState</strong> run on the server (authority). After a load, the state is sent to the owning client automatically. A save contains:</p>
+<ul><li>the player's switches and counters (statistics and played dialogue lines are stored as counters),</li><li>the state of the player's quests, including task progress and the rewards already granted,</li><li>the tracked quests.</li></ul>
+<p>Nothing is saved or loaded while <strong>Debug Mode</strong> is enabled on the Dialogue Master Component.</p>
+<p>Coop-shared quests and the shared switches and counters of a team are not part of a player save: they belong to the team and are saved with Save Team / Restore Team (see <a href="coop.html#saving-and-restoring-teams">Saving and restoring teams</a>).</p>
+<h2 id="custom-save-backend">Custom save backend<a class="anchor" href="#custom-save-backend" aria-label="Link to this section">#</a></h2>
+<p>To store the state somewhere else than in a local save game (a database, an online service...), create a child of <code>BPC_DialogueMasterComponent</code> and override <strong>Perform Save State</strong>, <strong>Perform Load State</strong>, <strong>Perform Delete Save</strong> and <strong>Perform Check Save Exists</strong>. Use <strong>New Dialogue Master Save Object</strong> to create the object returned by Perform Load State.</p>
+</article>
+<footer class="pager"><a class="prev" href="coop.html"><span>Previous</span>Coop / Teams</a><a class="next" href="input-bindings.html"><span>Next</span>Input bindings</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#what-is-saved">What is saved</a></li><li class="l2"><a href="#custom-save-backend">Custom save backend</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

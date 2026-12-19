@@ -24,14 +24,8 @@
 <p>First, if we add (metahuman) actors to our conversation, we have to add tags to them, so DialogueMaster will find them.</p>
 <p>In my case, I will replace the existing Dickon with a metahuman I have downloaded. So just remove the existing Dickon from the level and choose a Metahuman to replace him. Open the metahuman blueprint and add the “Dickon” tag to it (if you forgot how to do that, just refer to the Character linking section).</p>
 <h2 id="metahuman-specific-setup">Metahuman specific setup<a class="anchor" href="#metahuman-specific-setup" aria-label="Link to this section">#</a></h2>
-<div class="callout callout-tip"><p class="callout-title">Tip</p><p>To avoid having to reimplement the Dialogue Actor Interface on every metahuman actor, I will modify the parent class of the metahumans from Actor to <code>BP_DialogueActor</code> class that we created before.</p></div>
-<p>Here is what I done for each metahuman I am going to use as an actor:</p>
-<p>Duplicate the original metahuman blueprint and name the duplicated one with a “Actor” suffix. Example: <code>BP_Emanuel</code> -&gt; <code>BP_EmanuelActor</code>.</p>
-<figure><img src="images/body-animation-01.webp" alt="" loading="lazy"></figure>
-<p>Edit <code>BP_EmanuelActor</code>. Go to class settings and change the parent class from Actor to <code>BP_DialogueActor</code>.</p>
-<p>Here it is the same procedure as the one describe in the “UE Tuto: Replacing the ThirdPerson default character with a metahuman” section:</p>
-<ul><li>Go to the viewport, drag &amp; drop the Root component on the Mesh component.</li><li>Reset the Root Location and Rotation.</li><li>Select the UseLiveRetargetMode, and enable it (set it to true).</li><li>Select the Mesh component and set its Visible parameter to false and its Visibility</li></ul>
-<p>Based Anim Tick Option to Always Tick Pose and Refresh Bones.</p>
+<p>Prepare each MetaHuman as described in <a href="metahuman-characters.html#dialogue-actor">MetaHuman characters</a>: duplicate its blueprint (for example <code>BP_Emanuel</code> -&gt; <code>BP_EmanuelActor</code>), set your dialogue character class as parent class, drag Root onto the Mesh component, clear the Mesh skeletal mesh, give the Body component the retargeted Animation Blueprint, tag Body with <strong>Body</strong> and Face with <strong>Head</strong>, and implement the DQMSkeletalMeshProviderInterface for the camera shots.</p>
+<div class="callout callout-tip"><p class="callout-title">Tip</p><p>To avoid having to reimplement the Dialogue Actor Interface on every MetaHuman actor, use the same dialogue character class (for example <code>BP_DialogueActor</code>) as the parent class of all of them.</p></div>
 <p>Finally, add a tag corresponding to the actor name.</p>
 <h2 id="placing-actor-in-the-level">Placing actor in the level<a class="anchor" href="#placing-actor-in-the-level" aria-label="Link to this section">#</a></h2>
 <p>When your characters are ready, place them in the level. If you start the dialogue with a <code>BP_DialogueTriggerVolume</code> instead of a <code>BPC_DialogueActorComponent</code>, set its Linked NPC parameter to the main NPC.</p>
@@ -44,6 +38,7 @@
 <p><strong>General rules :</strong></p>
 <ul><li><strong>The Body tag has to be set on the Master pose component (if you have a modular character), or simply on the Mesh component if it is a simple character. It always has to be set on the component that drives the Animation of your character (the component that owns the AnimBP).</strong></li><li><strong>The AnimBP has to have a Default Slot in it to play AnimMontages.</strong></li></ul>
 <p>If all your actors have <code>BP_DialogueActor</code> as a base class, you only have to edit <code>BP_DialogueActor</code>. Open it and select the Mesh component and add a component tag to it. Tag it as “Body”.</p>
+<div class="callout callout-important"><p class="callout-title">Important</p><p>For a MetaHuman, the component that owns the Animation Blueprint is <strong>Body</strong>, not the (empty) Mesh component: put the “Body” tag on Body, and remove it from Mesh if it was inherited from the parent class.</p></div>
 <figure><img src="images/body-animation-02.webp" alt="" loading="lazy"></figure>
 <p>You will have to do the same tagging procedure on the <code>BP_ThirdPersonCharacter</code> to allow your player character to play AnimMontage.</p>
 <h2 id="set-body-animations-on-dialogue-graph-nodes">Set body animations on dialogue graph nodes<a class="anchor" href="#set-body-animations-on-dialogue-graph-nodes" aria-label="Link to this section">#</a></h2>

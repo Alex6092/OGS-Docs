@@ -22,13 +22,16 @@
 <h1 id="input-bindings">Input bindings</h1>
 <p>Input bindings in <strong>Dialogue &amp; Quest Master</strong> can be easily modified, as they are grouped into <strong>specific Input Mapping Contexts (IMC)</strong>.</p>
 <p>These <strong>IMC assets</strong> are located in: 📂 <strong>Dialogue &amp; Quest Master Plugin's Content Folder &gt; Blueprints &gt; Inputs</strong></p>
+<p>The example UI (<code>WBP_DialogUI</code>) adds these mapping contexts for the local player by itself: you don't need to add their actions to your own Input Mapping Context.</p>
 <p><strong>Available Input Mapping Contexts:</strong></p>
-<ul><li><strong><code>IMC_DialogUI</code></strong> – Handles <strong>SkipDialogue</strong> (allows skipping dialogue lines if they are marked as <strong>Skippable</strong>).</li></ul>
+<ul><li><strong><code>IMC_DialogUI</code></strong>: <strong>SkipDialogue</strong> (Enter, gamepad bottom face button). It skips the current dialogue line when the line is marked as <strong>Skippable</strong>.</li></ul>
 <figure><img src="images/input-bindings-01.webp" alt="" loading="lazy"></figure>
-<ul><li><strong><code>IMC_ExampleMenu</code></strong> – Handles <strong>menu navigation</strong> in the example UI:
-<ul><li><strong>Tab Left / Tab Right</strong> – Switch between menu tabs.</li><li><strong>ToggleQuestJournalUI</strong> – Open/close the quest journal.</li><li><strong>TrackUntrackQuest</strong> – Toggle quest tracking.</li><li><strong>ChangeQuestFilter</strong> – Cycle the journal filter (All, In progress, Finished, Succeeded, Failed).</li><li><strong>ChangeQuestGrouping</strong> – Cycle the journal grouping (Importance, Quest Line, Quest Giver, Region).</li></ul></li></ul>
+<ul><li><strong><code>IMC_DQMGameplay</code></strong>: shortcuts that work during gameplay.
+<ul><li><strong>ToggleQuestJournalUI</strong> (M, gamepad Start / Menu): opens or closes the menu on the quest journal.</li><li><strong>ToggleTeamUI</strong> (P): opens or closes the menu on the Team tab.</li><li><strong>AcceptTeamInvite</strong> (Y, D-pad Up) and <strong>DeclineTeamInvite</strong> (N, D-pad Down): answer a team invitation (see <a href="coop.html#team-ui">Coop / Teams</a>).</li></ul></li><li><strong><code>IMC_DQMPlayerContextMenu</code></strong>: <strong>PlayerContextMenu</strong> (right mouse button, D-pad Right tap). It opens the player context menu on another player. This mapping context is added only while the menu is enabled: turn the menu off and DQM takes neither key (see <a href="coop.html#player-context-menu">Player context menu</a>).</li><li><strong><code>IMC_ExampleMenu</code></strong>: navigation while the example menu is open.
+<ul><li><strong>Tab Left / Tab Right</strong> (A / E, gamepad left / right triggers): switch between menu tabs.</li><li><strong>Back</strong> (Escape, gamepad right face button): closes the menu.</li><li><strong>TrackUntrackQuest</strong> (X, gamepad top face button): tracks or untracks the selected quest.</li><li><strong>ChangeQuestFilter</strong> (F, gamepad right shoulder): cycles the journal filter (All, In progress, Finished, Succeeded, Failed, Co-op quests).</li><li><strong>ChangeQuestGrouping</strong> (C, gamepad left face button): cycles the journal grouping (Importance, Quest Line, Quest Giver, Region).</li></ul></li></ul>
 <figure><img src="images/input-bindings-02.webp" alt="" loading="lazy"></figure>
-<p>To customize input bindings, simply <strong>edit the corresponding IMC asset</strong> and adjust the key mappings to fit your project.</p>
+<p>To customize input bindings, <strong>edit the corresponding IMC asset</strong> and adjust the key mappings to fit your project.</p>
+<p>The tabs of the example menu, and the input action that opens each of them, are set in the menu's <strong>Tabs</strong> array (see <a href="quest-journal.html#example-menu">Quest journal</a>).</p>
 </article>
 <footer class="pager"><a class="prev" href="save-system.html"><span>Previous</span>Save system</a><a class="next" href="graph-editor-tools.html"><span>Next</span>Graph editor tools</a></footer>
 </main>

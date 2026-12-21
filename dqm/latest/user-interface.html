@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customize the UI - Dialogue &amp; Quest Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="user-interface" data-online="https://alex6092.github.io/OGS-Docs/dqm/3.1" data-version="3.1">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Dialogue &amp; Quest Master</a><span id="version" class="version">v3.1.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Project Setup wizard</a></li><li class="nav-section">Dialogue system</li><li><a href="character-linking.html">Character linking</a></li><li><a href="dialogue-asset.html">Dialogue asset</a></li><li><a href="dialogue-actors.html">Dialogue actors</a></li><li><a href="metahuman-characters.html">MetaHuman characters</a></li><li><a href="body-animation.html">Body animation</a></li><li><a href="facial-animation.html">Facial animation</a></li><li><a href="conditions-and-actions.html">Conditions and actions</a></li><li><a href="camera-shots.html">Camera shots</a></li><li><a href="level-sequences.html">Level sequences</a></li><li><a href="interfaces.html">Dialogue interfaces</a></li><li><a href="interrupting-dialogues.html">Interrupting dialogues</a></li><li><a href="enhanced-workflow.html">Enhanced workflow</a></li><li><a href="sequencer-dialogue-lines.html">Dialogue lines in Sequencer</a></li><li><a href="single-mesh-characters.html">Single-mesh characters</a></li><li><a href="environmental-dialogue.html">Environmental dialogue</a></li><li class="nav-section">Quest system</li><li><a href="quests.html">Quest system</a></li><li><a href="quest-editor.html">Quest editor</a></li><li><a href="quest-tasks.html">Quest tasks</a></li><li><a href="built-in-tasks.html">Built-in tasks</a></li><li><a href="quest-rewards.html">Quest rewards</a></li><li><a href="quest-journal.html">Quest journal</a></li><li class="nav-section">Systems</li><li><a href="statistics.html">Statistics</a></li><li><a href="coop.html">Coop / Teams</a></li><li><a href="save-system.html">Save system</a></li><li class="active"><a href="user-interface.html">Customize the UI</a><ul class="nav-sub"><li><a href="#the-ui-configuration-asset">The UI configuration asset</a></li><li><a href="#subtitle-styles">Subtitle styles</a></li><li><a href="#custom-choice-widgets">Custom choice widgets</a></li><li><a href="#the-quest-journal-in-your-own-menu">The quest journal in your own menu</a></li></ul></li><li><a href="input-bindings.html">Input bindings</a></li><li class="nav-section">Editor tools</li><li><a href="graph-editor-tools.html">Graph editor tools</a></li><li><a href="debugging-tools.html">Debugging tools</a></li><li class="nav-section">Reference</li><li><a href="changelog.html">Changelog</a></li></ul></nav>
+<main>
+<article>
+<h1 id="customize-the-ui">Customize the UI</h1>
+<p>Dialogue &amp; Quest Master comes with a complete user interface: subtitles, dialogue choices, quest tracker, quest notifications, quest journal and team widgets. They are all created by <code>WBP_DialogUI</code>, which the player controller adds to the viewport (see <a href="installation.html">Installation</a>). This page shows how to make that interface fit your game without rewriting it:</p>
+<ul><li>change its look with a <strong>UI configuration asset</strong>;</li><li>add your own <strong>subtitle styles</strong> (rich text);</li><li>give some choices a <strong>custom choice widget</strong>;</li><li>put the <strong>quest journal in your own menu</strong>.</li></ul>
+<h2 id="the-ui-configuration-asset">The UI configuration asset<a class="anchor" href="#the-ui-configuration-asset" aria-label="Link to this section">#</a></h2>
+<p>Every style and UI option comes from a <strong>Dialogue Master UI Configuration</strong> data asset. The plugin uses <code>DialogueMasterUI_DefaultConfiguration</code> (<code>DialogueMasterAssetEditor/Blueprints/UI/Config</code>). Do not edit it: duplicate it into your own content folder (here <code>DA_MyGameUI</code>), or create a new one (<strong>Miscellaneous</strong> → <strong>Data Asset</strong> → <strong>Dialogue Master UI Configuration</strong>).</p>
+<p>Its settings are sorted in three categories:</p>
+<ul><li><strong>Dialogue</strong>: subtitles (standard and environmental), dialogue choices (Sentences Widget) and the skip widget;</li><li><strong>Quest</strong>: quest tracker (task and quest widgets), quest notifications and the quest journal;</li><li><strong>Team</strong>: Team tab, party frame and invitation popup, colors and player context menu (see <a href="coop.html">Co-op</a>).</li></ul>
+<figure><img src="images/user-interface-01.webp" alt="" loading="lazy"></figure>
+<p>Some options switch whole features on or off, for example <strong>Display Skip Widget?</strong>, <strong>Display Subtitle During Player Choice?</strong> (keep the last line on screen while the player chooses), <strong>Quest Notification Enabled?</strong>, <strong>Use Environmental Subtitle Widget?</strong> and <strong>Use Quest Journal?</strong>.</p>
+<p>To use your asset, set the <strong>Dialogue Master UI Configuration</strong> pin of the <strong>Create WBP Dialog UI</strong> node in your player controller (<code>BP_DialogueMaster_PlayerController</code>, or your own one after the <a href="setup-wizard.html">Setup Wizard</a>):</p>
+<figure><img src="images/user-interface-02.webp" alt="" loading="lazy"></figure>
+<p>For quick color and font changes on a whole theme, use the <strong>Fast Modification</strong> tools described in <a href="quest-journal.html#fast-style-edition-tools">Quest journal</a>.</p>
+<h2 id="subtitle-styles">Subtitle styles<a class="anchor" href="#subtitle-styles" aria-label="Link to this section">#</a></h2>
+<p>Subtitles are <strong>rich text</strong>. Their styles come from a <strong>Rich Text Style</strong> data table: each row is a tag, with its font, size, color and shadow. The row named <code>Default</code> is the normal text; the plugin's table (<code>DT_Subtitles_RichTextStyle_DialogueMaster</code>) also has <code>b</code>, <code>h</code>, <code>s</code> and <code>grayed</code>.</p>
+<p>To add your own styles:</p>
+<ol><li>Duplicate <code>DT_Subtitles_RichTextStyle_DialogueMaster</code> (<code>Blueprints/UI</code>) into your content folder.</li><li>Add a row and name it after the tag you want, for example <code>angry</code>, then set its font, size and color.</li><li>In your UI configuration asset, set <strong>Subtitles Text Style DT</strong> to your table.</li></ol>
+<figure><img src="images/user-interface-03.webp" alt="" loading="lazy"></figure>
+<p>In the <strong>Spoken Text</strong> of a dialogue line, wrap words in the tag: <code>&lt;angry&gt;Too bad...&lt;/&gt; I&#x27;ll be here if you change your mind.</code></p>
+<figure><img src="images/user-interface-12.webp" alt="" loading="lazy"></figure>
+<p>In game, the tagged words use your style:</p>
+<figure><img src="images/user-interface-04.webp" alt="" loading="lazy"></figure>
+<p>Quest texts work the same way, with their own tables: <strong>Quest Text Style DT</strong> (tracker) and <strong>Quest Details Descriptions Text DT</strong> (journal).</p>
+<h2 id="custom-choice-widgets">Custom choice widgets<a class="anchor" href="#custom-choice-widgets" aria-label="Link to this section">#</a></h2>
+<p>Each dialogue choice is a widget, a child of <code>WBP_DialogEntry_Base</code>. The UI configuration styles all of them; to give some choices a completely different look:</p>
+<ol><li><p>Create a Widget Blueprint whose parent class is <strong>WBP Dialog Entry Base</strong>. The plugin has two examples in <code>Blueprints/UI/CustomDialogEntryExamples</code>: <code>WBP_DialogEntry_GoodAnswer</code> and <code>WBP_DialogEntry_BadAnswer</code>.</p>
+<figure><img src="images/user-interface-05.webp" alt="" loading="lazy"></figure></li><li>Design it as you like: a button, a text, and an image shown when the choice is locked (its prerequisites are not met).</li><li><p>Override the three functions that return them: <strong>Get Sentence Button Ref</strong>, <strong>Get Sentence Text Ref</strong> and <strong>Get Sentence Locked Image Ref</strong>. The base class does the rest: keyboard / gamepad focus, click, hover and styling.</p>
+<figure><img src="images/user-interface-06.webp" alt="" loading="lazy"></figure></li><li><p>In the dialogue, select a player line, add the data extension <strong>Override Dialog Entry Widget</strong> to its <strong>Data Extensions</strong>, and pick your widget in <strong>Dialog Entry to Use</strong>.</p>
+<figure><img src="images/user-interface-07.webp" alt="" loading="lazy"></figure></li></ol>
+<p>Each choice now uses its own widget:</p>
+<figure><img src="images/user-interface-08.webp" alt="" loading="lazy"></figure>
+<p>The other built-in data extension, <strong>Choose a custom position for Dialogue Choice Widget</strong>, moves the choice list on screen for one line. See <a href="graph-editor-tools.html">Data extensions</a> to create your own.</p>
+<h2 id="the-quest-journal-in-your-own-menu">The quest journal in your own menu<a class="anchor" href="#the-quest-journal-in-your-own-menu" aria-label="Link to this section">#</a></h2>
+<p>The <a href="quest-journal.html#example-menu">example menu</a> is one way to show the quest journal. If your game already has a menu, put the journal widget in it instead:</p>
+<ol><li><p>In your menu's Designer, drop a <strong>WBP Quest Journal Window</strong> from the palette. It finds the player's quests by itself.</p>
+<figure><img src="images/user-interface-09.webp" alt="" loading="lazy"></figure></li><li><p>In the menu's graph, on <strong>Event On Initialized</strong>, call <strong>Apply Style Configuration</strong> on the journal, with your UI configuration asset as <strong>Style</strong>.</p>
+<figure><img src="images/user-interface-10.webp" alt="" loading="lazy"></figure>
+<p>Use <strong>On Initialized</strong>, not <strong>Construct</strong>: On Initialized runs at Create Widget, before the journal builds its list. If the style is applied later, the entries created first have no style (the log shows <em>Accessed None</em> on <em>StyleConfiguration</em> in <code>WBP_QuestEntryButton</code>).</p></li><li>Open and close your menu as usual (Create Widget, Add to Viewport, input mode and mouse cursor). Avoid the Tab key for the toggle: once the menu has the focus, UMG uses Tab for focus navigation.</li><li>In your UI configuration asset, untick <strong>Use Quest Journal?</strong> to turn off the example menu and its input.</li></ol>
+<p>Selecting, tracking and the rewards work as in the example menu:</p>
+<figure><img src="images/user-interface-11.webp" alt="" loading="lazy"></figure>
+<p>You can also go the other way and keep the example menu: its <strong>Tabs</strong> array takes your own widgets as new tabs (see <a href="quest-journal.html#example-menu">Example menu</a>).</p>
+</article>
+<footer class="pager"><a class="prev" href="save-system.html"><span>Previous</span>Save system</a><a class="next" href="input-bindings.html"><span>Next</span>Input bindings</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#the-ui-configuration-asset">The UI configuration asset</a></li><li class="l2"><a href="#subtitle-styles">Subtitle styles</a></li><li class="l2"><a href="#custom-choice-widgets">Custom choice widgets</a></li><li class="l2"><a href="#the-quest-journal-in-your-own-menu">The quest journal in your own menu</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

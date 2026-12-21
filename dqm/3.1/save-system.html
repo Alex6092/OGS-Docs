@@ -35,7 +35,8 @@
 <p>Nothing is saved or loaded while <strong>Debug Mode</strong> is enabled on the Dialogue Master Component.</p>
 <p>Coop-shared quests and the shared switches and counters of a team are not part of a player save: they belong to the team and are saved with Save Team / Restore Team (see <a href="coop.html#saving-and-restoring-teams">Saving and restoring teams</a>).</p>
 <h2 id="custom-save-backend">Custom save backend<a class="anchor" href="#custom-save-backend" aria-label="Link to this section">#</a></h2>
-<p>To store the state somewhere else than in a local save game (a database, an online service...), create a child of <code>BPC_DialogueMasterComponent</code> and override <strong>Perform Save State</strong>, <strong>Perform Load State</strong>, <strong>Perform Delete Save</strong> and <strong>Perform Check Save Exists</strong>. Use <strong>New Dialogue Master Save Object</strong> to create the object returned by Perform Load State.</p>
+<p>To store the state somewhere else than in a local save game (a database, an online service...), create a child of <code>BPC_DialogueMasterComponent</code> and override <strong>Perform Save State</strong>, <strong>Perform Load State</strong>, <strong>Perform Delete Save</strong> and <strong>Perform Check Save Exists</strong>. Use <strong>New Dialogue Master Save Object</strong> to create the object returned by Perform Load State. <strong>Save Data To Bytes</strong> and <strong>Save Data From Bytes</strong> turn a save object into bytes for your storage and back.</p>
+<p>Team saves have their own backend class, chosen in the project settings: see <a href="coop.html#custom-team-save-backend">Custom team save backend</a>.</p>
 </article>
 <footer class="pager"><a class="prev" href="coop.html"><span>Previous</span>Coop / Teams</a><a class="next" href="input-bindings.html"><span>Next</span>Input bindings</a></footer>
 </main>

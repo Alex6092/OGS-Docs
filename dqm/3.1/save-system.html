@@ -23,7 +23,11 @@
 <p>Dialogue &amp; Quest Master offers you an easy way to save your dialogue &amp; quest state (if you are using switches and counters, other extra systems are not handled by Dialogue &amp; Quest Master and needs you to perform an extra implementation for your gameplay extension).</p>
 <p>On the Dialogue Master Component, you have three functions:</p>
 <ul><li>DialogueMaster_SaveState</li><li>DialogueMaster_LoadState</li><li>DialogueMaster_DeleteSave</li></ul>
+<p>Each one takes a slot name and a user index. They run on the server (authority): from a player's machine, call a Server event that calls them. Here, the K key of the player controller asks the server to save, with the Slot Name variable of the component:</p>
 <figure><img src="images/save-system-01.webp" alt="" loading="lazy"></figure>
+<p>The player controller made by the <a href="setup-wizard.html">Setup Wizard</a> already loads the state at Begin Play, the same way:</p>
+<figure><img src="images/save-system-03.webp" alt="" loading="lazy"></figure>
+<p>In multiplayer, the server saves every player: give each player their own slot name (for example built from their player id).</p>
 <p>Saving and loading are synchronous. The Dialogue Master Component exposes multiple events, so you can be notified at different moments of the process.</p>
 <p>The events are the following:</p>
 <ul><li>OnLoadGameStateBegin: Called at the beginning of the loading process (but only if the save file exists!).</li><li>OnGameStateLoaded: Called whatever the process succeeded (if it failed, the Success boolean will be set to false).</li><li>OnLoadGameStateCompleted: Called when the loading process completed with success.</li><li>OnSaveGameStateBegin: Called at the beginning of the saving process.</li><li>OnGameStateSaved: Called whatever the process succeeded (if it failed, the Success boolean will be set to false).</li><li>OnSaveGameStateCompleted: Called when the saving process completed with success.</li></ul>

@@ -39,6 +39,7 @@
     "multiplayer",
     "coop",
     "save-system",
+    "localization",
     "user-interface",
     "input-bindings",
     "graph-editor-tools",

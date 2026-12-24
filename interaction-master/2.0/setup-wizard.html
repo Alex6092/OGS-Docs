@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup wizard - Interaction Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="setup-wizard" data-online="https://alex6092.github.io/OGS-Docs/interaction-master/2.0" data-version="2.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Interaction Master</a><span id="version" class="version">v2.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li class="active"><a href="setup-wizard.html">Setup wizard</a><ul class="nav-sub"><li><a href="#ogs-core">OGS Core and Common UI</a></li><li><a href="#player-controller">Player Controller</a></li><li><a href="#key">The key to interact</a></li><li><a href="#prompt">The prompt on screen</a></li><li><a href="#slots">Slots and hands of the character</a></li><li><a href="#characters">Interact with characters</a></li><li><a href="#what-comes-next">What comes next</a></li></ul></li><li><a href="user-interface.html">User interface</a></li><li><a href="first-interactable.html">Create interactable objects</a></li><li class="nav-section">Core concepts</li><li><a href="interactor-component.html">Interactor Component</a></li><li><a href="search-strategies.html">Search strategies</a></li><li><a href="interactable-component.html">Interactable Component</a></li><li><a href="several-interactions.html">Several interactions at once</a></li><li><a href="quick-time-events.html">Repeated presses and quick time events</a></li><li><a href="prerequisites.html">Interaction prerequisites</a></li><li class="nav-section">Physical interactions (2.0)</li><li><a href="interaction-slots.html">Interaction slots</a></li><li><a href="npc-interactor.html">NPC Interactor Component</a></li><li><a href="hand-ik.html">Interaction Hand IK</a></li><li><a href="interaction-animations.html">Interaction animations</a></li><li class="nav-section">Examples &amp; integrations</li><li><a href="examples.html">Interactable examples</a></li><li><a href="dqm-integration.html">Integration with Dialogue &amp; Quest Master</a></li><li><a href="gasp.html">Using Interaction Master with GASP</a></li></ul></nav>
+<main>
+<article>
+<h1 id="setup-wizard">Setup wizard</h1>
+<p><strong>Since version 2.0</strong>, a wizard checks what your project needs for Interaction Master, and does it for you when you ask.</p>
+<p>Open it with <strong>Tools &gt; Interaction Master Setup…</strong>, or with the <strong>OGS IM</strong> button of the main toolbar. A notification also offers it when you open a project that is not ready yet: <strong>Never</strong> hides it for this project.</p>
+<ul><li>A <strong>green</strong> line is ready, a <strong>red</strong> one needs an action, and a line with an <strong>i</strong> is optional.</li><li><strong>Fix</strong> does the work for one line, <strong>Fix All</strong> for all the red lines that can be fixed. The wizard asks before it changes your Game Mode, your Player Controller or your keys, and <strong>Ctrl+Z</strong> undoes the changes made to your assets.</li><li>The wizard does not save anything: save the assets it changed when you are happy with them.</li></ul>
+<h2 id="ogs-core">OGS Core and Common UI<a class="anchor" href="#ogs-core" aria-label="Link to this section">#</a></h2>
+<p>The prompt uses the text styles of <strong>OGS Core</strong>, and Common UI to show the icon of the key. If this line is red, install and enable OGS Core, then open <strong>Tools &gt; OGS Core Setup</strong>, which has its own <strong>Fix All</strong> button. See <a href="installation.html#1-enabling-required-plugins">Installation</a>.</p>
+<h2 id="player-controller">Player Controller<a class="anchor" href="#player-controller" aria-label="Link to this section">#</a></h2>
+<p>The <a href="interactor-component.html">Interactor Component</a> of the Player Controller finds the interactables. The wizard shows the Game Mode it found: the one of the project settings or, if you choose a Game Mode in each level, one of them. Answer <strong>No</strong> to choose another one.</p>
+<ul><li><strong>Your Game Mode has its own Player Controller Blueprint</strong>: the wizard adds the Interactor Component to it, with <a href="several-interactions.html#listening-to-the-keys">Bind Inputs Automatically</a>. There is no node to add. If you already call <strong>Start Interaction</strong> yourself, nothing changes.</li><li><strong>Your Game Mode uses the Player Controller of the engine</strong>: the wizard creates <code>BP_PlayerController</code> next to your Game Mode, with the component, and selects it in the Game Mode.</li><li><strong>Your classes are in C++</strong>: the wizard tells you what to add, and does not touch them.</li></ul>
+<h2 id="key">The key to interact<a class="anchor" href="#key" aria-label="Link to this section">#</a></h2>
+<p>The <a href="installation.html#handle-interact-input">Default Input Action</a> needs a key.</p>
+<ul><li><strong>Your project already has an action to interact</strong>, such as the <code>IA_Interact</code> of a template: the wizard can use it for Interaction Master.</li><li><strong>Otherwise</strong>, it adds the <code>IA_Interact</code> of the plugin to your Input Mapping Context, with the first free key: <strong>E</strong> and the left button of the gamepad when they are not used.</li><li><strong>Your project has no Input Mapping Context</strong>: the wizard creates one, and adds it to the <strong>Default Mapping Contexts</strong> of Enhanced Input, so every player has it.</li></ul>
+<h2 id="prompt">The prompt on screen<a class="anchor" href="#prompt" aria-label="Link to this section">#</a></h2>
+<p>The wizard selects <code>BP_InteractionWidgetActor</code> in the <strong>Prompt Actor Class</strong> of the Interactor Component: the name of the object and the key then appear next to it, in every level. It is already done when the wizard has just added the component. This line is optional, because your game may have <a href="several-interactions.html#your-own-prompt">its own prompt</a>, or show it <a href="user-interface.html#screen-center">in the center of the screen</a>.</p>
+<h2 id="slots">Slots and hands of the character<a class="anchor" href="#slots" aria-label="Link to this section">#</a></h2>
+<p>This line is optional: it prepares the character of your Game Mode for the <a href="interaction-slots.html">interaction slots</a> and the <a href="hand-ik.html">hand IK</a>. The wizard adds two components to it: <strong>Motion Warping</strong>, which lets it walk to the right place, and <strong>Interaction IK</strong>, which guides its hands.</p>
+<p>The hands also need the <strong>Interaction Hand IK</strong> node in the Animation Blueprint of the character: see <a href="hand-ik.html">Hand IK</a>.</p>
+<h2 id="characters">Interact with characters<a class="anchor" href="#characters" aria-label="Link to this section">#</a></h2>
+<p>This line is optional: by default, Unreal makes the characters invisible to the search. If your players talk to characters or use them, change the collision preset as in <a href="installation.html#6-setting-up-collision">Setting up collision</a>. The wizard does not do it for you, because the change also applies to the other traces of your project.</p>
+<h2 id="what-comes-next">What comes next<a class="anchor" href="#what-comes-next" aria-label="Link to this section">#</a></h2>
+<p>Your project is ready: <a href="first-interactable.html">create your first interactable</a>.</p>
+</article>
+<footer class="pager"><a class="prev" href="installation.html"><span>Previous</span>Installation</a><a class="next" href="user-interface.html"><span>Next</span>User interface</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#ogs-core">OGS Core and Common UI</a></li><li class="l2"><a href="#player-controller">Player Controller</a></li><li class="l2"><a href="#key">The key to interact</a></li><li class="l2"><a href="#prompt">The prompt on screen</a></li><li class="l2"><a href="#slots">Slots and hands of the character</a></li><li class="l2"><a href="#characters">Interact with characters</a></li><li class="l2"><a href="#what-comes-next">What comes next</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

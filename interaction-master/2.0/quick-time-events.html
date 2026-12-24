@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeated presses and quick time events - Interaction Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="quick-time-events" data-online="https://alex6092.github.io/OGS-Docs/interaction-master/2.0" data-version="2.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Interaction Master</a><span id="version" class="version">v2.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="user-interface.html">User interface</a></li><li><a href="first-interactable.html">Create interactable objects</a></li><li class="nav-section">Core concepts</li><li><a href="interactor-component.html">Interactor Component</a></li><li><a href="search-strategies.html">Search strategies</a></li><li><a href="interactable-component.html">Interactable Component</a></li><li><a href="several-interactions.html">Several interactions at once</a></li><li class="active"><a href="quick-time-events.html">Repeated presses and quick time events</a><ul class="nav-sub"><li><a href="#repeated-presses">Repeated presses</a></li><li><a href="#quick-time-events">Quick time events</a></li></ul></li><li><a href="prerequisites.html">Interaction prerequisites</a></li><li class="nav-section">Physical interactions (2.0)</li><li><a href="interaction-slots.html">Interaction slots</a></li><li><a href="npc-interactor.html">NPC Interactor Component</a></li><li><a href="hand-ik.html">Interaction Hand IK</a></li><li><a href="interaction-animations.html">Interaction animations</a></li><li class="nav-section">Examples &amp; integrations</li><li><a href="examples.html">Interactable examples</a></li><li><a href="dqm-integration.html">Integration with Dialogue &amp; Quest Master</a></li><li><a href="gasp.html">Using Interaction Master with GASP</a></li></ul></nav>
+<main>
+<article>
+<h1 id="repeated-presses-and-quick-time-events">Repeated presses and quick time events</h1>
+<p>An interaction can ask more than a press: hold the key, press it again and again, or react in time. All of them are ordinary <a href="interactable-component.html">interactables</a>: the same component, the same events, the same prompt.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>What the player does</strong></th><th><strong>What to set on the Interactable Component</strong></th></tr></thead><tbody><tr><td>Presses the key</td><td>Nothing: this is the default.</td></tr><tr><td>Holds the key</td><td><strong>Interaction Required Time</strong>, in seconds.</td></tr><tr><td>Presses the key again and again</td><td><strong>Repeated Presses</strong>, the number of presses.</td></tr><tr><td>One of the above, before it is too late</td><td>Start it as a <a href="#quick-time-events">quick time event</a>.</td></tr></tbody></table></div>
+<h2 id="repeated-presses">Repeated presses<a class="anchor" href="#repeated-presses" aria-label="Link to this section">#</a></h2>
+<p>Set <strong>Repeated Presses</strong> to the number of quick presses that the interaction needs: a stuck valve, a door to force, a grip to break. The prompt shows the key beating and a gauge that fills with each press. The gauge empties slowly by itself, so the player has to keep the pace. When it is full, <strong>On Interacted</strong> is called, as for any other interaction. If the player stops, the gauge goes back to zero and nothing happens.</p>
+<figure><img src="images/quick-time-events-01.webp" alt="The key turns gold while the player pushes the capstan" loading="lazy"><figcaption>The key turns gold while the player pushes the capstan</figcaption></figure>
+<p>Around 10 presses is a short effort, 20 is a long one.</p>
+<p><strong>On Repeated Press</strong> is called at each press after the first one, with the gauge (0 to 1) in <em>Progress</em>. Use it for a sound, a jolt of the object, or to open a door little by little.</p>
+<h3 id="lasting-effort">An effort that lasts<a class="anchor" href="#lasting-effort" aria-label="Link to this section">#</a></h3>
+<p>Repeated Presses also works with a <a href="interaction-slots.html#one-shot-and-persistent-interactions">persistent interaction</a> (<strong>Stays Active Until Ended</strong>). There, the presses don't start the interaction, they are the effort made while it is active: a capstan to push, a rope to pull.</p>
+<ul><li>The interaction starts at the first press, and the pawn takes its slot.</li><li><strong>Get Interaction Progress</strong>, on the Interactor Component, gives the effort of the player, from 0 to 1. Multiply the speed of your mechanism by it, on the server.</li><li>The pawn lets go when the player stops pressing for a moment. Pressing Interact doesn't end the interaction here, since the key is used for the effort.</li></ul>
+<p>With several slots, add up the effort of each player: two of them move what is too heavy for one.</p>
+<h3 id="accessibility">Hold instead of repeated presses<a class="anchor" href="#accessibility" aria-label="Link to this section">#</a></h3>
+<p>Pressing a key quickly is tiring, and impossible for some players. Turn on <strong>Hold Instead Of Repeated Presses</strong> on the Interactor Component, from the options menu of your game: the player holds the key, and the presses are done for them. Set it on the machine of the player. Nothing changes on the interactables.</p>
+<p>NPCs press by themselves, at a steady pace: they can use the same interactables, with the <a href="npc-interactor.html">NPC Interactor Component</a>.</p>
+<h2 id="quick-time-events">Quick time events<a class="anchor" href="#quick-time-events" aria-label="Link to this section">#</a></h2>
+<p>A quick time event offers one interactable for a limited time. While it lasts, nothing else is offered, and the distance to the object doesn't matter. What the player was doing ends when it starts, even an interaction that stays active (a bench, a lever that is held).</p>
+<ol><li>Add an <strong>Interactable Component</strong> to an actor of the level: the one that is falling, the enemy that attacks. Set its texts and its Interact Action, then choose between a press, a hold and repeated presses, as above.</li><li>Turn off <strong>Auto Activate</strong> on it, so that it is offered only during the event.</li><li>Call <strong>Play Quick Time Event</strong> with the interactable and the <strong>Duration</strong>.</li></ol>
+<p>The node has two outputs: <strong>On Success</strong> when the player did it in time, and <strong>On Failure</strong> otherwise. The prompt shows the time left. The events of the interactable are called too: On Interacted after a success, On Interaction Failed after a failure.</p>
+<p><em>Interactor</em> is the player who has to react. Leave it empty in a single-player game.</p>
+<h3 id="cinematics">In a cinematic<a class="anchor" href="#cinematics" aria-label="Link to this section">#</a></h3>
+<p>The node can also choose what the cinematic shows next:</p>
+<ol><li>In Sequencer, build the end that follows a success, then the one that follows a failure, one after the other on the same timeline.</li><li>Add a <strong>marked frame</strong> at the start of each one (right-click on the time ruler), and give it a name, such as <code>Caught</code> and <code>Fallen</code>.</li><li>Add an <strong>event track</strong> with a trigger where the player has to react. In the event, call <strong>Play Quick Time Event</strong>. Connect the sequence player to <em>Cinematic</em> (<strong>Get Sequence Player</strong> of the Level Sequence Actor), and write the names in <em>Success Mark</em> and <em>Failure Mark</em>.</li></ol>
+<p>The cinematic keeps playing while the player reacts, then jumps to the marked frame. Leave a mark empty to let it go on: with only a Failure Mark, for example, a success changes nothing.</p>
+<p>The two endings follow each other on the timeline, so the first one has to stop before the second one starts: add an event at its last frame that calls <strong>Stop</strong> on the sequence player.</p>
+<div class="callout callout-important"><p class="callout-title">Important</p><p>The key must still reach the Player Controller during the cinematic. In the playback settings of the Level Sequence Actor, use <strong>Disable Movement Input</strong> and <strong>Disable Look At Input</strong>, rather than Disable Input on the Player Controller.</p></div>
+<h3 id="in-a-row">Several events in a row<a class="anchor" href="#in-a-row" aria-label="Link to this section">#</a></h3>
+<p>Connect <strong>On Success</strong> to the next Play Quick Time Event. Each one has its own interactable, so its own key, texts and way of doing it. An event started while another one is running replaces it, and the first one is a failure.</p>
+<h3 id="multiplayer">In multiplayer<a class="anchor" href="#multiplayer" aria-label="Link to this section">#</a></h3>
+<p>The server starts the event and decides. The key pressed just in time is accepted even if it reaches the server a little late.</p>
+<p><strong>Play Quick Time Event</strong> can be called on every machine, as the events of a replicated cinematic are: only the server starts the event, and the outputs are called on the server and on the machine of the player who had to react. The actor of the interactable must exist on the clients (placed in the level, or replicated).</p>
+<p>From C++ or for a more specific need, the Interactor Component has the functions behind the node:</p>
+<ul><li><strong>Start Quick Time Event</strong> and <strong>Cancel Quick Time Event</strong>, on the server;</li><li><strong>Is In Quick Time Event</strong>, with the time left, in seconds and as a ratio;</li><li><strong>On Quick Time Event Finished</strong>, on the server and on the machine of the player.</li></ul>
+</article>
+<footer class="pager"><a class="prev" href="several-interactions.html"><span>Previous</span>Several interactions at once</a><a class="next" href="prerequisites.html"><span>Next</span>Interaction prerequisites</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#repeated-presses">Repeated presses</a></li><li class="l3"><a href="#lasting-effort">An effort that lasts</a></li><li class="l3"><a href="#accessibility">Hold instead of repeated presses</a></li><li class="l2"><a href="#quick-time-events">Quick time events</a></li><li class="l3"><a href="#cinematics">In a cinematic</a></li><li class="l3"><a href="#in-a-row">Several events in a row</a></li><li class="l3"><a href="#multiplayer">In multiplayer</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

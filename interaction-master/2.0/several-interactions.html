@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Several interactions at once - Interaction Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="several-interactions" data-online="https://alex6092.github.io/OGS-Docs/interaction-master/2.0" data-version="2.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Interaction Master</a><span id="version" class="version">v2.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="user-interface.html">User interface</a></li><li><a href="first-interactable.html">Create interactable objects</a></li><li class="nav-section">Core concepts</li><li><a href="interactor-component.html">Interactor Component</a></li><li><a href="search-strategies.html">Search strategies</a></li><li><a href="interactable-component.html">Interactable Component</a></li><li class="active"><a href="several-interactions.html">Several interactions at once</a><ul class="nav-sub"><li><a href="#one-key-per-interaction">One key per interaction</a></li><li><a href="#choose-in-a-list">Several interactions for one key</a></li><li><a href="#prompts-on-the-object">A prompt on each part of the object</a></li><li><a href="#your-own-prompt">Your own prompt</a></li><li><a href="#several-actors">Objects next to each other</a></li></ul></li><li><a href="quick-time-events.html">Repeated presses and quick time events</a></li><li><a href="prerequisites.html">Interaction prerequisites</a></li><li class="nav-section">Physical interactions (2.0)</li><li><a href="interaction-slots.html">Interaction slots</a></li><li><a href="npc-interactor.html">NPC Interactor Component</a></li><li><a href="hand-ik.html">Interaction Hand IK</a></li><li><a href="interaction-animations.html">Interaction animations</a></li><li class="nav-section">Examples &amp; integrations</li><li><a href="examples.html">Interactable examples</a></li><li><a href="dqm-integration.html">Integration with Dialogue &amp; Quest Master</a></li><li><a href="gasp.html">Using Interaction Master with GASP</a></li></ul></nav>
+<main>
+<article>
+<h1 id="several-interactions-at-once">Several interactions at once</h1>
+<p>An actor can offer several interactions at the same time, each with its own key: open a chest or force its lock, talk to a character or pick their pocket. There is nothing to enable: add several <a href="interactable-component.html">Interactable Components</a> to the actor, and the player gets all of them.</p>
+<h2 id="one-key-per-interaction">One key per interaction<a class="anchor" href="#one-key-per-interaction" aria-label="Link to this section">#</a></h2>
+<ol><li>On your actor, add one <strong>Interactable Component</strong> per interaction, and give each its <strong>Interactable Name</strong> and <strong>Action Name</strong>.</li><li>Give each one its own <strong>Interact Action</strong>. One of them can leave it empty: it uses the project's Default Input Action.</li><li>Handle the events of each component as usual (On Interacted...).</li></ol>
+<p>The prompt shows one line per interaction, with its key. When the interactables have the same name, it is written once, above the lines.</p>
+<figure><img src="images/several-interactions-01.webp" alt="Two interactions on the same object, each with its key" loading="lazy"><figcaption>Two interactions on the same object, each with its key</figcaption></figure>
+<p>Each interactable keeps its own settings: one can be instant and the other need the key to be held, one can have <a href="prerequisites.html">conditions</a> that the other does not have, and so on. While the player holds a key, the other keys are ignored.</p>
+<h3 id="press-or-hold">Press or hold the same key<a class="anchor" href="#press-or-hold" aria-label="Link to this section">#</a></h3>
+<p>One key is enough for two interactions when one of them is held: press to enter the code of a safe, hold to place explosives on it. Give them the same Interact Action, and set an <strong>Interaction Required Time</strong> on the one to hold. Both are offered, and a frame around the key shows the one to hold.</p>
+<figure><img src="images/several-interactions-03.webp" alt="The same key, pressed for one interaction and held for the other" loading="lazy"><figcaption>The same key, pressed for one interaction and held for the other</figcaption></figure>
+<p>The hold starts as soon as the key goes down. When the key is released within 0.3 seconds, the press is done instead. A release after that, but before the end of the hold, does nothing.</p>
+<p><strong>Which one comes first?</strong> The one with the highest <strong>Priority</strong>. With equal priorities, the order of the components on the actor is used.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>An interactable that can't be focused (<strong>Can Be Focused</strong> returns false, or it is not active) is not offered, and the others stay available: use it to add or remove an interaction during the game.</p></div>
+<h3 id="listening-to-the-keys">Listening to the keys<a class="anchor" href="#listening-to-the-keys" aria-label="Link to this section">#</a></h3>
+<p>Each key has to reach the Interactor Component. There are two ways:</p>
+<ul><li><strong>Bind Inputs Automatically</strong>: enable this property on the Interactor Component. It listens to the Interact Action of whatever it offers, and you have nothing to write, whatever the number of keys.</li><li>In your Player Controller, call <strong>Start Interaction</strong> and <strong>Stop Interaction</strong> for each input action, with the action in the <em>Input Used</em> pin, as described in <a href="installation.html#handle-interact-input">Handling the Interact input</a>.</li></ul>
+<p>Use one or the other, not both. In both cases, every input action must be in an <strong>Input Mapping Context</strong> added by your project: this is what gives it a key.</p>
+<div class="callout callout-important"><p class="callout-title">Important</p><p>Connect <em>Input Used</em> on <strong>Stop Interaction</strong> too: without it, releasing any key stops the interaction started with another one.</p></div>
+<h2 id="choose-in-a-list">Several interactions for one key<a class="anchor" href="#choose-in-a-list" aria-label="Link to this section">#</a></h2>
+<p>When you have more interactions than keys, set <strong>Interactions Offered</strong> to <strong>All</strong> on the Interactor Component. The interactions that share a key are listed together, and the player selects one before pressing it. The key is shown next to the selected line, the others are dimmed.</p>
+<p>In your Player Controller, call <strong>Select Next Interactable</strong> when the player turns the mouse wheel or presses the D-pad (check <em>Previous</em> for the other direction).</p>
+<p>The property has three values:</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Value</strong></th><th><strong>What is offered</strong></th></tr></thead><tbody><tr><td>First one only</td><td>Only the first interactable of the actor, as before version 2.0.</td></tr><tr><td>One per key (default)</td><td>Every interactable that has its own key. When two of them use the same key, the first one gets it, except when one is <a href="#press-or-hold">pressed and the other held</a>.</td></tr><tr><td>All</td><td>Every interactable, even when they share a key.</td></tr></tbody></table></div>
+<p>You can change it during the game.</p>
+<h2 id="prompts-on-the-object">A prompt on each part of the object<a class="anchor" href="#prompts-on-the-object" aria-label="Link to this section">#</a></h2>
+<p>When the prompt is displayed <a href="user-interface.html#widget-actor">next to the object</a>, each interaction can have its own place: the drawer of a desk, the lamp above it.</p>
+<ol><li>On the actor, add a <strong>Scene Component</strong> (or a socket on its mesh) where the prompt should be.</li><li>Write its name in the <strong>Prompt Socket Name</strong> of the Interactable Component.</li></ol>
+<p>The <code>BP_InteractionWidgetActor</code> of your level then shows one prompt per place. The interactables without a Prompt Socket Name stay together, at the usual place, and those that have the same Prompt Socket Name are listed together at that place.</p>
+<h2 id="your-own-prompt">Your own prompt<a class="anchor" href="#your-own-prompt" aria-label="Link to this section">#</a></h2>
+<p><code>WBP_InteractionWidget</code> does all this by itself. If you make your own widget, you need two members of the Interactor Component:</p>
+<ul><li><strong>Get Offered Interactables</strong>: everything the player can use right now, in order. Read the name, the action and the key (<strong>Get Effective Interact Action</strong>) of each one.</li><li><strong>On Offered Interactables Changed</strong>: called when that list changes.</li></ul>
+<p>If your prompts are placed in the world, two more functions tell what goes where: <strong>Get Interactables With Own Prompt</strong> gives one interactable for each prompt to show, and <strong>Get Interactables Listed Below</strong> gives the other lines of that prompt.</p>
+<p>The <em>Focused Interactable</em> is the selected one. It changes when the player selects another line, and when they press the key of another interaction. Do not use it to decide what comes first in the list: use the order of Get Offered Interactables, which does not move.</p>
+<h2 id="several-actors">Objects next to each other<a class="anchor" href="#several-actors" aria-label="Link to this section">#</a></h2>
+<p>By default, the actors are never mixed: the player gets the interactions of one actor. To offer those of a crate and of the body next to it together, turn on <strong>Offer Several Actors</strong> on the <a href="search-strategies.html#search-around-player">Search Around Player</a> strategy.</p>
+<figure><img src="images/several-interactions-02.webp" alt="A crate and a guard offered together, each with its own prompt" loading="lazy"><figcaption>A crate and a guard offered together, each with its own prompt</figcaption></figure>
+<p>The closest actor comes first. When two actors use the same key, the closest one gets it, so moving a little changes what the key does. Give a different key to the interactions that are often side by side.</p>
+<p><code>BP_InteractionWidgetActor</code> shows a prompt on each object. When <code>WBP_InteractionWidget</code> is on the screen instead, all the lines are in the same list, each with the name of its object.</p>
+<p>With another way of searching (everything on a table, for example), override <strong>Get Interactable Components</strong> in your own <a href="search-strategies.html#creating-your-own-strategy">search strategy</a> and return the interactables in the order you want.</p>
+</article>
+<footer class="pager"><a class="prev" href="interactable-component.html"><span>Previous</span>Interactable Component</a><a class="next" href="quick-time-events.html"><span>Next</span>Repeated presses and quick time events</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#one-key-per-interaction">One key per interaction</a></li><li class="l3"><a href="#press-or-hold">Press or hold the same key</a></li><li class="l3"><a href="#listening-to-the-keys">Listening to the keys</a></li><li class="l2"><a href="#choose-in-a-list">Several interactions for one key</a></li><li class="l2"><a href="#prompts-on-the-object">A prompt on each part of the object</a></li><li class="l2"><a href="#your-own-prompt">Your own prompt</a></li><li class="l2"><a href="#several-actors">Objects next to each other</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

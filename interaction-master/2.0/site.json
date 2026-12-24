@@ -18,12 +18,15 @@
     "interactor-component",
     "search-strategies",
     "interactable-component",
+    "several-interactions",
+    "quick-time-events",
     "prerequisites",
     "interaction-slots",
     "npc-interactor",
     "hand-ik",
     "interaction-animations",
     "examples",
-    "dqm-integration"
+    "dqm-integration",
+    "gasp"
   ]
 }

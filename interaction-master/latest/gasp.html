@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using Interaction Master with GASP - Interaction Master</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="gasp" data-online="https://alex6092.github.io/OGS-Docs/interaction-master/2.0" data-version="2.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Interaction Master</a><span id="version" class="version">v2.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="whats-new.html">What&#x27;s new</a></li><li><a href="installation.html">Installation</a></li><li><a href="user-interface.html">User interface</a></li><li><a href="first-interactable.html">Create interactable objects</a></li><li class="nav-section">Core concepts</li><li><a href="interactor-component.html">Interactor Component</a></li><li><a href="search-strategies.html">Search strategies</a></li><li><a href="interactable-component.html">Interactable Component</a></li><li><a href="several-interactions.html">Several interactions at once</a></li><li><a href="quick-time-events.html">Repeated presses and quick time events</a></li><li><a href="prerequisites.html">Interaction prerequisites</a></li><li class="nav-section">Physical interactions (2.0)</li><li><a href="interaction-slots.html">Interaction slots</a></li><li><a href="npc-interactor.html">NPC Interactor Component</a></li><li><a href="hand-ik.html">Interaction Hand IK</a></li><li><a href="interaction-animations.html">Interaction animations</a></li><li class="nav-section">Examples &amp; integrations</li><li><a href="examples.html">Interactable examples</a></li><li><a href="dqm-integration.html">Integration with Dialogue &amp; Quest Master</a></li><li class="active"><a href="gasp.html">Using Interaction Master with GASP</a><ul class="nav-sub"><li><a href="#1-the-player-controller">1. The Player Controller</a></li><li><a href="#input">2. The key</a></li><li><a href="#montages">3. Slots and montages</a></li><li><a href="#hands">4. The hands</a></li><li><a href="#traversal">5. Climbing and jumping during an interaction</a></li><li><a href="#multiplayer">Multiplayer</a></li></ul></li></ul></nav>
+<main>
+<article>
+<h1 id="using-interaction-master-with-gasp">Using Interaction Master with GASP</h1>
+<p>The <strong>Game Animation Sample</strong> (GASP) is Epic's free sample project with a motion matching character. Interaction Master works on this character without any change to its movement: it walks to the slot, plays the interaction montage and puts its hand on the object, then motion matching takes over again.</p>
+<figure><img src="images/gasp-01.webp" alt="The GASP character uses the palm scanner of Interaction Master" loading="lazy"><figcaption>The GASP character uses the palm scanner of Interaction Master</figcaption></figure>
+<p>This page was written with the <code>CBP_SandboxCharacter</code> character of the first version of the sample (UE 5.4), opened in Unreal Engine 5.5. The names of the assets and the graphs can differ in a more recent version.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>Recent versions of the sample also contain a character based on the experimental <strong>Mover</strong> plugin. <a href="interaction-slots.html">Interaction slots</a> need a <strong>Character</strong> with a Character Movement Component: use the other one.</p></div>
+<h2 id="1-the-player-controller">1. The Player Controller<a class="anchor" href="#1-the-player-controller" aria-label="Link to this section">#</a></h2>
+<p>First install OGS Core and Interaction Master, as explained in <a href="installation.html">Installation</a>. The fonts and the key icons of the prompt come from OGS Core and its project settings.</p>
+<p>The sample uses the default Player Controller. Create your own and add the Interactor Component to it:</p>
+<ol><li>Create a Blueprint class with <strong>Player Controller</strong> as its parent, for example <code>BP_GASP_PlayerController</code>.</li><li>Add the <strong>Interactor Component</strong> to it, and enable its <strong>Bind Inputs Automatically</strong> option: there is no node to add.</li><li>Open the Game Mode of the sample (<code>GM_Sandbox</code>) and select your class in <strong>Player Controller Class</strong>.</li></ol>
+<h2 id="input">2. The key<a class="anchor" href="#input" aria-label="Link to this section">#</a></h2>
+<p>The sample already has an <code>IA_Interact</code> input action (<em>Content / Input</em>), on the <strong>E</strong> key and on a gamepad button, which nothing uses.</p>
+<ol><li>In <strong>Project Settings &gt; Plugins &gt; OGS - Interaction Master</strong>, select this action as the <strong>Default Input Action</strong>.</li><li>Open <code>IA_Interact</code> and remove its <strong>Pressed</strong> trigger. With this trigger, Unreal says that the key is released right after the press, and the interactions with an <a href="interactable-component.html#properties">Interaction Required Time</a> can't be completed.</li></ol>
+<p>At this point, all the interactables already work. Only the prompt is missing: the camera of the sample is behind the character, so place <code>BP_InteractionWidgetActor</code> in your level, as explained in <a href="user-interface.html#widget-actor">User interface</a>.</p>
+<h2 id="montages">3. Slots and montages<a class="anchor" href="#montages" aria-label="Link to this section">#</a></h2>
+<p>The character of the sample already has a <strong>Motion Warping</strong> component, and its Animation Blueprint already has the <code>DefaultSlot</code> slot: <a href="interaction-slots.html#alignment-modes">Motion Warp</a> works without any change.</p>
+<p>To play the montages of the plugin (<code>M_Walk</code>, <code>AM_IM_HandReach</code>) on this character:</p>
+<ol><li>Open the skeleton of the sample, <code>SK_UEFN_Mannequin</code>.</li><li>Open <strong>Window &gt; Retargeting</strong> and, under <strong>Manage Compatible Skeletons</strong>, add <code>SK_IM_Mannequin</code>.</li></ol>
+<p>Do the same with the skeleton of your own animations. Without it, the character is placed on the slot at once (Snap), and a message on screen tells that the montage does not play on this skeleton.</p>
+<h2 id="hands">4. The hands<a class="anchor" href="#hands" aria-label="Link to this section">#</a></h2>
+<p>To put the hands exactly on the objects (see <a href="hand-ik.html">Interaction Hand IK</a>):</p>
+<ol><li>Add the <strong>Interaction IK Component</strong> to <code>CBP_SandboxCharacter</code>.</li><li>In the AnimGraph of <code>ABP_SandboxCharacter</code>, add the <strong>Interaction Hand IK</strong> node between <strong>Leg IK</strong> and <strong>Component To Local</strong>. The names of the bones are already the right ones.</li></ol>
+<figure><img src="images/gasp-02.webp" alt="Interaction Hand IK after Leg IK in ABP_SandboxCharacter" loading="lazy"><figcaption>Interaction Hand IK after Leg IK in ABP_SandboxCharacter</figcaption></figure>
+<h2 id="traversal">5. Climbing and jumping during an interaction<a class="anchor" href="#traversal" aria-label="Link to this section">#</a></h2>
+<p>While the pawn aligns or uses an object that locks its movement, the plugin ignores the movement input and the jump. The traversal of the sample (vaults, climbs) starts from its own function, so it must be told to wait:</p>
+<ol><li>In the event graph of <code>CBP_SandboxCharacter</code>, find the <strong>IA_Jump</strong> event.</li><li>Right after <strong>Triggered</strong>, add a <strong>Branch</strong>. Its condition is <strong>Is Move Input Ignored</strong>, called on <strong>Get Controller</strong>.</li><li>Continue with the traversal from the <strong>False</strong> output only.</li></ol>
+<figure><img src="images/gasp-03.webp" alt="A Branch on Is Move Input Ignored between IA_Jump and the traversal" loading="lazy"><figcaption>A Branch on Is Move Input Ignored between IA_Jump and the traversal</figcaption></figure>
+<p>You can do the same with the other actions of your game that must not start while the hands are busy.</p>
+<h2 id="multiplayer">Multiplayer<a class="anchor" href="#multiplayer" aria-label="Link to this section">#</a></h2>
+<p>The interactions work for every player. But in the version of the sample used here, the character adds its Input Mapping Context in <strong>Event Possessed</strong>, which only runs on the server: the other players can't move, with or without Interaction Master. Add <code>IMC_GDCMotionMatching</code> on their side too, for example in <strong>Event BeginPlay</strong> of your Player Controller, after an <strong>Is Local Player Controller</strong> check.</p>
+</article>
+<footer class="pager"><a class="prev" href="dqm-integration.html"><span>Previous</span>Integration with Dialogue &amp; Quest Master</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#1-the-player-controller">1. The Player Controller</a></li><li class="l2"><a href="#input">2. The key</a></li><li class="l2"><a href="#montages">3. Slots and montages</a></li><li class="l2"><a href="#hands">4. The hands</a></li><li class="l2"><a href="#traversal">5. Climbing and jumping during an interaction</a></li><li class="l2"><a href="#multiplayer">Multiplayer</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

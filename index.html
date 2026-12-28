@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OGS Suite - Documentation | Overwhelmed Guy's Studio</title>
-<meta name="description" content="Documentation of the OGS Suite, Unreal Engine plugins by Overwhelmed Guy's Studio: Dialogue & Quest Master, Interaction Master and OGS Core.">
+<meta name="description" content="Documentation of the OGS Suite, Unreal Engine plugins by Overwhelmed Guy's Studio: Dialogue & Quest Master, Interaction Master, Mesh Actor Swapper and OGS Core.">
 <link rel="icon" href="assets/ogs-core.webp">
 <style>
   :root {
@@ -54,7 +54,7 @@
   .section-head p { margin: 0; color: var(--muted); }
 
   /* Plugin cards */
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
   .card {
     position: relative; display: flex; flex-direction: column; padding: 24px; border-radius: 14px;
     background: linear-gradient(180deg, var(--card), var(--bg-2)); border: 1px solid var(--border);
@@ -63,6 +63,7 @@
   .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); box-shadow: 0 14px 40px -18px var(--accent); }
   .card.dqm { --accent: var(--gold); }
   .card.im { --accent: var(--cyan); }
+  .card.mas { --accent: #7fd13b; }
   .card.core { --accent: #4da3ff; }
   .card header { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
   .card img { width: 72px; height: 72px; border-radius: 14px; flex: none; }
@@ -119,7 +120,7 @@
     <div class="wrap">
       <span class="eyebrow">Unreal Engine plugins by Overwhelmed Guy's Studio</span>
       <h1>Build <span>living game worlds</span><br>with the OGS Suite</h1>
-      <p>Dialogues, quests and in-game interactions that work together out of the box, in solo and in multiplayer. Find the documentation of each plugin below.</p>
+      <p>Dialogues, quests and in-game interactions that work together out of the box, and worlds full of objects to collect, in solo and in multiplayer. Find the documentation of each plugin below.</p>
       <div class="cta">
         <a class="btn primary" href="#plugins">Browse the documentation</a>
         <a class="btn" href="https://www.fab.com/sellers/Overwhelmed%20Guy%E2%80%99s%20Studio" target="_blank" rel="noopener">See the plugins on Fab</a>
@@ -175,6 +176,26 @@
           </div>
         </article>
 
+        <article class="card mas">
+          <header>
+            <img src="assets/mesh-actor-swapper.webp" alt="Mesh Actor Swapper logo" width="72" height="72">
+            <div>
+              <h3>Mesh Actor Swapper</h3>
+              <span class="tag">New: coming soon to Fab</span>
+            </div>
+          </header>
+          <p>Turns the meshes around your players into actors, and back into meshes when they leave.</p>
+          <ul>
+            <li>Trees to cut, rocks to mine and plants to pick, by the thousands</li>
+            <li>Painted foliage, PCG, World Partition and hand-placed meshes</li>
+            <li>Regrowth, kept state and save system</li>
+            <li>Multiplayer, setup wizard and example level</li>
+          </ul>
+          <div class="links">
+            <a class="btn primary" href="mesh-actor-swapper/">Documentation</a>
+          </div>
+        </article>
+
         <article class="card core">
           <header>
             <img src="assets/ogs-core.webp" alt="OGS Core logo" width="72" height="72">
@@ -203,7 +224,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2>How it fits together</h2>
-        <p>Start with the foundation, then add the plugins your game needs.</p>
+        <p>Start with the foundation, then add the plugins your game needs. Mesh Actor Swapper works on its own: nothing else to install.</p>
       </div>
       <div class="stack">
         <div>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collecting and respawning - Mesh Actor Swapper</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="respawn" data-online="https://alex6092.github.io/OGS-Docs/mesh-actor-swapper/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Mesh Actor Swapper</a><span id="version" class="version">v1.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Setup wizard</a></li><li><a href="first-swappable-mesh.html">Your first swappable mesh</a></li><li><a href="example.html">The example level</a></li><li class="nav-section">Core concepts</li><li><a href="how-it-works.html">How it works</a></li><li><a href="placing-meshes.html">Ways to place the meshes</a></li><li><a href="swap-on-demand.html">Swapping on demand</a></li><li class="active"><a href="respawn.html">Collecting and respawning</a><ul class="nav-sub"><li><a href="#settings">Respawn settings</a></li><li><a href="#on-demand">Bringing the objects back yourself</a></li><li><a href="#presence">When an actor becomes a mesh again</a></li><li><a href="#placeholder">A stump in the meantime</a></li><li><a href="#component-events">Events of the component</a></li></ul></li><li><a href="actor-state.html">Keeping the state of an actor</a></li><li><a href="save-load.html">Saving and loading</a></li><li class="nav-section">Large worlds</li><li><a href="open-worlds.html">World Partition and PCG</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="tuning-a-server.html">Tuning a server</a></li><li><a href="performance.html">Performance</a></li><li class="nav-section">Help</li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="reference.html">Reference</a></li></ul></nav>
+<main>
+<article>
+<h1 id="collecting-and-respawning">Collecting and respawning</h1>
+<p>An object is <strong>collected</strong> when its actor is destroyed on the server. The <strong>Mesh Respawn</strong> component of the actor decides what comes next, with the <strong>Respawn Settings</strong> that you select in it.</p>
+<figure><img src="images/respawn-01.webp" alt="The Mesh Respawn component of a tree" loading="lazy"><figcaption>The Mesh Respawn component of a tree</figcaption></figure>
+<p>Without respawn settings, a collected object never comes back.</p>
+<h2 id="settings">Respawn settings<a class="anchor" href="#settings" aria-label="Link to this section">#</a></h2>
+<p>Create them in the Content Browser with <strong>Add &gt; Miscellaneous &gt; Data Asset &gt; Mesh Respawn Settings</strong>. Several actors can share the same ones.</p>
+<figure><img src="images/respawn-02.webp" alt="The settings of the tree of the example" loading="lazy"><figcaption>The settings of the tree of the example</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Respawn</strong></td><td>On</td><td>Off: a collected object never comes back.</td></tr><tr><td><strong>Respawn Delay</strong></td><td>30</td><td>Seconds before the mesh comes back.</td></tr><tr><td><strong>Respawn Chance</strong></td><td>1</td><td>Chance to come back, from 0 to 1. With 0.25, one object out of four comes back; the others are gone for good.</td></tr><tr><td><strong>Respawn Placeholder Actor Class</strong></td><td>The one of the plugin, invisible</td><td>What stands there during the delay: see <a href="#placeholder">below</a>.</td></tr><tr><td><strong>Use Regrow Animation</strong></td><td>Off</td><td>The mesh grows at the end of the delay.</td></tr><tr><td><strong>Regrow Curve</strong></td><td>None</td><td>The size of the mesh during the growth: from 0 to 1, for a time from 0 to 1. <strong>Nothing grows without a curve.</strong></td></tr><tr><td><strong>Regrow Animation Duration</strong></td><td>0.5</td><td>Seconds of growth, at the end of the delay. It must be shorter than the delay.</td></tr><tr><td><strong>Check Player Presence</strong></td><td>On</td><td>Off: the actor never becomes a mesh again by itself.</td></tr><tr><td><strong>Player Presence Check Interval</strong></td><td>3</td><td>Seconds between two checks.</td></tr></tbody></table></div>
+<p>The mesh comes back where your level put it, even if its actor had moved: a felled tree does not grow again lying on the ground.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>The delay goes on when nobody is there, and when the World Partition cell is not loaded. It is also kept in the <a href="save-load.html">saves</a>.</p></div>
+<h2 id="on-demand">Bringing the objects back yourself<a class="anchor" href="#on-demand" aria-label="Link to this section">#</a></h2>
+<p>A new day, a rain spell, the start of a new round: two functions of the <strong>Mesh Actor Swapper Manager</strong> component bring the collected objects back at once, without waiting for the delay. Call them on the server.</p>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Respawn Meshes in Radius</strong></td><td>Brings back the collected objects of an area</td></tr><tr><td><strong>Respawn All Meshes</strong></td><td>Brings back all those of the level, also in the World Partition cells that are not loaded</td></tr></tbody></table></div>
+<ul><li>They bring back <strong>every</strong> collected object, also those that never respawn by themselves.</li><li>The placeholders are removed, without the growth animation and without their <strong>Regrow End Event</strong>.</li><li>The objects that are actors at the moment, or that were only moved, stay as they are.</li><li>They return the number of objects that came back.</li></ul>
+<h2 id="presence">When an actor becomes a mesh again<a class="anchor" href="#presence" aria-label="Link to this section">#</a></h2>
+<p>The component checks from time to time whether a player is close, as set by <strong>Player Presence Check Interval</strong>. If nobody is there, the mesh comes back in place of the actor. A short interval keeps fewer actors in the world, which matters a lot on a <a href="multiplayer.html#many-players">server with many players</a>. A long one avoids swapping again and again an object at the edge of the <a href="how-it-works.html#distance">search radius</a>.</p>
+<div class="callout callout-important"><p class="callout-title">Important</p><p>With the default of 3 seconds, an actor does not stay long after the players leave. If it is still doing something at that time, for example a tree that burns or falls, call <strong>Restart Inactivity Timer</strong> on the component to give it more time, or choose a longer interval in its respawn settings. To keep what happened to it, see <a href="actor-state.html">Keeping the state of an actor</a>.</p></div>
+<h3 id="untouched">Untouched actors<a class="anchor" href="#untouched" aria-label="Link to this section">#</a></h3>
+<p>Behind a player who runs, an actor becomes a mesh again after a tenth of the interval, 0.3 seconds with the default. This keeps far fewer actors on the server. It only concerns the actors to which nothing happened. The plugin compares the actor with what it was just after its spawn, and lets it wait for the normal check when it finds the least difference:</p>
+<ul><li>a variable of the actor, or of one of your components, has another value;</li><li>the actor or one of its components has moved, was hidden, or is simulating physics;</li><li>a component was added or removed, or a mesh or a material was replaced;</li><li>a <strong>Delay</strong> or a <strong>Timeline</strong> is running, or another actor is attached to it;</li><li>your game called <strong>Restart Inactivity Timer</strong>, or uses <strong>On Inactivity Delay Expired</strong>.</li></ul>
+<div class="callout callout-warning"><p class="callout-title">Warning</p><p>Some things can't be seen: a timer started with <strong>Set Timer by Event</strong> that has not changed anything yet, a parameter of a dynamic material, or a sound that is playing. If one of them matters, call <strong>Restart Inactivity Timer</strong> when it starts.</p></div>
+<h2 id="placeholder">A stump in the meantime<a class="anchor" href="#placeholder" aria-label="Link to this section">#</a></h2>
+<p>The <strong>placeholder</strong> is an actor that stands where the mesh will come back. The one of the plugin is invisible, and only shows the growing mesh.</p>
+<p>To show something else:</p>
+<ol><li>Create a Blueprint child of <strong>OGS_MAS_RespawnPlaceholderActor</strong>.</li><li>Add a Static Mesh component with your stump. Give it a collision if the player must bump into it.</li><li>Select this class in <strong>Respawn Placeholder Actor Class</strong>.</li></ol>
+<figure><img src="images/respawn-03.webp" alt="The placeholder of the example: a stump" loading="lazy"><figcaption>The placeholder of the example: a stump</figcaption></figure>
+<p>Leave the collision of the existing <strong>Static Mesh Component</strong> disabled: it is the mesh that grows.</p>
+<p>The placeholder is what brings the mesh back. <strong>If your game destroys it</strong>, to dig out a stump for example, the object does not come back by itself any more. <strong>Respawn Meshes in Radius</strong> and <strong>Respawn All Meshes</strong> still bring it back.</p>
+<p>It <a href="multiplayer.html#dormancy">sleeps on the network</a>, as it has nothing to send during the delay. If you add a replicated variable to your placeholder, setting it in a Blueprint wakes it up.</p>
+<h3 id="events">Events of the placeholder<a class="anchor" href="#events" aria-label="Link to this section">#</a></h3>
+<p>Override them to add sounds or particles, or to change the look of the object during the delay.</p>
+<div class="table-wrap"><table><thead><tr><th>Event</th><th>When</th><th>Where</th></tr></thead><tbody><tr><td><strong>Respawn Progress Event</strong></td><td>During the delay, ten times per second, with a value from 0 to 1</td><td>Players' machines</td></tr><tr><td><strong>Regrow Begin Event</strong></td><td>The growth starts</td><td>Players' machines</td></tr><tr><td><strong>Regrow Progress Event</strong></td><td>During the growth, with a value from 0 to 1</td><td>Players' machines</td></tr><tr><td><strong>Regrow End Event</strong></td><td>The mesh is about to come back</td><td>Server and players' machines</td></tr></tbody></table></div>
+<p>The first three need <strong>Use Regrow Animation</strong> and a <strong>Regrow Curve</strong>. They are not called on a dedicated server, which displays nothing.</p>
+<h2 id="component-events">Events of the component<a class="anchor" href="#component-events" aria-label="Link to this section">#</a></h2>
+<p>Both run on the server only.</p>
+<div class="table-wrap"><table><thead><tr><th>Event</th><th>When</th></tr></thead><tbody><tr><td><strong>On Actor Collected</strong></td><td>The actor is destroyed by your game. Not called when it becomes a mesh again.</td></tr><tr><td><strong>On Inactivity Delay Expired</strong></td><td>Each time the component is about to check whether a player is close. Call <strong>Restart Inactivity Timer</strong> here to keep the actor until the next check.</td></tr></tbody></table></div>
+</article>
+<footer class="pager"><a class="prev" href="swap-on-demand.html"><span>Previous</span>Swapping on demand</a><a class="next" href="actor-state.html"><span>Next</span>Keeping the state of an actor</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#settings">Respawn settings</a></li><li class="l2"><a href="#on-demand">Bringing the objects back yourself</a></li><li class="l2"><a href="#presence">When an actor becomes a mesh again</a></li><li class="l3"><a href="#untouched">Untouched actors</a></li><li class="l2"><a href="#placeholder">A stump in the meantime</a></li><li class="l3"><a href="#events">Events of the placeholder</a></li><li class="l2"><a href="#component-events">Events of the component</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

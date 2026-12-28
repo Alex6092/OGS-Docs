@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Partition and PCG - Mesh Actor Swapper</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="open-worlds" data-online="https://alex6092.github.io/OGS-Docs/mesh-actor-swapper/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Mesh Actor Swapper</a><span id="version" class="version">v1.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Setup wizard</a></li><li><a href="first-swappable-mesh.html">Your first swappable mesh</a></li><li><a href="example.html">The example level</a></li><li class="nav-section">Core concepts</li><li><a href="how-it-works.html">How it works</a></li><li><a href="placing-meshes.html">Ways to place the meshes</a></li><li><a href="swap-on-demand.html">Swapping on demand</a></li><li><a href="respawn.html">Collecting and respawning</a></li><li><a href="actor-state.html">Keeping the state of an actor</a></li><li><a href="save-load.html">Saving and loading</a></li><li class="nav-section">Large worlds</li><li class="active"><a href="open-worlds.html">World Partition and PCG</a><ul class="nav-sub"><li><a href="#world-partition">World Partition</a></li><li><a href="#pcg">PCG</a></li><li><a href="#dense">Very dense areas</a></li></ul></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="tuning-a-server.html">Tuning a server</a></li><li><a href="performance.html">Performance</a></li><li class="nav-section">Help</li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="reference.html">Reference</a></li></ul></nav>
+<main>
+<article>
+<h1 id="world-partition-and-pcg">World Partition and PCG</h1>
+<p>There is nothing to configure for the plugin to work in an open world.</p>
+<h2 id="world-partition">World Partition<a class="anchor" href="#world-partition" aria-label="Link to this section">#</a></h2>
+<ul><li>An object that was collected <strong>stays collected</strong> when its cell is unloaded and loaded again.</li><li>The <a href="respawn.html">respawn delay</a> goes on while the cell is not loaded.</li><li>An actor that becomes a mesh again while its cell is not loaded keeps its <a href="actor-state.html">state</a>.</li><li>An actor that was <strong>carried far away</strong> belongs to the cell where your level put its mesh. It stays an actor as long as this cell is not loaded: its mesh could not be displayed. After a <a href="save-load.html">save</a> is loaded, it only appears once this cell is loaded, too.</li></ul>
+<p>It also makes your level easier to work with. The painted foliage of a cell is saved in one file, while each actor placed in a World Partition level is a file of its own. For 60,000 objects, we measured 105 files instead of 60,012, and the level is saved in less than a second instead of several minutes.</p>
+<h3 id="hlod">HLODs<a class="anchor" href="#hlod" aria-label="Link to this section">#</a></h3>
+<p>An HLOD is a simplified copy of a cell, displayed from far away, and built in the editor. It does not know what was collected: a felled tree is still visible in it until the cell is loaded.</p>
+<p>For small objects, turn off <strong>Include in HLOD</strong> in the Foliage Type, in the component, or in the mesh entry of the PCG spawner (then generate the graph again). Then build the HLODs again. For large trees, this is rarely noticed: the HLOD is replaced by the cell long before the player arrives.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p><strong>Turn it off before you paint.</strong> When the foliage is already painted, Unreal updates what you see in the editor, but does not mark the cells as modified: they are not saved, and the HLODs are built with the old value. We saw it in 5.5. This command saves the painted cells again, with the editor closed. Then build the HLODs.</p></div>
+<pre><code>UnrealEditor-Cmd.exe &quot;C:/MyGame/MyGame.uproject&quot; /Game/Maps/MyMap -run=WorldPartitionBuilderCommandlet -Builder=WorldPartitionResaveActorsBuilder -ActorClassName=InstancedFoliageActor</code></pre>
+<h3 id="fastgeo">FastGeo Streaming<a class="anchor" href="#fastgeo" aria-label="Link to this section">#</a></h3>
+<p><strong>FastGeo Streaming</strong> is an experimental plugin of Unreal, off by default, that makes the cells faster to load. It replaces the static mesh actors, the Packed Level Actors and the meshes of the Level Instances with a lighter form <strong>that is not an actor any more</strong>: Mesh Actor Swapper can't find it, and these meshes are never swapped. We checked it in 5.9.</p>
+<ul><li>The painted foliage, the instances of an ordinary actor and PCG are not converted by default: they are swapped as usual.</li><li>To keep the others, add the tag <code>NoFastGeo</code> to the actors that must become interactive, in their details, <strong>Actor &gt; Tags</strong>. The rest of the level is still converted. In a Level Instance, tag the actors of its level.</li></ul>
+<h2 id="pcg">PCG<a class="anchor" href="#pcg" aria-label="Link to this section">#</a></h2>
+<p>The instances created by a <strong>Static Mesh Spawner</strong> are swapped like the others, whether the graph is generated in the editor, when the level is loaded, or during the game, and whether it is partitioned or not. When a graph is generated again, the collected objects stay hidden as long as their positions are the same: keep the same seed.</p>
+<p><strong>The collision</strong> is chosen in the Static Mesh Spawner: in each mesh entry, open <strong>Descriptor</strong> and check <strong>Collision Presets</strong>. See <a href="placing-meshes.html#collision">Collision</a>.</p>
+<div class="callout callout-warning"><p class="callout-title">Warning</p><p>When you generate a graph <strong>during the game</strong>, keep this graph loaded: put a reference to it in a variable of your Game Mode or Game Instance, for example. Without any reference, the engine can unload it between two generations and then stop on an error. This comes from Unreal, with or without this plugin.</p></div>
+<p>The instances generated on the <strong>GPU</strong> exist on the graphics card only: they can't be swapped. This is usually grass, that nobody collects.</p>
+<h2 id="dense">Very dense areas<a class="anchor" href="#dense" aria-label="Link to this section">#</a></h2>
+<p>When an instance is hidden or shown, Unreal computes the size of its component again <strong>from all its instances</strong>. With tens of thousands of instances in one component, this is a visible hitch. The plugin avoids this work, because it knows what it changed.</p>
+<p>We measured it with 262,144 objects on 512 × 512 meters, one per square meter, on an i9-14900KF and a GeForce RTX 4070, in 1920 × 1080. This is the time that swapping one object added to a frame of the game, in the worst of the three frames that follow:</p>
+<div class="table-wrap"><table><thead><tr><th>Instances in the component</th><th>By default in Unreal</th><th>With the plugin</th></tr></thead><tbody><tr><td>262,144</td><td>27 to 29 ms</td><td>0.1 to 1.2 ms</td></tr><tr><td>65,536</td><td>12 to 13 ms</td><td>0 to 0.6 ms</td></tr><tr><td>16,384</td><td>4 ms</td><td>0 to 0.3 ms</td></tr><tr><td>4,096</td><td>0.6 to 0.8 ms</td><td>0 to 0.5 ms</td></tr></tbody></table></div>
+<p>The differences of a few tenths of a millisecond between two lines are the precision of the measure.</p>
+<p>Two cases are still slow.</p>
+<p><strong>The navigation</strong>: when the navigation of the level is rebuilt during the game (<strong>Runtime Generation</strong> set to <strong>Dynamic</strong> or <strong>Dynamic Modifiers Only</strong>), Unreal goes through all the instances of the component to update it. Then keep the components smaller, as explained below.</p>
+<p><strong>Objects that were moved</strong>: when an actor that was pushed or carried becomes a mesh again in painted foliage, or in a Hierarchical Instanced Static Mesh component, Unreal sorts all the instances of the component again. Most of this work is done in the background, and we did not measure the rest. PCG and the Instanced Static Mesh components are not concerned.</p>
+<h3 id="cells">Fewer instances in each component<a class="anchor" href="#cells" aria-label="Link to this section">#</a></h3>
+<p>This is no longer needed for the swaps, except with the navigation above. It can still be useful in a World Partition level, where the cells are loaded and unloaded separately.</p>
+<p><strong>With PCG</strong>, check <strong>Is Partitioned</strong> in the PCG component. Without it, all the instances of a mesh are in a single component, for the whole area of the graph. With it, there is one component for each mesh in each cell of the PCG grid. A cell is 256 meters wide by default: 65,000 instances with one object per square meter, 4,000 in a cell of 64 meters.</p>
+<p>To make the cells smaller, select the <strong>PCG World Actor</strong> of the level and lower <strong>Partition Grid Size</strong>, in centimeters. If your graph uses hierarchical generation, the sizes are chosen in the graph instead. Then generate the graph again.</p>
+<ul><li>Smaller cells also mean more components and more PCG actors in the level. In our test, 384 components instead of 6 did not change the frame rate, but look at yours.</li><li>Do it <strong>before you release your game</strong>: the objects near the borders of the cells may move, and a saved game finds an object by its position.</li></ul>
+<p><strong>Painted foliage</strong> is split in the same way in a World Partition level, in cells of 256 meters by default: <strong>Instanced Foliage Grid Size</strong>, in the World Settings. Choose it before you paint. For foliage that is already painted, <strong>leave this value as it is</strong>: Unreal has a command that changes it and moves the foliage into the new cells. If you have already changed the value, the command thinks that there is nothing to do. Close the editor and save a copy of your project first, because it rewrites the foliage of the level:</p>
+<pre><code class="language-text">UnrealEditor-Cmd.exe &quot;C:\MyGame\MyGame.uproject&quot; /Game/Maps/MyMap -run=WorldPartitionBuilderCommandlet -Builder=WorldPartitionFoliageBuilder -NewGridSize=12800</code></pre>
+<p>This command belongs to Unreal, and we have not tested it with this plugin.</p>
+<p>In a level without World Partition, all the instances of a Foliage Type are in one component.</p>
+</article>
+<footer class="pager"><a class="prev" href="save-load.html"><span>Previous</span>Saving and loading</a><a class="next" href="multiplayer.html"><span>Next</span>Multiplayer</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#world-partition">World Partition</a></li><li class="l3"><a href="#hlod">HLODs</a></li><li class="l3"><a href="#fastgeo">FastGeo Streaming</a></li><li class="l2"><a href="#pcg">PCG</a></li><li class="l2"><a href="#dense">Very dense areas</a></li><li class="l3"><a href="#cells">Fewer instances in each component</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

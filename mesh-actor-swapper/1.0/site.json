@@ -1,0 +1,26 @@
+{
+  "title": "Mesh Actor Swapper",
+  "version": "1.0.0",
+  "doc_version": "1.0",
+  "online_url": "https://alex6092.github.io/OGS-Docs/mesh-actor-swapper/1.0",
+  "legacy_docs": [],
+  "pages": [
+    "index",
+    "installation",
+    "setup-wizard",
+    "first-swappable-mesh",
+    "example",
+    "how-it-works",
+    "placing-meshes",
+    "swap-on-demand",
+    "respawn",
+    "actor-state",
+    "save-load",
+    "open-worlds",
+    "multiplayer",
+    "tuning-a-server",
+    "performance",
+    "troubleshooting",
+    "reference"
+  ]
+}

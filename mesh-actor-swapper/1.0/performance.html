@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance - Mesh Actor Swapper</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="performance" data-online="https://alex6092.github.io/OGS-Docs/mesh-actor-swapper/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Mesh Actor Swapper</a><span id="version" class="version">v1.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Setup wizard</a></li><li><a href="first-swappable-mesh.html">Your first swappable mesh</a></li><li><a href="example.html">The example level</a></li><li class="nav-section">Core concepts</li><li><a href="how-it-works.html">How it works</a></li><li><a href="placing-meshes.html">Ways to place the meshes</a></li><li><a href="swap-on-demand.html">Swapping on demand</a></li><li><a href="respawn.html">Collecting and respawning</a></li><li><a href="actor-state.html">Keeping the state of an actor</a></li><li><a href="save-load.html">Saving and loading</a></li><li class="nav-section">Large worlds</li><li><a href="open-worlds.html">World Partition and PCG</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="tuning-a-server.html">Tuning a server</a></li><li class="active"><a href="performance.html">Performance</a><ul class="nav-sub"><li><a href="#measurements">What we measured</a></li><li><a href="#budget">Smooth while running</a></li><li><a href="#advice">Advice</a></li></ul></li><li class="nav-section">Help</li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="reference.html">Reference</a></li></ul></nav>
+<main>
+<article>
+<h1 id="performance">Performance</h1>
+<p>The plugin does not make your frame rate higher than with meshes alone. It lets you have <strong>interactive objects at the price of meshes</strong>, instead of the price of actors.</p>
+<h2 id="measurements">What we measured<a class="anchor" href="#measurements" aria-label="Link to this section">#</a></h2>
+<p>1920 × 1080, Epic quality, packaged with simple actors. Your figures depend on your own actors and meshes: measure your game.</p>
+<p><strong>50,000 objects in a level</strong>, Intel i9-14900KF and GeForce RTX 4070</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Meshes only</th><th>With the plugin</th><th>Actors</th><th>Actors with a Tick</th></tr></thead><tbody><tr><td>Frames per second</td><td>221</td><td>222</td><td>217</td><td>45</td></tr><tr><td>Frames per second, slowest 1 % of the frames</td><td>206</td><td>207</td><td>202</td><td>28</td></tr><tr><td>Memory</td><td>1.82 GB</td><td>1.87 GB</td><td>2.55 GB</td><td>2.51 GB</td></tr><tr><td>Full garbage collection</td><td>6 ms</td><td>6 ms</td><td>22 ms</td><td>19 ms</td></tr></tbody></table></div>
+<p><strong>The same level on an older computer</strong>, Intel i7-9700F and GeForce RTX 2060 SUPER</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Meshes only</th><th>With the plugin</th><th>Actors</th><th>Actors with a Tick</th></tr></thead><tbody><tr><td>Frames per second</td><td>120</td><td>119</td><td>117</td><td>26</td></tr><tr><td>Frames per second, slowest 1 % of the frames</td><td>117</td><td>115</td><td>113</td><td>22</td></tr><tr><td>Memory</td><td>1.61 GB</td><td>1.63 GB</td><td>2.37 GB</td><td>2.34 GB</td></tr></tbody></table></div>
+<p><strong>World Partition level with 60,000 objects</strong>, on the i9</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>With the plugin</th><th>Actors</th></tr></thead><tbody><tr><td>Frames per second, moving at 20 m/s</td><td>275</td><td>272</td></tr><tr><td>Full garbage collection</td><td>6 ms</td><td>29 ms</td></tr><tr><td>Memory of the dedicated server</td><td>2.2 GB</td><td>4.2 GB</td></tr><tr><td>Full garbage collection on the server</td><td>16 ms</td><td>110 ms</td></tr><tr><td>Start of the server</td><td>13 s</td><td>65 s</td></tr></tbody></table></div>
+<p>How to read them:</p>
+<ul><li><strong>Actors without a Tick cost few frames per second</strong>: against them, the gain is in memory, in pauses, in the start of the server and in the editor.</li><li><strong>Actors with a Tick cost a lot</strong>, and many Blueprints have one. With the plugin, only the ones around the players run.</li><li><strong>With a few hundred objects, you will not see any difference.</strong> Ordinary actors are simpler.</li></ul>
+<h2 id="budget">Smooth while running<a class="anchor" href="#budget" aria-label="Link to this section">#</a></h2>
+<p>The swaps are spread over the frames, the nearest first. In a dense forest, at 60 m/s, the slowest 1 % of the frames took the same time with and without the plugin: 8.3 ms on the i9, 13.6 and 13.7 ms on the i7.</p>
+<p>The console variable <code>OGS.MAS.MaxMsPerFrame</code> is the time that the plugin may use in each frame, in milliseconds, for a game at 60 frames per second: <strong>2</strong> by default. It is adjusted to the frame rate. A dedicated server displays nothing: the plugin may use a little more there, 5 ms for a server at 30 frames per second, or half of the time that the server has left in the frame when this is more. When the server is late, it may use up to twice this limit to turn the actors back into meshes, since they are what costs time.</p>
+<ul><li><strong>Raise it</strong> if objects are still meshes when a very fast player reaches them.</li><li><strong>Lower it</strong> if your game thread has no time left.</li><li><strong>0</strong> removes the limit.</li></ul>
+<p>For a server with many players, see <a href="tuning-a-server.html">Tuning a server</a>.</p>
+<p>To change it for your project, add this to <code>Config/DefaultEngine.ini</code>:</p>
+<pre><code class="language-ini">[SystemSettings]
+OGS.MAS.MaxMsPerFrame=4</code></pre>
+<h2 id="advice">Advice<a class="anchor" href="#advice" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Keep the search radius small.</strong> It is what decides the number of actors: see <a href="how-it-works.html#distance">Choosing the distance</a>.</li><li><strong>Make light actors.</strong> The cost of a swap is mostly the creation of your actor: avoid many components, and heavy work in <strong>Event BeginPlay</strong> or in the Construction Script.</li><li><strong>The number of instances in a component matters little.</strong> Even with 262,144 instances in one component, a swap added less than 1.5 ms to a frame: see <a href="open-worlds.html#dense">Very dense areas</a>.</li><li><strong>Swap only what the player can use.</strong> <a href="placing-meshes.html#scenery">Scenery</a> does not have to be in the table.</li></ul>
+</article>
+<footer class="pager"><a class="prev" href="tuning-a-server.html"><span>Previous</span>Tuning a server</a><a class="next" href="troubleshooting.html"><span>Next</span>Troubleshooting</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#measurements">What we measured</a></li><li class="l2"><a href="#budget">Smooth while running</a></li><li class="l2"><a href="#advice">Advice</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

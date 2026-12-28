@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first swappable mesh - Mesh Actor Swapper</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="first-swappable-mesh" data-online="https://alex6092.github.io/OGS-Docs/mesh-actor-swapper/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Mesh Actor Swapper</a><span id="version" class="version">v1.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Setup wizard</a></li><li class="active"><a href="first-swappable-mesh.html">Your first swappable mesh</a><ul class="nav-sub"><li><a href="#1-make-the-mesh-swappable">1. Make the mesh swappable</a></li><li><a href="#actor">2. Cut the tree down</a></li><li><a href="#player">3. Hit the tree</a></li><li><a href="#4-play">4. Play</a></li><li><a href="#reward">Give something to the player</a></li><li><a href="#going-further">Going further</a></li></ul></li><li><a href="example.html">The example level</a></li><li class="nav-section">Core concepts</li><li><a href="how-it-works.html">How it works</a></li><li><a href="placing-meshes.html">Ways to place the meshes</a></li><li><a href="swap-on-demand.html">Swapping on demand</a></li><li><a href="respawn.html">Collecting and respawning</a></li><li><a href="actor-state.html">Keeping the state of an actor</a></li><li><a href="save-load.html">Saving and loading</a></li><li class="nav-section">Large worlds</li><li><a href="open-worlds.html">World Partition and PCG</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="tuning-a-server.html">Tuning a server</a></li><li><a href="performance.html">Performance</a></li><li class="nav-section">Help</li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="reference.html">Reference</a></li></ul></nav>
+<main>
+<article>
+<h1 id="your-first-swappable-mesh">Your first swappable mesh</h1>
+<p>In this page, you make a tree that the player can cut down in three hits. It works in single player and in multiplayer.</p>
+<p>You need a project that is <a href="installation.html">ready</a>, a static mesh of a tree, and a character: the <strong>Third Person</strong> template is fine.</p>
+<div class="callout callout-tip"><p class="callout-title">Tip</p><p>The <a href="example.html">example level</a> of the plugin contains a more complete version, with a text on the screen, a stump and a growth animation.</p></div>
+<h2 id="1-make-the-mesh-swappable">1. Make the mesh swappable<a class="anchor" href="#1-make-the-mesh-swappable" aria-label="Link to this section">#</a></h2>
+<p>In the Content Browser, right-click your tree and choose <strong>Make Swappable</strong>. The plugin creates the actor <code>BP_Tree</code> and adds it to the table of the swappable meshes.</p>
+<p>Then paint some trees with the Foliage mode. If the brush paints nothing, the floor is Movable: set its <strong>Mobility</strong> to <strong>Static</strong> (<a href="placing-meshes.html#foliage">why</a>). Painted foliage has no collision by default: open the <a href="setup-wizard.html#collision">setup wizard</a> and click <strong>Fix</strong> on the line <strong>The collision of the meshes</strong>, or select a <a href="placing-meshes.html#foliage">collision preset</a> in the Foliage Type.</p>
+<h2 id="actor">2. Cut the tree down<a class="anchor" href="#actor" aria-label="Link to this section">#</a></h2>
+<p>Open <code>BP_Tree</code>. It is an ordinary actor: do what you want in it. Add an integer variable <strong>Hits Left</strong> with the default value 3, then these nodes:</p>
+<figure><img src="images/first-swappable-mesh-01.webp" alt="Each hit removes one, and the last one destroys the actor" loading="lazy"><figcaption>Each hit removes one, and the last one destroys the actor</figcaption></figure>
+<p><strong>Event AnyDamage</strong> runs on the server. When there are no more hits left, <strong>Destroy Actor</strong> makes the tree disappear for all the players: it is <a href="how-it-works.html#outcomes">collected</a>, and nothing else is needed.</p>
+<h2 id="player">3. Hit the tree<a class="anchor" href="#player" aria-label="Link to this section">#</a></h2>
+<p>If your game already has weapons or tools that apply damage, go to the next step. Otherwise, add a key to your Player Controller:</p>
+<figure><img src="images/first-swappable-mesh-02.webp" alt="The E key hits what stands in front of the character" loading="lazy"><figcaption>The E key hits what stands in front of the character</figcaption></figure>
+<ul><li><strong>Server Chop</strong> is a custom event whose <strong>Replicates</strong> is <strong>Run on Server</strong>: only the server may destroy an actor that all the players see.</li><li>The trace is done by the server, from the character, over 2 meters.</li></ul>
+<h2 id="4-play">4. Play<a class="anchor" href="#4-play" aria-label="Link to this section">#</a></h2>
+<p>Click <strong>Play</strong>, walk to a tree and press <strong>E</strong> three times: the tree disappears. Come back 30 seconds later: it has grown again, because the wizard gave <a href="respawn.html">respawn settings</a> to the actor.</p>
+<figure><img src="images/first-swappable-mesh-03.webp" alt="The tree next to the character is an actor, like all those around it" loading="lazy"><figcaption>The tree next to the character is an actor, like all those around it</figcaption></figure>
+<p>In the Outliner, you can see the actors <code>BP_Tree</code> appear and disappear while you walk.</p>
+<h2 id="reward">Give something to the player<a class="anchor" href="#reward" aria-label="Link to this section">#</a></h2>
+<p>You can add the wood to an inventory just before <strong>Destroy Actor</strong>. If your object can be destroyed in several ways, use the event <strong>On Actor Collected</strong> of its <strong>Mesh Respawn</strong> component instead: it runs once on the server when the actor is destroyed by your game, and not when it becomes a mesh again.</p>
+<figure><img src="images/first-swappable-mesh-04.webp" alt="On Actor Collected, in the actor of the tree" loading="lazy"><figcaption>On Actor Collected, in the actor of the tree</figcaption></figure>
+<h2 id="going-further">Going further<a class="anchor" href="#going-further" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="respawn.html">Collecting and respawning</a>: another delay, a stump, a growth animation.</li><li><a href="actor-state.html">Keeping the state of an actor</a>: a tree that was hit twice remembers it when the player comes back.</li><li><a href="save-load.html">Saving and loading</a>.</li></ul>
+</article>
+<footer class="pager"><a class="prev" href="setup-wizard.html"><span>Previous</span>Setup wizard</a><a class="next" href="example.html"><span>Next</span>The example level</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#1-make-the-mesh-swappable">1. Make the mesh swappable</a></li><li class="l2"><a href="#actor">2. Cut the tree down</a></li><li class="l2"><a href="#player">3. Hit the tree</a></li><li class="l2"><a href="#4-play">4. Play</a></li><li class="l2"><a href="#reward">Give something to the player</a></li><li class="l2"><a href="#going-further">Going further</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

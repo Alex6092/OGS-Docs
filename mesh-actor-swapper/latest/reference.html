@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference - Mesh Actor Swapper</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="reference" data-online="https://alex6092.github.io/OGS-Docs/mesh-actor-swapper/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Mesh Actor Swapper</a><span id="version" class="version">v1.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Setup wizard</a></li><li><a href="first-swappable-mesh.html">Your first swappable mesh</a></li><li><a href="example.html">The example level</a></li><li class="nav-section">Core concepts</li><li><a href="how-it-works.html">How it works</a></li><li><a href="placing-meshes.html">Ways to place the meshes</a></li><li><a href="swap-on-demand.html">Swapping on demand</a></li><li><a href="respawn.html">Collecting and respawning</a></li><li><a href="actor-state.html">Keeping the state of an actor</a></li><li><a href="save-load.html">Saving and loading</a></li><li class="nav-section">Large worlds</li><li><a href="open-worlds.html">World Partition and PCG</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="tuning-a-server.html">Tuning a server</a></li><li><a href="performance.html">Performance</a></li><li class="nav-section">Help</li><li><a href="troubleshooting.html">Troubleshooting</a></li><li class="active"><a href="reference.html">Reference</a><ul class="nav-sub"><li><a href="#components">Components</a></li><li><a href="#other-classes">Other classes</a></li><li><a href="#console">Project settings and console</a></li><li><a href="#cpp">Extending in C++</a></li></ul></li></ul></nav>
+<main>
+<article>
+<h1 id="reference">Reference</h1>
+<h2 id="components">Components<a class="anchor" href="#components" aria-label="Link to this section">#</a></h2>
+<h3 id="swapper">Mesh Actor Swapper<a class="anchor" href="#swapper" aria-label="Link to this section">#</a></h3>
+<p>On the <strong>Player Controller</strong>. C++: <code>UOGSMeshActorSwapperComponent</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Sphere Radius</strong></td><td>500</td><td>Distance of the search around the pawn, in centimeters</td></tr><tr><td><strong>Collision Channels</strong></td><td>WorldStatic, WorldDynamic</td><td>Object types that are searched</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Set Sphere Radius</strong></td><td><a href="how-it-works.html#distance">Changes the distance</a> during the game, on the server</td></tr><tr><td><strong>Get Swappable Meshes Nearby</strong></td><td>The meshes that can become actors around the player, to <a href="how-it-works.html#nearby">show a dot on them</a>. On the machine of the player</td></tr></tbody></table></div>
+<h3 id="manager">Mesh Actor Swapper Manager<a class="anchor" href="#manager" aria-label="Link to this section">#</a></h3>
+<p>On the <strong>Game State</strong>. C++: <code>UOGSMeshActorSwapperManagerComponent</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Swapping Data Table</strong></td><td>The <a href="installation.html#table">table</a> of the meshes and their actors</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Swap Mesh from Hit</strong></td><td><a href="swap-on-demand.html#hit">Turns the object that was hit into its actor</a>, at any distance, and returns it</td></tr><tr><td><strong>Swap Meshes in Radius</strong></td><td><a href="swap-on-demand.html#radius">Same thing for everything around a point</a>, the nearest first</td></tr><tr><td><strong>Respawn Meshes in Radius</strong></td><td><a href="respawn.html#on-demand">Brings back the collected objects</a> of an area</td></tr><tr><td><strong>Respawn All Meshes</strong></td><td>Brings back all those of the level</td></tr><tr><td><strong>Mesh Actor Swapper Save Level State</strong></td><td><a href="save-load.html">Saves</a> the level in a slot</td></tr><tr><td><strong>Mesh Actor Swapper Load Level State</strong></td><td>Loads it</td></tr><tr><td><strong>Mesh Actor Swapper Get Level State</strong></td><td>Returns the state of the level as bytes, for <a href="save-load.html#own-save">your own save</a></td></tr><tr><td><strong>Mesh Actor Swapper Apply Level State</strong></td><td>Gives it back</td></tr><tr><td><strong>Unregister Entity</strong></td><td><a href="how-it-works.html#unregister">Stops the swaps</a> around a player</td></tr><tr><td><strong>Register Entity</strong></td><td>Starts them again</td></tr><tr><td><strong>Any Actor Overlaps</strong></td><td>True when a player is close enough to a swapped actor to keep it as an actor</td></tr></tbody></table></div>
+<p>Call them on the server. <strong>Get Mesh Actor Swapper Manager</strong> returns this component from any Blueprint.</p>
+<h3 id="respawn">Mesh Respawn<a class="anchor" href="#respawn" aria-label="Link to this section">#</a></h3>
+<p>On each <strong>actor</strong> of the table. C++: <code>UOGS_MAS_RespawnComponent</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Respawn Settings</strong></td><td>The <a href="respawn.html#settings">settings</a>, a data asset</td></tr><tr><td><strong>On Actor Collected</strong></td><td>Event, on the server: the actor was destroyed by your game</td></tr><tr><td><strong>On Inactivity Delay Expired</strong></td><td>Event, on the server: it is about to check whether a player is close</td></tr><tr><td><strong>Restart Inactivity Timer</strong></td><td>Function: gives the actor more time before the next check</td></tr></tbody></table></div>
+<h2 id="other-classes">Other classes<a class="anchor" href="#other-classes" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Class</th><th>What it is</th></tr></thead><tbody><tr><td><strong>Mesh Actor Swap Entry</strong></td><td>The row of the table: <strong>Mesh to Swap</strong>, <strong>Actor to Spawn</strong>, and the optional <a href="how-it-works.html#max-player-speed"><strong>Max Player Speed</strong></a></td></tr><tr><td><strong>Mesh Respawn Settings</strong></td><td>The data asset of the <a href="respawn.html#settings">respawn settings</a></td></tr><tr><td><strong>OGS_MAS_RespawnPlaceholderActor</strong></td><td>The parent of your <a href="respawn.html#placeholder">placeholders</a></td></tr><tr><td><strong>OGS MAS Swap State Persistence</strong></td><td>The interface that <a href="actor-state.html">keeps the state</a> of an actor</td></tr><tr><td><strong>Capture Actor Save Game State</strong>, <strong>Apply Actor Save Game State</strong></td><td>Functions that <a href="actor-state.html#library">read and write the SaveGame variables</a> of an actor</td></tr></tbody></table></div>
+<h2 id="console">Project settings and console<a class="anchor" href="#console" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Project Settings &gt; Plugins &gt; OGS - Mesh Actor Swapper &gt; Swapped Actor Tag</strong></td><td><code>swapped</code></td><td>The <a href="how-it-works.html#tag">tag</a> of the swapped actors</td></tr><tr><td><code>OGS.MAS.MaxMsPerFrame</code></td><td>2</td><td>Time used in each frame, in milliseconds: see <a href="performance.html#budget">Performance</a></td></tr><tr><td><code>OGS.MAS.Stats 1</code></td><td>0</td><td>Writes in the log, every second, what the plugin does: players, actors, swaps, meshes that wait, and the time of the server. <code>0</code> stops. On the server. In a Shipping build, the log is off by default</td></tr><tr><td><code>OGS.MAS.TestRun 100</code></td><td>0</td><td>The local player runs by itself within 100 meters, to test a server with several players. <code>0</code> stops. Not in a Shipping build</td></tr><tr><td><code>OGS.MAS.Docs</code></td><td></td><td>Opens this documentation in the editor</td></tr></tbody></table></div>
+<h2 id="cpp">Extending in C++<a class="anchor" href="#cpp" aria-label="Link to this section">#</a></h2>
+<p>Add <code>OGSMeshActorSwapper</code> to the dependencies of your module.</p>
+<ul><li><strong>Choose which meshes a player can swap</strong>: inherit from <code>UOGSMeshActorSwapperComponent</code> and override <code>GetOverlappedStaticMeshesAndSwappedActors</code>. Call the parent, then remove what this player must not swap: the ore that they can't mine yet, for example. Keep it fast, as it runs several times per second for each player.</li><li><strong>Decide for each mesh</strong>: inherit from <code>UOGSMeshActorSwapperManagerComponent</code> and override <code>SwapInstance</code> (foliage, instances, PCG) and <code>SwapStaticMeshActor</code>. Don't call the parent to leave the mesh as it is.</li><li><strong>Bring a mesh back yourself</strong>: <code>RequestUnswap(Actor)</code>, on the manager, replaces an actor with its mesh as soon as there is time for it, unless a player is close. <code>UnswapActor(Actor)</code> does it at once, in all cases.</li></ul>
+<pre><code class="language-cpp">// The meshes stay meshes during the night.
+AActor* UMySwapperManagerComponent::SwapInstance(const FMeshActorInstancedFoliageDataCache&amp; Entry, const FMeshActorSwapEntry&amp; SwapEntry)
+{
+    return bIsNight ? nullptr : Super::SwapInstance(Entry, SwapEntry);
+}</code></pre>
+</article>
+<footer class="pager"><a class="prev" href="troubleshooting.html"><span>Previous</span>Troubleshooting</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#components">Components</a></li><li class="l3"><a href="#swapper">Mesh Actor Swapper</a></li><li class="l3"><a href="#manager">Mesh Actor Swapper Manager</a></li><li class="l3"><a href="#respawn">Mesh Respawn</a></li><li class="l2"><a href="#other-classes">Other classes</a></li><li class="l2"><a href="#console">Project settings and console</a></li><li class="l2"><a href="#cpp">Extending in C++</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

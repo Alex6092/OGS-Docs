@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping the state of an actor - Mesh Actor Swapper</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="actor-state" data-online="https://alex6092.github.io/OGS-Docs/mesh-actor-swapper/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Mesh Actor Swapper</a><span id="version" class="version">v1.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Setup wizard</a></li><li><a href="first-swappable-mesh.html">Your first swappable mesh</a></li><li><a href="example.html">The example level</a></li><li class="nav-section">Core concepts</li><li><a href="how-it-works.html">How it works</a></li><li><a href="placing-meshes.html">Ways to place the meshes</a></li><li><a href="swap-on-demand.html">Swapping on demand</a></li><li><a href="respawn.html">Collecting and respawning</a></li><li class="active"><a href="actor-state.html">Keeping the state of an actor</a><ul class="nav-sub"><li><a href="#1-choose-what-to-keep">1. Choose what to keep</a></li><li><a href="#2-add-the-interface">2. Add the interface</a></li><li><a href="#events">3. Update what the player sees</a></li><li><a href="#library">In your own code</a></li></ul></li><li><a href="save-load.html">Saving and loading</a></li><li class="nav-section">Large worlds</li><li><a href="open-worlds.html">World Partition and PCG</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="tuning-a-server.html">Tuning a server</a></li><li><a href="performance.html">Performance</a></li><li class="nav-section">Help</li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="reference.html">Reference</a></li></ul></nav>
+<main>
+<article>
+<h1 id="keeping-the-state-of-an-actor">Keeping the state of an actor</h1>
+<p>When the players leave, an actor becomes a mesh again, and a new actor is spawned when they come back. By default this new actor is a fresh one: a tree hit twice needs three hits again.</p>
+<p>To keep its state:</p>
+<h2 id="1-choose-what-to-keep">1. Choose what to keep<a class="anchor" href="#1-choose-what-to-keep" aria-label="Link to this section">#</a></h2>
+<p>In the actor, select each variable to keep and tick <strong>SaveGame</strong>, in the <strong>Advanced</strong> section of its details. The variables of its components are kept too when they have <strong>SaveGame</strong>.</p>
+<figure><img src="images/actor-state-01.webp" alt="The SaveGame option of a variable" loading="lazy"><figcaption>The SaveGame option of a variable</figcaption></figure>
+<h2 id="2-add-the-interface">2. Add the interface<a class="anchor" href="#2-add-the-interface" aria-label="Link to this section">#</a></h2>
+<p>In <strong>Class Settings &gt; Interfaces</strong>, add <strong>OGS MAS Swap State Persistence</strong>.</p>
+<figure><img src="images/actor-state-02.webp" alt="The interface, in the Class Settings" loading="lazy"><figcaption>The interface, in the Class Settings</figcaption></figure>
+<p>That's all. The state is taken when the actor becomes a mesh, and given back to the next one. It is also written in the <a href="save-load.html">saves</a>.</p>
+<ul><li>A <strong>collected</strong> object keeps nothing: when it comes back, it is a fresh one.</li><li>An actor in which nothing has changed leaves nothing in the save. There is one exception: when your actors do not all start with the same values, such as a random number of fruits, the plugin keeps the values of every object that a player has been close to. Tick <strong>SaveGame</strong> only for what you need.</li></ul>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>Do your actors draw something <strong>rare</strong> when they appear, such as one golden apple tree in twenty? The plugin needs to see a different one before it knows that they are not all the same. Until then, an ordinary tree that nobody has touched leaves nothing, and the draw happens again at the next visit. To make the first draw final, add a boolean variable with <strong>SaveGame</strong> ticked, and set it to true in <strong>On Pre Unswap State Save</strong>: every tree is then remembered as it is.</p></div>
+<h2 id="events">3. Update what the player sees<a class="anchor" href="#events" aria-label="Link to this section">#</a></h2>
+<p>The interface has two events, that run on the server. Both are optional.</p>
+<div class="table-wrap"><table><thead><tr><th>Event</th><th>Use it to</th></tr></thead><tbody><tr><td><strong>On Pre Unswap State Save</strong></td><td>Write in your <strong>SaveGame</strong> variables what is not there yet: the time left of a timer, for example.</td></tr><tr><td><strong>On Post Reswap State Restore</strong></td><td>Apply the variables that have just come back: change a material, start a timer again.</td></tr></tbody></table></div>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>In multiplayer, the state is given back <strong>on the server</strong>. As for any actor, set the variables that the players must know to <strong>Replicated</strong>, or to <strong>RepNotify</strong> to update what they see.</p></div>
+<h2 id="library">In your own code<a class="anchor" href="#library" aria-label="Link to this section">#</a></h2>
+<p>Two functions do this work, and you can use them with any actor: <strong>Capture Actor Save Game State</strong> returns the <strong>SaveGame</strong> variables of an actor and of its components as an array of bytes, and <strong>Apply Actor Save Game State</strong> writes them back.</p>
+</article>
+<footer class="pager"><a class="prev" href="respawn.html"><span>Previous</span>Collecting and respawning</a><a class="next" href="save-load.html"><span>Next</span>Saving and loading</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#1-choose-what-to-keep">1. Choose what to keep</a></li><li class="l2"><a href="#2-add-the-interface">2. Add the interface</a></li><li class="l2"><a href="#events">3. Update what the player sees</a></li><li class="l2"><a href="#library">In your own code</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

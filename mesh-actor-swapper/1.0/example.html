@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The example level - Mesh Actor Swapper</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="example" data-online="https://alex6092.github.io/OGS-Docs/mesh-actor-swapper/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Mesh Actor Swapper</a><span id="version" class="version">v1.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Setup wizard</a></li><li><a href="first-swappable-mesh.html">Your first swappable mesh</a></li><li class="active"><a href="example.html">The example level</a><ul class="nav-sub"><li><a href="#content">How it is made</a></li></ul></li><li class="nav-section">Core concepts</li><li><a href="how-it-works.html">How it works</a></li><li><a href="placing-meshes.html">Ways to place the meshes</a></li><li><a href="swap-on-demand.html">Swapping on demand</a></li><li><a href="respawn.html">Collecting and respawning</a></li><li><a href="actor-state.html">Keeping the state of an actor</a></li><li><a href="save-load.html">Saving and loading</a></li><li class="nav-section">Large worlds</li><li><a href="open-worlds.html">World Partition and PCG</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="tuning-a-server.html">Tuning a server</a></li><li><a href="performance.html">Performance</a></li><li class="nav-section">Help</li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="reference.html">Reference</a></li></ul></nav>
+<main>
+<article>
+<h1 id="the-example-level">The example level</h1>
+<p>The plugin contains a small forest that is ready to play. Nothing to set up, and nothing changes in your project.</p>
+<p>Click <strong>OGS MAS &gt; Open the Example Level</strong> in the main toolbar, then <strong>Play</strong>. You can also open <code>L_MAS_Example</code> in the folder <code>Plugins/OGS - Mesh Actor Swapper Content/Example</code> of the Content Browser: turn on <strong>Show Plugin Content</strong> in its settings.</p>
+<figure><img src="images/example-01.webp" alt="Looking at a tree of the example: three hits to go" loading="lazy"><figcaption>Looking at a tree of the example: three hits to go</figcaption></figure>
+<p>2,200 trees, rocks and bushes are painted with the Foliage mode. The text at the top left counts the ones that are actors at the moment.</p>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td>WASD, ZQSD or arrows</td><td>Move</td></tr><tr><td>Space</td><td>Jump</td></tr><tr><td><strong>E</strong> or left click</td><td>Harvest what you look at</td></tr><tr><td><strong>H</strong></td><td>Hide or show the orange color of the actors. It is on when the game starts, to show which meshes were replaced</td></tr><tr><td><strong>K</strong> / <strong>L</strong></td><td>Save / load, for the player who hosts the game</td></tr></tbody></table></div>
+<p>A gamepad works too.</p>
+<ul><li>A <strong>tree</strong> falls after 3 hits, leaves a stump, and grows again after 20 seconds.</li><li>A <strong>berry bush</strong> is picked in one hit, and comes back after 10 seconds.</li><li>A <strong>rock</strong> breaks after 4 hits, and never comes back.</li></ul>
+<figure><img src="images/example-02.webp" alt="A felled tree leaves a stump until it grows again" loading="lazy"><figcaption>A felled tree leaves a stump until it grows again</figcaption></figure>
+<p>Hit a tree once, walk away, then come back: it still needs two hits. To see the multiplayer, choose <strong>Net Mode &gt; Play As Client</strong> and two players in the options of the <strong>Play</strong> button.</p>
+<h2 id="content">How it is made<a class="anchor" href="#content" aria-label="Link to this section">#</a></h2>
+<p>Each Blueprint is commented. Open them to see how a complete object is made.</p>
+<div class="table-wrap"><table><thead><tr><th>Asset</th><th>What it shows</th></tr></thead><tbody><tr><td><code>BP_MAS_Harvestable</code></td><td>The parent of the three objects: the hits, the harvest and the <a href="actor-state.html">kept state</a></td></tr><tr><td><code>BP_MAS_Tree</code>, <code>BP_MAS_Rock</code>, <code>BP_MAS_BerryBush</code></td><td>Its children: only a mesh, a number of hits and respawn settings</td></tr><tr><td><code>BP_MAS_TreePlaceholder</code></td><td>The <a href="respawn.html#placeholder">stump</a></td></tr><tr><td><code>BP_MAS_ExamplePlayerController</code></td><td>The Mesh Actor Swapper component, the harvest checked by the server, saving and loading</td></tr><tr><td><code>BP_MAS_ExampleGameState</code></td><td>The manager component and its table</td></tr><tr><td><code>DT_MAS_Example</code></td><td>The <a href="installation.html#table">table</a></td></tr><tr><td><code>DA_MAS_Tree</code>, <code>DA_MAS_BerryBush</code>, <code>DA_MAS_Rock</code></td><td>The <a href="respawn.html#settings">respawn settings</a></td></tr></tbody></table></div>
+<div class="callout callout-tip"><p class="callout-title">Tip</p><p>Don't change the example itself: it is replaced when you update the plugin. Start your own game with the <a href="setup-wizard.html">setup wizard</a>, and keep the Blueprints of the example open next to yours: their nodes can be copied and pasted. A copy of the whole folder is not a good start: the copied Blueprints and table would still use the ones of the plugin.</p></div>
+</article>
+<footer class="pager"><a class="prev" href="first-swappable-mesh.html"><span>Previous</span>Your first swappable mesh</a><a class="next" href="how-it-works.html"><span>Next</span>How it works</a></footer>
+</main>
+
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

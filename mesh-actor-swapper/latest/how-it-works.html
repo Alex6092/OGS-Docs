@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works - Mesh Actor Swapper</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="how-it-works" data-online="https://alex6092.github.io/OGS-Docs/mesh-actor-swapper/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Mesh Actor Swapper</a><span id="version" class="version">v1.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Setup wizard</a></li><li><a href="first-swappable-mesh.html">Your first swappable mesh</a></li><li><a href="example.html">The example level</a></li><li class="nav-section">Core concepts</li><li class="active"><a href="how-it-works.html">How it works</a><ul class="nav-sub"><li><a href="#from-mesh-to-actor-and-back">From mesh to actor, and back</a></li><li><a href="#outcomes">What happens to the actor</a></li><li><a href="#places">The plugin remembers places</a></li><li><a href="#distance">Choosing the distance</a></li><li><a href="#tag">The &quot;swapped&quot; tag</a></li><li><a href="#unregister">Stopping the swaps for a player</a></li></ul></li><li><a href="placing-meshes.html">Ways to place the meshes</a></li><li><a href="swap-on-demand.html">Swapping on demand</a></li><li><a href="respawn.html">Collecting and respawning</a></li><li><a href="actor-state.html">Keeping the state of an actor</a></li><li><a href="save-load.html">Saving and loading</a></li><li class="nav-section">Large worlds</li><li><a href="open-worlds.html">World Partition and PCG</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="tuning-a-server.html">Tuning a server</a></li><li><a href="performance.html">Performance</a></li><li class="nav-section">Help</li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="reference.html">Reference</a></li></ul></nav>
+<main>
+<article>
+<h1 id="how-it-works">How it works</h1>
+<h2 id="from-mesh-to-actor-and-back">From mesh to actor, and back<a class="anchor" href="#from-mesh-to-actor-and-back" aria-label="Link to this section">#</a></h2>
+<ol><li>The <strong>Mesh Actor Swapper</strong> component of each Player Controller defines a sphere around the pawn of the player.</li><li>The <strong>Mesh Actor Swapper Manager</strong> component of the Game State searches these spheres, five times per second. It keeps the meshes that are in your <a href="installation.html#table">table</a>.</li><li>The nearest ones become actors first. The mesh is hidden, and the actor of the table is spawned with the same position, rotation and scale, and the same <a href="placing-meshes.html#look">materials</a>.</li><li>When no player is close anymore, the <strong>Mesh Respawn</strong> component of the actor asks for the mesh to come back.</li></ol>
+<p>The work is spread over several frames, so that running through a dense forest does not cause hitches. See <a href="performance.html">Performance</a>.</p>
+<p>Everything is decided on the <strong>server</strong>: two players next to the same tree share one actor.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>The meshes are searched with a physics query. A mesh without collision is never found: see <a href="placing-meshes.html#collision">Ways to place the meshes</a>.</p></div>
+<h2 id="outcomes">What happens to the actor<a class="anchor" href="#outcomes" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>What happens</th><th>Result</th></tr></thead><tbody><tr><td>The players leave</td><td>The actor becomes a mesh again.</td></tr><tr><td>You destroy the actor (<strong>Destroy Actor</strong>, on the server)</td><td>The object is <strong>collected</strong>: the mesh stays hidden. It can <a href="respawn.html">come back later</a>.</td></tr><tr><td>The actor was moved, then the players leave</td><td>The mesh comes back where the actor stands.</td></tr><tr><td>The players leave, then come back</td><td>A new actor is spawned. It is a fresh one, unless you <a href="actor-state.html">keep its state</a>.</td></tr></tbody></table></div>
+<p>So <strong>collecting an object is just destroying its actor</strong>. You don't have to call a function of the plugin.</p>
+<h2 id="places">The plugin remembers places<a class="anchor" href="#places" aria-label="Link to this section">#</a></h2>
+<p>An instanced mesh is only a number in a list, and this number changes each time a World Partition cell is loaded or a PCG graph is generated again. The plugin remembers a <strong>place</strong> instead: a mesh, and the position where your level put it, with a precision of one centimeter.</p>
+<p>This is why a tree that was cut down does not reappear when its cell is unloaded and loaded again. It also means that if you move a tree in the editor, its place is a new one: an old save does not hide it.</p>
+<h2 id="distance">Choosing the distance<a class="anchor" href="#distance" aria-label="Link to this section">#</a></h2>
+<p><strong>Sphere Radius</strong>, in the component of the Player Controller, is the distance of the search around the pawn: 500 (5 meters) by default.</p>
+<ul><li>It must be <strong>larger than the distance at which the player interacts</strong>, with some margin for the speed: a mesh becomes an actor a few tenths of a second after it enters the sphere.</li><li>A larger radius means more actors at the same time. Doubling it multiplies their number by four on flat ground.</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Your game</th><th>A good start</th></tr></thead><tbody><tr><td>First or third person, on foot</td><td>500 to 800</td></tr><tr><td>Tools with a long reach, fast characters</td><td>1000 to 1500</td></tr></tbody></table></div>
+<div class="callout callout-tip"><p class="callout-title">Tip</p><p>If your player hits the objects with a weapon that shoots far, don't enlarge the radius: swap the object that was hit, with <a href="swap-on-demand.html#hit">one function</a>.</p></div>
+<h3 id="moving">While the player moves<a class="anchor" href="#moving" aria-label="Link to this section">#</a></h3>
+<p>The search adapts to the speed of the player, without any setting:</p>
+<ul><li><strong>What is in front comes first.</strong> The meshes are swapped in the order of their distance to a point a little ahead of the player, and not to the player. Standing still, the nearest ones come first.</li><li><strong>The search gets narrower on the sides.</strong> It is a full circle when the player stands still, and keeps only 60 % of the radius on each side when they cross the radius in one second or less: with 5 meters, that is 3 meters on each side at 5 m/s. It keeps its whole length in front and behind.</li></ul>
+<p>Without this, a running player would turn many objects into actors for nothing: they would be far behind before anyone could use them.</p>
+<div class="callout callout-warning"><p class="callout-title">Warning</p><p>A player who runs can't use an object that is too far <strong>on the side</strong>: it is still a mesh. It becomes an actor when they slow down or turn to it. If your players interact while they run, choose a <strong>Sphere Radius</strong> of at least 1.7 times the distance of the interaction.</p></div>
+<ul><li><strong>What is behind becomes a mesh again sooner.</strong> An actor that a player leaves behind normally waits for its next <a href="respawn.html#presence">check</a>, up to 3 seconds. Behind a player who runs, it only waits a tenth of this time, <strong>if nothing happened to it</strong>: see <a href="respawn.html#untouched">Untouched actors</a>.</li></ul>
+<h3 id="max-player-speed">Objects that are only used when the player slows down<a class="anchor" href="#max-player-speed" aria-label="Link to this section">#</a></h3>
+<p>In many games, the player must stop, or almost, to cut a tree or open a chest. Turning these objects into actors around a player who runs is then useless work for the server. Tell the plugin, in the <a href="installation.html#table">table</a>: <strong>Max Player Speed</strong> is the speed above which the mesh of this row does not become an actor.</p>
+<div class="table-wrap"><table><thead><tr><th>The object</th><th>Max Player Speed</th></tr></thead><tbody><tr><td>Can be picked up while running</td><td><strong>0</strong>: no limit, the default</td></tr><tr><td>Needs the player to walk or to stop</td><td>A little more than the walking speed: 250 for a character who walks at 200 cm/s</td></tr></tbody></table></div>
+<ul><li>The setting belongs to each mesh: the flowers can be picked while running, and the trees not.</li><li>When the player slows down, the mesh becomes an actor at the next search, about 0.2 seconds later.</li><li>An actor that is already there stays: only the new swaps are concerned.</li><li><a href="swap-on-demand.html">Swap on demand</a> ignores this limit.</li></ul>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>A message such as "Press E" shown by the actor only appears once the player has slowed down. To show earlier that there is something to use, see <a href="#nearby">Showing what can be used</a>.</p></div>
+<h3 id="nearby">Showing what can be used<a class="anchor" href="#nearby" aria-label="Link to this section">#</a></h3>
+<p>A mesh can't show anything by itself. If your game puts a dot on the objects that can be used, the machine of the player can ask for the meshes around it: <strong>Get Swappable Meshes Nearby</strong>, on the <strong>Mesh Actor Swapper</strong> component of the Player Controller.</p>
+<ol><li>In the widget that draws the dots, call it a few times per second, with a timer. Choose the <strong>Radius</strong>, which can be larger than the one of the swaps.</li><li>For each result, draw your dot at <strong>Center</strong>, with <strong>Project World Location to Widget Position</strong>. <strong>Actor Class</strong> tells you which kind of object it is.</li><li>When a mesh becomes an actor, it leaves the list: its dot disappears, and the actor shows its own message.</li></ol>
+<p>This is optional. The function only works when you call it, on the machine that calls it: it asks nothing of the server and swaps nothing. A collected object is not in the list.</p>
+<h3 id="change-radius">Changing it during the game<a class="anchor" href="#change-radius" aria-label="Link to this section">#</a></h3>
+<p>The radius can change <strong>during the game</strong>, for example when the player gets on a horse or in a vehicle: call <strong>Set Sphere Radius</strong> on the component of the Player Controller, on the server.</p>
+<p><strong>Collision Channels</strong> lists the object types that are searched: <strong>WorldStatic</strong> and <strong>WorldDynamic</strong> by default. Add yours if your meshes use a custom object type.</p>
+<h2 id="tag">The "swapped" tag<a class="anchor" href="#tag" aria-label="Link to this section">#</a></h2>
+<p>Each actor spawned by the plugin has the tag <code>swapped</code>. Use it to know whether an actor was a mesh. If you remove it from an actor, the plugin stops managing this actor: it will not become a mesh again, and its mesh stays hidden. Do it for an object that the player carries away for good, for example. This actor is now yours: the plugin does not write it in the <a href="save-load.html">saves</a>, and does not destroy it when a save is loaded.</p>
+<p>You can change the name of the tag in <strong>Project Settings &gt; Plugins &gt; OGS - Mesh Actor Swapper</strong>.</p>
+<h2 id="unregister">Stopping the swaps for a player<a class="anchor" href="#unregister" aria-label="Link to this section">#</a></h2>
+<p>Call <strong>Unregister Entity</strong> on the manager, on the server, with the Mesh Actor Swapper component of the player: the meshes around them are not swapped anymore, for example while they fly over the world. <strong>Register Entity</strong> starts again. For a spectator, you can call it as soon as the player joins, in <strong>Event OnPostLogin</strong> of the Game Mode. It holds as long as the player keeps the same Player Controller: if your game gives them another one, call it again.</p>
+</article>
+<footer class="pager"><a class="prev" href="example.html"><span>Previous</span>The example level</a><a class="next" href="placing-meshes.html"><span>Next</span>Ways to place the meshes</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#from-mesh-to-actor-and-back">From mesh to actor, and back</a></li><li class="l2"><a href="#outcomes">What happens to the actor</a></li><li class="l2"><a href="#places">The plugin remembers places</a></li><li class="l2"><a href="#distance">Choosing the distance</a></li><li class="l3"><a href="#moving">While the player moves</a></li><li class="l3"><a href="#max-player-speed">Objects that are only used when the player slows down</a></li><li class="l3"><a href="#nearby">Showing what can be used</a></li><li class="l3"><a href="#change-radius">Changing it during the game</a></li><li class="l2"><a href="#tag">The &quot;swapped&quot; tag</a></li><li class="l2"><a href="#unregister">Stopping the swaps for a player</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

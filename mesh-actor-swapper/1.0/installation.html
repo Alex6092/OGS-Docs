@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation - Mesh Actor Swapper</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="installation" data-online="https://alex6092.github.io/OGS-Docs/mesh-actor-swapper/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Mesh Actor Swapper</a><span id="version" class="version">v1.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li class="active"><a href="installation.html">Installation</a><ul class="nav-sub"><li><a href="#1-enable-the-plugin">1. Enable the plugin</a></li><li><a href="#2-prepare-your-project">2. Prepare your project</a></li><li><a href="#doing-it-by-hand">Doing it by hand</a></li></ul></li><li><a href="setup-wizard.html">Setup wizard</a></li><li><a href="first-swappable-mesh.html">Your first swappable mesh</a></li><li><a href="example.html">The example level</a></li><li class="nav-section">Core concepts</li><li><a href="how-it-works.html">How it works</a></li><li><a href="placing-meshes.html">Ways to place the meshes</a></li><li><a href="swap-on-demand.html">Swapping on demand</a></li><li><a href="respawn.html">Collecting and respawning</a></li><li><a href="actor-state.html">Keeping the state of an actor</a></li><li><a href="save-load.html">Saving and loading</a></li><li class="nav-section">Large worlds</li><li><a href="open-worlds.html">World Partition and PCG</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="tuning-a-server.html">Tuning a server</a></li><li><a href="performance.html">Performance</a></li><li class="nav-section">Help</li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="reference.html">Reference</a></li></ul></nav>
+<main>
+<article>
+<h1 id="installation">Installation</h1>
+<h2 id="1-enable-the-plugin">1. Enable the plugin<a class="anchor" href="#1-enable-the-plugin" aria-label="Link to this section">#</a></h2>
+<p>Go to <strong>Edit &gt; Plugins</strong>, search for <em>Mesh Actor Swapper</em>, enable it and restart the editor. The plugin only needs <strong>Enhanced Input</strong>, a plugin of the engine that Unreal enables with it, for the keys of its example level.</p>
+<h2 id="2-prepare-your-project">2. Prepare your project<a class="anchor" href="#2-prepare-your-project" aria-label="Link to this section">#</a></h2>
+<p>Open <strong>Tools &gt; Mesh Actor Swapper Setup…</strong> and click <strong>Fix All</strong>: the <a href="setup-wizard.html">setup wizard</a> does everything that this page describes. You can then go to <a href="first-swappable-mesh.html">Your first swappable mesh</a>.</p>
+<div class="callout callout-tip"><p class="callout-title">Tip</p><p>Want to see the result first? Click <strong>OGS MAS &gt; Open the Example Level</strong> in the main toolbar, then <strong>Play</strong>. The <a href="example.html">example level</a> does not need any setup, and does not change your project.</p></div>
+<h2 id="doing-it-by-hand">Doing it by hand<a class="anchor" href="#doing-it-by-hand" aria-label="Link to this section">#</a></h2>
+<p>Do these steps yourself if your classes are in C++, or if you want to know what the wizard does.</p>
+<h3 id="player-controller">The Player Controller<a class="anchor" href="#player-controller" aria-label="Link to this section">#</a></h3>
+<p>Add the <strong>Mesh Actor Swapper</strong> component to the Player Controller of your game. It looks for the meshes around the pawn of this player.</p>
+<p><strong>Sphere Radius</strong> is the distance of the search, in centimeters (500 by default). It must be larger than the distance at which your player can interact: see <a href="how-it-works.html#distance">Choosing the distance</a>.</p>
+<h3 id="game-state">The Game State<a class="anchor" href="#game-state" aria-label="Link to this section">#</a></h3>
+<p>Add the <strong>Mesh Actor Swapper Manager</strong> component to the Game State of your game. It replaces the meshes on the server. If your Game Mode uses the Game State of the engine, create a Blueprint child of <strong>Game State Base</strong> (or of <strong>Game State</strong> if your Game Mode is a child of <strong>Game Mode</strong>), and select it in your Game Mode.</p>
+<h3 id="table">The table<a class="anchor" href="#table" aria-label="Link to this section">#</a></h3>
+<ol><li>In the Content Browser, choose <strong>Add &gt; Miscellaneous &gt; Data Table</strong>, and the row structure <strong>Mesh Actor Swap Entry</strong>.</li><li>Add one row per mesh: <strong>Mesh to Swap</strong> is the static mesh, <strong>Actor to Spawn</strong> is the actor that replaces it.</li><li>Select this table in the <strong>Swapping Data Table</strong> of the manager component.</li></ol>
+<figure><img src="images/installation-01.webp" alt="A table with three meshes" loading="lazy"><figcaption>A table with three meshes</figcaption></figure>
+<h3 id="actors">The actors<a class="anchor" href="#actors" aria-label="Link to this section">#</a></h3>
+<p>Each actor of the table needs:</p>
+<ul><li>a Static Mesh component with the same mesh, as its <strong>root</strong>: the actor then stands exactly where the mesh was;</li><li>the <strong>Mesh Respawn</strong> component: without it, the actor never becomes a mesh again;</li><li><strong>Replicates</strong>, in the Class Defaults, for a multiplayer game.</li></ul>
+<figure><img src="images/installation-02.webp" alt="The actor of a tree, with its Mesh Respawn component" loading="lazy"><figcaption>The actor of a tree, with its Mesh Respawn component</figcaption></figure>
+<h3 id="collision">The collision<a class="anchor" href="#collision" aria-label="Link to this section">#</a></h3>
+<p>The search is a physics query: a mesh without collision can't be found. Two things are needed:</p>
+<ul><li>a <strong>simple collision</strong> in the static mesh (Static Mesh editor, <strong>Collision</strong> menu);</li><li>a <strong>collision preset</strong> other than <strong>NoCollision</strong> where the mesh is placed. Painted foliage has none by default: select <strong>OverlapAll</strong> in the Foliage Type for plants that the player walks through, <strong>BlockAll</strong> for trees and rocks.</li></ul>
+<p>See <a href="placing-meshes.html">Ways to place the meshes</a> for the other cases.</p>
+</article>
+<footer class="pager"><a class="prev" href="index.html"><span>Previous</span>Mesh Actor Swapper</a><a class="next" href="setup-wizard.html"><span>Next</span>Setup wizard</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#1-enable-the-plugin">1. Enable the plugin</a></li><li class="l2"><a href="#2-prepare-your-project">2. Prepare your project</a></li><li class="l2"><a href="#doing-it-by-hand">Doing it by hand</a></li><li class="l3"><a href="#player-controller">The Player Controller</a></li><li class="l3"><a href="#game-state">The Game State</a></li><li class="l3"><a href="#table">The table</a></li><li class="l3"><a href="#actors">The actors</a></li><li class="l3"><a href="#collision">The collision</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

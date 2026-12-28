@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saving and loading - Mesh Actor Swapper</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="save-load" data-online="https://alex6092.github.io/OGS-Docs/mesh-actor-swapper/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Mesh Actor Swapper</a><span id="version" class="version">v1.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Setup wizard</a></li><li><a href="first-swappable-mesh.html">Your first swappable mesh</a></li><li><a href="example.html">The example level</a></li><li class="nav-section">Core concepts</li><li><a href="how-it-works.html">How it works</a></li><li><a href="placing-meshes.html">Ways to place the meshes</a></li><li><a href="swap-on-demand.html">Swapping on demand</a></li><li><a href="respawn.html">Collecting and respawning</a></li><li><a href="actor-state.html">Keeping the state of an actor</a></li><li class="active"><a href="save-load.html">Saving and loading</a><ul class="nav-sub"><li><a href="#own-save">In the save of your own game</a></li><li><a href="#when">When to load</a></li><li><a href="#size">Size and speed</a></li></ul></li><li class="nav-section">Large worlds</li><li><a href="open-worlds.html">World Partition and PCG</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="tuning-a-server.html">Tuning a server</a></li><li><a href="performance.html">Performance</a></li><li class="nav-section">Help</li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="reference.html">Reference</a></li></ul></nav>
+<main>
+<article>
+<h1 id="saving-and-loading">Saving and loading</h1>
+<p>The <strong>Mesh Actor Swapper Manager</strong> component of the Game State saves the whole level in one call:</p>
+<ul><li>the objects that were collected;</li><li>the time left before each one comes back;</li><li>the objects that were moved;</li><li>the <a href="actor-state.html">state</a> of the actors that ask to keep it.</li></ul>
+<figure><img src="images/save-load-01.webp" alt="Saving and loading, in the Player Controller" loading="lazy"><figcaption>Saving and loading, in the Player Controller</figcaption></figure>
+<ul><li><strong>Mesh Actor Swapper Save Level State</strong> writes a save slot.</li><li><strong>Mesh Actor Swapper Load Level State</strong> reads it. The objects around the players are updated at once, the others when their area is loaded.</li></ul>
+<p><strong>Slot Name</strong> is yours: use the name of your own save, for example. The name of the level is added to it, so that each level has its file: <code>L_Forest_Slot1</code> for the slot <code>Slot1</code> in the level <code>L_Forest</code>. <strong>User Index</strong> is the one of the save functions of Unreal, usually 0. The characters that a file name can't have are replaced with <code>_</code>, and a short code is then added at the end: <code>Bob?</code> and <code>Bob*</code> stay two different files.</p>
+<p>The file is written in the background, so that saving does not slow down the frame. Nothing to wait for: a load, or the end of the game, waits for it by itself.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>Call them <strong>on the server</strong>. In the image above, the key only works for the player who hosts the game: <strong>Has Authority</strong> is false for the others.</p></div>
+<div class="callout callout-warning"><p class="callout-title">Warning</p><p>On a dedicated server, nobody hosts the game: save from the Game Mode, with a timer for example. Don't replace <strong>Has Authority</strong> with an event set to <strong>Run on Server</strong>: <strong>any</strong> client can call such an event, and a cheater can do it at any time. Loading would then bring everybody back in time. If the players must be able to ask, check who asks.</p></div>
+<h2 id="own-save">In the save of your own game<a class="anchor" href="#own-save" aria-label="Link to this section">#</a></h2>
+<p>You don't want a separate file, or your server has a database? Two functions of the same component give and take the state of the level as an <strong>array of bytes</strong>:</p>
+<ul><li><strong>Mesh Actor Swapper Get Level State</strong> returns it. Put it in a variable of your own <strong>Save Game</strong> object, of type <strong>Byte</strong>, array.</li><li><strong>Mesh Actor Swapper Apply Level State</strong> gives it back, in the same level.</li></ul>
+<p>The bytes are compressed and checked. If they are damaged, if they come from another level or from a version of the plugin that used another format, nothing changes: the function returns <strong>false</strong> and the log says why. The save slots contain the same bytes, and are checked in the same way.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>This finds damaged files, not cheaters: the bytes are not encrypted. On a server, keep them where the players can't change them.</p></div>
+<h2 id="when">When to load<a class="anchor" href="#when" aria-label="Link to this section">#</a></h2>
+<p>Load once the level has started: for example on <strong>Event BeginPlay</strong> of your Game Mode, after a <strong>Delay Until Next Tick</strong>, or when you restore the other data of your game.</p>
+<p>A save remembers <a href="how-it-works.html#places">places</a>: a mesh and its position. If you move or delete meshes in an update of your game, the old saves still work: the places that don't exist anymore are ignored.</p>
+<h2 id="size">Size and speed<a class="anchor" href="#size" aria-label="Link to this section">#</a></h2>
+<p>An object takes about 25 bytes once compressed, more if it keeps a state. With <strong>10,000 collected objects</strong>, on our test computer:</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Size</th><th>To save</th><th>To load</th></tr></thead><tbody><tr><td>Save slot</td><td>240 KB</td><td>2 to 4 ms</td><td>14 ms</td></tr><tr><td>Level state, in bytes</td><td>240 KB</td><td>5 to 9 ms</td><td>21 ms</td></tr></tbody></table></div>
+<p>A save slot is faster to save because it is compressed and written in the background.</p>
+<p>If all of them must come back, loading takes longer, 0.25 to 0.45 seconds here: each one gets its <a href="respawn.html#placeholder">placeholder</a> again. Load behind your loading screen.</p>
+</article>
+<footer class="pager"><a class="prev" href="actor-state.html"><span>Previous</span>Keeping the state of an actor</a><a class="next" href="open-worlds.html"><span>Next</span>World Partition and PCG</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#own-save">In the save of your own game</a></li><li class="l2"><a href="#when">When to load</a></li><li class="l2"><a href="#size">Size and speed</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

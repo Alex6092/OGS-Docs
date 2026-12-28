@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesh Actor Swapper - Mesh Actor Swapper</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="index" data-online="https://alex6092.github.io/OGS-Docs/mesh-actor-swapper/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Mesh Actor Swapper</a><span id="version" class="version">v1.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li class="active"><a href="index.html">Home</a><ul class="nav-sub"><li><a href="#getting-started">Getting started</a></li><li><a href="#core-concepts">Core concepts</a></li><li><a href="#large-worlds">Large worlds</a></li><li><a href="#help">Help</a></li></ul></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Setup wizard</a></li><li><a href="first-swappable-mesh.html">Your first swappable mesh</a></li><li><a href="example.html">The example level</a></li><li class="nav-section">Core concepts</li><li><a href="how-it-works.html">How it works</a></li><li><a href="placing-meshes.html">Ways to place the meshes</a></li><li><a href="swap-on-demand.html">Swapping on demand</a></li><li><a href="respawn.html">Collecting and respawning</a></li><li><a href="actor-state.html">Keeping the state of an actor</a></li><li><a href="save-load.html">Saving and loading</a></li><li class="nav-section">Large worlds</li><li><a href="open-worlds.html">World Partition and PCG</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="tuning-a-server.html">Tuning a server</a></li><li><a href="performance.html">Performance</a></li><li class="nav-section">Help</li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="reference.html">Reference</a></li></ul></nav>
+<main>
+<article>
+<h1 id="mesh-actor-swapper">Mesh Actor Swapper</h1>
+<p>Welcome to the <strong>Mesh Actor Swapper</strong> documentation. If you struggle with something, do not hesitate to reach us on our <a href="https://discord.gg/8EVbzQSFpb" target="_blank" rel="noopener" class="ext">Discord server</a>.</p>
+<p>A forest where every tree can be cut down, a plain where every rock can be mined, a field where every plant can be picked: as actors, tens of thousands of objects cost a lot of memory, make the garbage collection longer and slow down the server. As static meshes, they cost very little, but the player can't do anything with them.</p>
+<p>Mesh Actor Swapper gives you both. Your world is made of <strong>static meshes</strong>. Around each player, the meshes that you have chosen become <strong>actors</strong>, with your Blueprint logic. When the players leave, the actors become meshes again.</p>
+<figure><img src="images/index-01.webp" alt="The example of the plugin: 2,200 painted meshes, and only the ones around the player are actors (in orange)" loading="lazy"><figcaption>The example of the plugin: 2,200 painted meshes, and only the ones around the player are actors (in orange)</figcaption></figure>
+<ul><li><strong>You place your meshes as you like</strong>: painted foliage, instanced meshes, static mesh actors, Packed Level Actors, PCG. See <a href="placing-meshes.html">Ways to place the meshes</a>.</li><li><strong>You write ordinary actors.</strong> To collect an object, destroy its actor: the plugin keeps the mesh hidden, and <a href="respawn.html">makes it come back later</a> if you want.</li><li><strong>Not only around the players</strong>: an arrow, an explosion or an NPC <a href="swap-on-demand.html">turns the meshes it touches into actors</a>, at any distance.</li><li><strong>Nothing is forgotten</strong>: what was collected stays collected when a <a href="open-worlds.html">World Partition</a> cell is unloaded, when a player joins the game, and in your <a href="save-load.html">saves</a>.</li><li><strong>Multiplayer</strong>: the server decides, and every player sees the same thing. See <a href="multiplayer.html">Multiplayer</a>.</li></ul>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>Is this plugin useful for your game? If your world has a few hundred interactive objects, ordinary actors are fine. It becomes interesting with thousands of them. See <a href="performance.html">Performance</a> for our measurements.</p></div>
+<h2 id="getting-started">Getting started<a class="anchor" href="#getting-started" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="installation.html">Installation</a>: enable the plugin and prepare your project, with the wizard or by hand.</li><li><a href="setup-wizard.html">Setup wizard</a>: checks your project and does the installation for you.</li><li><a href="first-swappable-mesh.html">Your first swappable mesh</a>: a tree to cut down, step by step.</li><li><a href="example.html">The example level</a>: a small forest to harvest, ready to play.</li></ul>
+<h2 id="core-concepts">Core concepts<a class="anchor" href="#core-concepts" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="how-it-works.html">How it works</a>: from mesh to actor, and back.</li><li><a href="placing-meshes.html">Ways to place the meshes</a>: what is supported, and the collision that each one needs.</li><li><a href="swap-on-demand.html">Swapping on demand</a>: what happens far from the players.</li><li><a href="respawn.html">Collecting and respawning</a>: delay, chance, growth animation, a stump in the meantime.</li><li><a href="actor-state.html">Keeping the state of an actor</a>: a tree that has been hit twice remembers it.</li><li><a href="save-load.html">Saving and loading</a>: the whole level in one call, in a file of its own or in your save.</li></ul>
+<h2 id="large-worlds">Large worlds<a class="anchor" href="#large-worlds" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="open-worlds.html">World Partition and PCG</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="tuning-a-server.html">Tuning a server</a>: the settings for many players, and what we measured.</li><li><a href="performance.html">Performance</a></li></ul>
+<h2 id="help">Help<a class="anchor" href="#help" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="troubleshooting.html">Troubleshooting</a>: what the messages of the log mean, and the known limits.</li><li><a href="reference.html">Reference</a>: components, settings, functions and events.</li><li>Discord: <a href="https://discord.gg/8EVbzQSFpb" target="_blank" rel="noopener" class="ext">https://discord.gg/8EVbzQSFpb</a></li></ul>
+</article>
+<footer class="pager"><a class="next" href="installation.html"><span>Next</span>Installation</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#getting-started">Getting started</a></li><li class="l2"><a href="#core-concepts">Core concepts</a></li><li class="l2"><a href="#large-worlds">Large worlds</a></li><li class="l2"><a href="#help">Help</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

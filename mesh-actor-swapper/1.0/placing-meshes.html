@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ways to place the meshes - Mesh Actor Swapper</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="placing-meshes" data-online="https://alex6092.github.io/OGS-Docs/mesh-actor-swapper/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Mesh Actor Swapper</a><span id="version" class="version">v1.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Setup wizard</a></li><li><a href="first-swappable-mesh.html">Your first swappable mesh</a></li><li><a href="example.html">The example level</a></li><li class="nav-section">Core concepts</li><li><a href="how-it-works.html">How it works</a></li><li class="active"><a href="placing-meshes.html">Ways to place the meshes</a><ul class="nav-sub"><li><a href="#collision">Collision</a></li><li><a href="#foliage">Foliage</a></li><li><a href="#static-mesh-actors">Static mesh actors</a></li><li><a href="#moving">Instances on something that moves</a></li><li><a href="#nanite-foliage">Nanite Foliage</a></li><li><a href="#look">Materials and variations</a></li><li><a href="#scenery">The same mesh for the scenery</a></li></ul></li><li><a href="swap-on-demand.html">Swapping on demand</a></li><li><a href="respawn.html">Collecting and respawning</a></li><li><a href="actor-state.html">Keeping the state of an actor</a></li><li><a href="save-load.html">Saving and loading</a></li><li class="nav-section">Large worlds</li><li><a href="open-worlds.html">World Partition and PCG</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="tuning-a-server.html">Tuning a server</a></li><li><a href="performance.html">Performance</a></li><li class="nav-section">Help</li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="reference.html">Reference</a></li></ul></nav>
+<main>
+<article>
+<h1 id="ways-to-place-the-meshes">Ways to place the meshes</h1>
+<p>Place the meshes of your world with the usual tools of Unreal. The plugin finds them as long as their mesh is in the <a href="installation.html#table">table</a> and they have a <a href="#collision">collision</a>.</p>
+<div class="table-wrap"><table><thead><tr><th>How the mesh is placed</th><th>Swapped</th><th>Where to select its collision</th></tr></thead><tbody><tr><td>Foliage mode</td><td>Yes</td><td><strong>Collision Presets</strong> of the Foliage Type (<strong>NoCollision</strong> by default)</td></tr><tr><td>Static mesh actor, placed by hand</td><td>Yes</td><td><strong>Collision Presets</strong> of the actor</td></tr><tr><td>Instanced Static Mesh and Hierarchical Instanced Static Mesh components</td><td>Yes</td><td><strong>Collision Presets</strong> of the component</td></tr><tr><td>Packed Level Actor</td><td>Yes</td><td>The static mesh actors, before you pack them</td></tr><tr><td>Level Instance</td><td>Yes</td><td>The actors of the level</td></tr><tr><td><a href="open-worlds.html#pcg">PCG</a> (Static Mesh Spawner)</td><td>Yes</td><td><strong>Collision Presets</strong> in the Static Mesh Spawner</td></tr><tr><td><a href="#nanite-foliage">Nanite Foliage</a> trees, exported as a <strong>Static Mesh</strong></td><td>Yes</td><td>The same as any other mesh, with one more step: they have no simple collision by default</td></tr><tr><td><a href="#nanite-foliage">Nanite Foliage</a> trees, exported as a <strong>Skeletal Mesh</strong></td><td>No</td><td>The plugin only handles static meshes</td></tr><tr><td>Actors converted by <a href="open-worlds.html#fastgeo">FastGeo Streaming</a></td><td>No</td><td>They are no longer actors: exclude them from the conversion</td></tr><tr><td>Static Mesh component of an ordinary Blueprint</td><td>No</td><td>This object is already an actor</td></tr><tr><td>Landscape Grass</td><td>No</td><td>It has no collision and exists on the graphics side only</td></tr><tr><td>PCG instances generated on the GPU</td><td>No</td><td>Same reason</td></tr></tbody></table></div>
+<h2 id="collision">Collision<a class="anchor" href="#collision" aria-label="Link to this section">#</a></h2>
+<p>Two things are needed.</p>
+<p><strong>1. A simple collision in the static mesh.</strong> Open the mesh and use the <strong>Collision</strong> menu: a box or a capsule is enough. A mesh whose <strong>Collision Complexity</strong> is <strong>Use Complex Collision As Simple</strong> works too.</p>
+<p><strong>2. A preset that can be found.</strong> The meshes must have <strong>Query</strong> enabled and an object type of the search (<strong>WorldStatic</strong> or <strong>WorldDynamic</strong> by default).</p>
+<div class="table-wrap"><table><thead><tr><th>Preset</th><th>Use it for</th></tr></thead><tbody><tr><td><strong>OverlapAll</strong></td><td>Plants and bushes: the player walks through them</td></tr><tr><td><strong>BlockAll</strong></td><td>Trees and rocks: the player is stopped</td></tr><tr><td><strong>NoCollision</strong></td><td>The mesh is never found</td></tr></tbody></table></div>
+<div class="callout callout-tip"><p class="callout-title">Tip</p><p>The <a href="setup-wizard.html#collision">setup wizard</a> finds these problems, and fixes the Foliage Types. When you play, the log also tells you when a mesh of the table has no collision in the level.</p></div>
+<h2 id="foliage">Foliage<a class="anchor" href="#foliage" aria-label="Link to this section">#</a></h2>
+<p>Painted foliage has <strong>no collision</strong> by default. Open the Foliage Type, or select it in the Foliage mode, and choose a preset under <strong>Instance Settings &gt; Collision Presets</strong>. It applies to the foliage that you have already painted.</p>
+<figure><img src="images/placing-meshes-01.webp" alt="The collision of a Foliage Type" loading="lazy"><figcaption>The collision of a Foliage Type</figcaption></figure>
+<p>The brush paints nothing on a floor whose <strong>Mobility</strong> is <strong>Movable</strong>: this is how the Foliage mode of Unreal works. The floor of the <strong>Third Person</strong> template is Movable in 5.9: select it, and set its Mobility to <strong>Static</strong> before you paint.</p>
+<h2 id="static-mesh-actors">Static mesh actors<a class="anchor" href="#static-mesh-actors" aria-label="Link to this section">#</a></h2>
+<p>A static mesh actor placed in the level is hidden, not destroyed, while its actor is there. Two kinds are not recognized in the game of the other players: the ones that simulate physics, and the ones that you spawn during the game. Use an ordinary actor for them.</p>
+<h2 id="moving">Instances on something that moves<a class="anchor" href="#moving" aria-label="Link to this section">#</a></h2>
+<p>Crates on a boat, on a lift or on a train: when they are instances of a component that moves, the plugin follows this component. The crate that becomes a mesh again is at its place on the boat. This has limits:</p>
+<ul><li>The <strong>actor</strong> does not move with the boat by itself: attach it, or swap nothing while the boat moves.</li><li>In multiplayer and in the saves, an object is found by its <strong>position in the level</strong>. An object collected on a boat that has moved since can't be found again.</li></ul>
+<p>For the objects that travel, ordinary actors are the right choice: there are few of them.</p>
+<h2 id="nanite-foliage">Nanite Foliage<a class="anchor" href="#nanite-foliage" aria-label="Link to this section">#</a></h2>
+<p>Since Unreal Engine 5.7, Nanite has a mode made for trees, shown in the demo of <em>The Witcher 4</em>. In 5.9, Epic still marks as experimental this mode and the <strong>Procedural Vegetation Editor</strong> that makes the trees. There are two kinds of trees:</p>
+<ul><li><strong>Static Mesh</strong>: swapped like any other mesh. We tested a tree exported from the Procedural Vegetation Editor in 5.9, with the voxels on, as painted foliage, in instances and with PCG. <strong>It has no collision by default</strong>, so the plugin can't find it: turn the collision on in the export, or add one in the Static Mesh editor, <strong>Collision</strong> menu. A capsule around the trunk is enough.</li><li><strong>Skeletal Mesh</strong>: the default choice of the export, and the one that the wind of <strong>Dynamic Wind</strong> needs. These trees are shown by another component of the engine (<strong>Instanced Skinned Mesh</strong>), that the plugin does not handle: they are never swapped.</li></ul>
+<p>You can use both in the same forest: static trees for the ones that the player can cut down, skeletal ones for the scenery.</p>
+<h2 id="look">Materials and variations<a class="anchor" href="#look" aria-label="Link to this section">#</a></h2>
+<p>The actor takes the look of the mesh that it replaces, by itself:</p>
+<div class="table-wrap"><table><thead><tr><th>In the level</th><th>In the actor</th></tr></thead><tbody><tr><td>Another material selected in the Foliage Type, in the component, in the actor or in the Static Mesh Spawner</td><td>The same material on its Static Mesh component. A slot where your Blueprint already selects a material keeps yours.</td></tr><tr><td>The <strong>custom data</strong> of each instance (a tint per tree, for example)</td><td>The same values in the <strong>Custom Primitive Data</strong> of its Static Mesh component</td></tr></tbody></table></div>
+<p>This is done by the <strong>Mesh Respawn</strong> component, for the Static Mesh components that show the mesh of the table. The players receive it too, and the mesh that <a href="respawn.html#placeholder">grows again</a> has the same look.</p>
+<p>To use the custom data in your material, connect a parameter that has <strong>Use Custom Primitive Data</strong> to the <strong>Default Value</strong> of the <strong>PerInstanceCustomData</strong> node: the material then gives the same color to the instance and to the actor.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><ul><li>Create your <strong>dynamic materials</strong> in <strong>Event BeginPlay</strong>, not in the Construction Script: the materials of the mesh arrive between the two.</li><li>The <strong>PerInstanceRandom</strong> node gives a number that exists in instances only: with it, the color of the object changes when it becomes an actor. Use the custom data, or a variation that comes from the position of the object.</li></ul></div>
+<h2 id="scenery">The same mesh for the scenery<a class="anchor" href="#scenery" aria-label="Link to this section">#</a></h2>
+<p>All the instances of a mesh of the table are swapped, wherever they are. If some rocks are only scenery, duplicate the static mesh and paint the scenery with the copy: only the mesh of the table is swapped.</p>
+</article>
+<footer class="pager"><a class="prev" href="how-it-works.html"><span>Previous</span>How it works</a><a class="next" href="swap-on-demand.html"><span>Next</span>Swapping on demand</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#collision">Collision</a></li><li class="l2"><a href="#foliage">Foliage</a></li><li class="l2"><a href="#static-mesh-actors">Static mesh actors</a></li><li class="l2"><a href="#moving">Instances on something that moves</a></li><li class="l2"><a href="#nanite-foliage">Nanite Foliage</a></li><li class="l2"><a href="#look">Materials and variations</a></li><li class="l2"><a href="#scenery">The same mesh for the scenery</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplayer - Mesh Actor Swapper</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="multiplayer" data-online="https://alex6092.github.io/OGS-Docs/mesh-actor-swapper/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Mesh Actor Swapper</a><span id="version" class="version">v1.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Setup wizard</a></li><li><a href="first-swappable-mesh.html">Your first swappable mesh</a></li><li><a href="example.html">The example level</a></li><li class="nav-section">Core concepts</li><li><a href="how-it-works.html">How it works</a></li><li><a href="placing-meshes.html">Ways to place the meshes</a></li><li><a href="swap-on-demand.html">Swapping on demand</a></li><li><a href="respawn.html">Collecting and respawning</a></li><li><a href="actor-state.html">Keeping the state of an actor</a></li><li><a href="save-load.html">Saving and loading</a></li><li class="nav-section">Large worlds</li><li><a href="open-worlds.html">World Partition and PCG</a></li><li class="active"><a href="multiplayer.html">Multiplayer</a><ul class="nav-sub"><li><a href="#actors">In your actors</a></li><li><a href="#players">What the players see</a></li><li><a href="#distance">Objects seen from very far</a></li><li><a href="#many-players">Many players</a></li></ul></li><li><a href="tuning-a-server.html">Tuning a server</a></li><li><a href="performance.html">Performance</a></li><li class="nav-section">Help</li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="reference.html">Reference</a></li></ul></nav>
+<main>
+<article>
+<h1 id="multiplayer">Multiplayer</h1>
+<p>The plugin works with a listen server, a dedicated server, split screen, and players who join during the game. There is nothing to set up, except for two points in your actors.</p>
+<h2 id="actors">In your actors<a class="anchor" href="#actors" aria-label="Link to this section">#</a></h2>
+<ol><li><strong>Turn on Replicates</strong> in the Class Defaults of the actors of the table. The <a href="setup-wizard.html#actors">setup wizard</a> does it.</li><li><strong>Destroy the actor on the server.</strong> From a client, go through an event of the Player Controller set to <strong>Run on Server</strong>, as in <a href="first-swappable-mesh.html#player">Your first swappable mesh</a>.</li></ol>
+<div class="callout callout-tip"><p class="callout-title">Tip</p><p>Check on the server that the player is close enough to the object, as the example does. Otherwise a cheater could collect the whole forest from the same place.</p></div>
+<h2 id="players">What the players see<a class="anchor" href="#players" aria-label="Link to this section">#</a></h2>
+<ul><li>The <strong>server</strong> decides which meshes become actors, around all the players. Two players at the same place share the same actors.</li><li>A client hides a mesh only while it has its actor: the object does not blink.</li><li>A player who joins receives the state of the whole level, the nearest objects first.</li><li><a href="save-load.html">Saving and loading</a> is done on the server, and updates all the players.</li></ul>
+<h2 id="distance">Objects seen from very far<a class="anchor" href="#distance" aria-label="Link to this section">#</a></h2>
+<p>An actor is sent to a player only within its network range, 150 meters by default. A player who is further than that <strong>keeps seeing the mesh</strong>, and sees the actor when coming closer. When the object is collected, it disappears for everybody.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>The machine of every player is therefore told at once where objects are collected or moved, anywhere in the level. In a competitive game, a modified client could show where the others collect.</p></div>
+<p>What a far player does not see is what your actor does in the meantime: a tree that burns looks like the others from 200 meters. To show it from further away, increase <strong>Net Cull Distance Squared</strong> in the actor: 150 meters is 225,000,000, and 300 meters is 900,000,000.</p>
+<h2 id="many-players">Many players<a class="anchor" href="#many-players" aria-label="Link to this section">#</a></h2>
+<p>The players are searched in turn, and the time spent in each frame is limited. On a dedicated server the limit is higher, because it displays nothing. If a lot of players run through the same very dense area, the objects in front of each player are swapped first and the others have to wait: see <a href="performance.html#budget">Performance</a>.</p>
+<p>A player is only told about the objects that change for them: the ones around them, and the ones that were collected or moved anywhere in the level. An object that becomes an actor for somebody else, far away, costs them nothing.</p>
+<p>With more than a few players in a dense level, three settings of your actors make a big difference for the server. The line <a href="setup-wizard.html#many-players">Many players</a> of the setup wizard changes them for you. Which one to change, in which order, and what we measured: see <a href="tuning-a-server.html">Tuning a server</a>.</p>
+<h3 id="range">Send the actors to the nearest players only<a class="anchor" href="#range" aria-label="Link to this section">#</a></h3>
+<p>By default, an actor is sent to everybody within 150 meters, although the players who are further away see the mesh anyway. In the <strong>Class Defaults</strong> of the actor, set <strong>Net Cull Distance Squared</strong> to 25,000,000, which is 50 meters. Choose the distance from which your players must see what the actor does: a tree that falls is visible from further away than a mushroom.</p>
+<h3 id="dormancy">Let the actors sleep<a class="anchor" href="#dormancy" aria-label="Link to this section">#</a></h3>
+<p>Around every player, the server checks many times per second whether each actor has something new to send. Most of the time, a tree or a rock has nothing. Tell the engine:</p>
+<ol><li>Open the actor, and click <strong>Class Defaults</strong>.</li><li>In <strong>Replication</strong>, set <strong>Net Dormancy</strong> to <strong>Dormant All</strong>.</li></ol>
+<p>The players still receive the actor and still see it disappear when it is collected. In between, the server no longer checks it.</p>
+<div class="callout callout-warning"><p class="callout-title">Warning</p><p>A sleeping actor does not send its changes by itself. In a Blueprint, setting one of its <strong>replicated variables</strong> wakes it up long enough to send the new value: there is nothing to do. In the other cases, call <strong>Flush Net Dormancy</strong> on the server just before the change: a variable of a component, or a variable set in C++. Leave <strong>Net Dormancy</strong> to <strong>Awake</strong> for an actor that moves or that changes all the time.</p></div>
+<h3 id="frequency">Look at them less often<a class="anchor" href="#frequency" aria-label="Link to this section">#</a></h3>
+<p>By default, the server looks up to 100 times per second whether an actor has something to send, even while it sleeps. In the <strong>Class Defaults</strong> of the actor, set <strong>Net Update Frequency</strong> to 10. The players may then see a change of the actor up to a tenth of a second later. The disappearance of a collected object does not wait. With <a href="#iris">Iris</a>, this setting changes nothing that we could measure.</p>
+<h3 id="iris">Iris<a class="anchor" href="#iris" aria-label="Link to this section">#</a></h3>
+<p>Iris is the new replication system of Unreal Engine, made for games with many players. It is off by default, and Epic still marks it as experimental or beta depending on the version of the engine: turning it on is a decision for your whole project, not only for this plugin.</p>
+<p>Mesh Actor Swapper works with it. There is nothing to change in your actors: the plugin makes Iris respect their <strong>Net Cull Distance Squared</strong>, which it does not do by default before Unreal Engine 5.7. The range and the dormancy are still useful, but the server needs them less.</p>
+</article>
+<footer class="pager"><a class="prev" href="open-worlds.html"><span>Previous</span>World Partition and PCG</a><a class="next" href="tuning-a-server.html"><span>Next</span>Tuning a server</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#actors">In your actors</a></li><li class="l2"><a href="#players">What the players see</a></li><li class="l2"><a href="#distance">Objects seen from very far</a></li><li class="l2"><a href="#many-players">Many players</a></li><li class="l3"><a href="#range">Send the actors to the nearest players only</a></li><li class="l3"><a href="#dormancy">Let the actors sleep</a></li><li class="l3"><a href="#frequency">Look at them less often</a></li><li class="l3"><a href="#iris">Iris</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

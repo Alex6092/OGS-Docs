@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swapping on demand - Mesh Actor Swapper</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>if (location.protocol === "file:") document.documentElement.classList.add("force-dark"); /* local copy = editor tab: match the editor */</script>
+</head>
+<body data-page="swap-on-demand" data-online="https://alex6092.github.io/OGS-Docs/mesh-actor-swapper/1.0" data-version="1.0">
+<header class="top">
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <a class="brand" href="index.html">Mesh Actor Swapper</a><span id="version" class="version">v1.0.0</span>
+  <div class="search"><input id="search" type="search" placeholder="Search the documentation" autocomplete="off"><div id="results" class="results" hidden></div></div>
+  <a id="online" class="online" href="#" target="_blank" rel="noopener" hidden>Open online</a>
+</header>
+<div id="outdated" class="outdated" hidden></div>
+<div class="layout">
+<nav class="nav"><ul><li><a href="index.html">Home</a></li><li class="nav-section">Getting started</li><li><a href="installation.html">Installation</a></li><li><a href="setup-wizard.html">Setup wizard</a></li><li><a href="first-swappable-mesh.html">Your first swappable mesh</a></li><li><a href="example.html">The example level</a></li><li class="nav-section">Core concepts</li><li><a href="how-it-works.html">How it works</a></li><li><a href="placing-meshes.html">Ways to place the meshes</a></li><li class="active"><a href="swap-on-demand.html">Swapping on demand</a><ul class="nav-sub"><li><a href="#hit">The object that was hit</a></li><li><a href="#radius">Everything around a point</a></li><li><a href="#next">What comes next</a></li><li><a href="#world-partition">In a World Partition level</a></li></ul></li><li><a href="respawn.html">Collecting and respawning</a></li><li><a href="actor-state.html">Keeping the state of an actor</a></li><li><a href="save-load.html">Saving and loading</a></li><li class="nav-section">Large worlds</li><li><a href="open-worlds.html">World Partition and PCG</a></li><li><a href="multiplayer.html">Multiplayer</a></li><li><a href="tuning-a-server.html">Tuning a server</a></li><li><a href="performance.html">Performance</a></li><li class="nav-section">Help</li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="reference.html">Reference</a></li></ul></nav>
+<main>
+<article>
+<h1 id="swapping-on-demand">Swapping on demand</h1>
+<p>The meshes around the players become actors by themselves. For everything that happens <strong>further away</strong>, two functions do it when you ask: an arrow that hits a tree at 80 meters, an explosion, a woodcutter who works alone in the forest.</p>
+<p>They are on the <strong>Mesh Actor Swapper Manager</strong> component. <strong>Get Mesh Actor Swapper Manager</strong> gives you this component from any Blueprint.</p>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>Call them <strong>on the server</strong>. From a client, go through an event of your Player Controller set to <strong>Run on Server</strong>.</p></div>
+<div class="callout callout-tip"><p class="callout-title">Tip</p><p>Don't trust a hit, a point or a radius sent by a client: a cheater could reach every object of the level. Send only the direction of the shot, do the trace <strong>on the server</strong>, and check the distance and the rate of fire.</p></div>
+<h2 id="hit">The object that was hit<a class="anchor" href="#hit" aria-label="Link to this section">#</a></h2>
+<p><strong>Swap Mesh from Hit</strong> takes the <strong>Hit Result</strong> of a trace, or of the collision of a projectile. If the mesh is in your <a href="installation.html#table">table</a>, it becomes an actor at once, and the function returns this actor. You use it as you would do with any actor: damage it, or <a href="how-it-works.html#outcomes">destroy it</a> to collect the object.</p>
+<figure><img src="images/swap-on-demand-01.webp" alt="A projectile damages the object that it hits" loading="lazy"><figcaption>A projectile damages the object that it hits</figcaption></figure>
+<ul><li>If the object already is an actor, the function returns this actor. So <strong>the same nodes work at any distance</strong>, near a player or not.</li><li>A <strong>line trace by channel</strong> goes through the meshes whose preset is <strong>OverlapAll</strong>, such as painted plants. Use a <strong>Multi</strong> trace, which also returns what it overlaps, or <strong>BlockAll</strong> for what must stop an arrow.</li><li>If nothing can be swapped there (the ground, a mesh that is not in the table), it returns nothing: check it with <strong>Is Valid</strong>.</li></ul>
+<h2 id="radius">Everything around a point<a class="anchor" href="#radius" aria-label="Link to this section">#</a></h2>
+<p><strong>Swap Meshes in Radius</strong> does the same for all the meshes of the table that a sphere touches. It returns their actors, <strong>the nearest first</strong>, with the ones that were actors already.</p>
+<figure><img src="images/swap-on-demand-02.webp" alt="An explosion collects everything around it" loading="lazy"><figcaption>An explosion collects everything around it</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Use it for</th><th>With the actors that it returns</th></tr></thead><tbody><tr><td>An explosion, a spell</td><td>A loop: damage or destroy each one</td></tr><tr><td>An NPC that collects</td><td>The first one that suits it: this is the nearest tree</td></tr><tr><td>A cutscene, a building site</td><td>A loop: move them, make them burn</td></tr></tbody></table></div>
+<p>Everything is swapped at once, in the same frame, so choose a radius that suits your level. On our test computer, with simple actors, 40 objects took about 4 ms, which is not noticed. 270 objects took 25 ms: this is a small hitch.</p>
+<div class="callout callout-warning"><p class="callout-title">Warning</p><p>Don't call these functions in the <strong>Event BeginPlay</strong> or in the Construction Script of an actor of the table: it would swap its neighbors, which would swap theirs. The plugin refuses it, and says so in the log. Wait for the next frame.</p></div>
+<h2 id="next">What comes next<a class="anchor" href="#next" aria-label="Link to this section">#</a></h2>
+<p>These actors are ordinary swapped actors: when no player is close, they become meshes again after the <a href="respawn.html#presence">inactivity delay</a>, and they can <a href="actor-state.html">keep their state</a>. A tree hit by two arrows still remembers them an hour later.</p>
+<p>An NPC works far from the players for a long time? Each call gives more time to the actors that it returns. You can also use <strong>Restart Inactivity Timer</strong> on their <strong>Mesh Respawn</strong> component.</p>
+<h2 id="world-partition">In a World Partition level<a class="anchor" href="#world-partition" aria-label="Link to this section">#</a></h2>
+<p>A mesh can be swapped only if its cell is loaded <strong>on the server</strong>. By default, a dedicated server or a listen server loads the whole level. In a game for one player, only the cells around the player are loaded: add a <strong>World Partition Streaming Source</strong> component to an NPC that works far away.</p>
+</article>
+<footer class="pager"><a class="prev" href="placing-meshes.html"><span>Previous</span>Ways to place the meshes</a><a class="next" href="respawn.html"><span>Next</span>Collecting and respawning</a></footer>
+</main>
+<aside class="toc"><p>On this page</p><ul><li class="l2"><a href="#hit">The object that was hit</a></li><li class="l2"><a href="#radius">Everything around a point</a></li><li class="l2"><a href="#next">What comes next</a></li><li class="l2"><a href="#world-partition">In a World Partition level</a></li></ul></aside>
+</div>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>
